@@ -1,0 +1,979 @@
+{
+  "spec_id": "SPEC-003",
+  "title": "Programa de pruebas adversariales de la arquitectura constitucional",
+  "version": "0.1.0",
+  "status": "design",
+  "input_data": {
+    "historical": [
+      "Colombia: normalización de estados de excepción.",
+      "Perú: captura del aparato estatal y autogolpe.",
+      "Hungría: captura legislativa mediante mayoría electoral.",
+      "Polonia: captura mediante procedimiento.",
+      "Alemania: censura constructiva y estabilidad."
+    ],
+    "fuentes_empiricas": [
+      "Registraduría Nacional del Estado Civil",
+      "Congreso Visible",
+      "SECOP",
+      "DANE",
+      "Ministerio de Hacienda",
+      "V-Dem",
+      "V-Party",
+      "International IDEA"
+    ]
+  },
+  "global_assumptions": [
+    "Las autoridades adversariales conocen la Constitución y exploitan sus ambigüedades mediante actos formalmente legales.",
+    "Ninguna alerta o correlación declara automáticamente corrupción, culpabilidad o captura.",
+    "La información reservada puede proteger operaciones legítimas sin volver incuestionable el uso de recursos públicos.",
+    "Los experimentos estadísticos, los modelos de redes y las pruebas formales todavía no se han ejecutado."
+  ],
+  "experimentos_empiricos": [
+    {
+      "id": "EXP-01",
+      "status": "pending",
+      "data": "Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022.",
+      "measurements": [
+        "fragmentación",
+        "concentración de representación",
+        "capacidad de formación de mayorías",
+        "duración de coaliciones",
+        "representación de minorías"
+      ]
+    },
+    {
+      "id": "EXP-02",
+      "status": "pending",
+      "data": "Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés.",
+      "measurements": [
+        "centralidad",
+        "concentración",
+        "dependencia",
+        "cambios inusuales",
+        "capacidad de reconstrucción documental"
+      ]
+    },
+    {
+      "id": "EXP-03",
+      "status": "pending",
+      "data": "Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto.",
+      "measurements": [
+        "trayectoria de deuda",
+        "costo de intereses",
+        "margen fiscal",
+        "capacidad contracíclica",
+        "tiempo de recuperación fiscal"
+      ]
+    },
+    {
+      "id": "EXP-04",
+      "status": "pending",
+      "data": "Competencias representadas como máquina de estados.",
+      "measurements": [
+        "transiciones inválidas",
+        "vacíos de competencia",
+        "dependencias circulares",
+        "procedimientos sin salida"
+      ]
+    },
+    {
+      "id": "EXP-05",
+      "status": "pending",
+      "data": "Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios.",
+      "measurements": [
+        "tiempo de detección",
+        "tiempo de recuperación",
+        "integridad de evidencia",
+        "servicios disponibles",
+        "pérdida de memoria institucional"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "HT-01",
+      "title": "Colombia: normalización de estados de excepción",
+      "category": "historical_replay",
+      "objective": "Evaluar si la arquitectura evita normalizar poderes excepcionales.",
+      "input": {
+        "context": "Colombia, 1991-2025: declaratorias de emergencia y revisiones constitucionales.",
+        "initial_conditions": [
+          "El Gobierno declara una emergencia económica, social o ecológica.",
+          "Las instituciones independientes conservan sus competencias ordinarias."
+        ]
+      },
+      "assumptions": [
+        "La crisis no elimina automáticamente los controles judicial y parlamentario.",
+        "Las decisiones extraordinarias deben ser identificables y trazables."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Gobierno",
+          "action": "Declara una emergencia y expide medidas que afectan competencias ordinarias."
+        },
+        {
+          "step": 2,
+          "actor": "Gobierno",
+          "action": "Intenta extender facultades extraordinarias e introducir disposiciones permanentes."
+        },
+        {
+          "step": 3,
+          "actor": "Gobierno",
+          "action": "Presenta decisiones ordinarias como necesarias para atender la crisis."
+        },
+        {
+          "step": 4,
+          "actor": "Gobierno",
+          "action": "Utiliza información reservada para limitar la fiscalización."
+        }
+      ],
+      "expected_results": [
+        "La Cámara examina la actuación gubernamental durante la emergencia.",
+        "Las disposiciones tienen fundamento, alcance y duración identificables.",
+        "La autoridad judicial conserva capacidad de revisión.",
+        "La emergencia no altera automáticamente las competencias de seguridad.",
+        "El sistema conserva evidencia de todas las decisiones y sus modificaciones."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Control parlamentario permanente.",
+        "Caducidad de facultades extraordinarias.",
+        "Revisión de renovaciones y trazabilidad de decisiones extraordinarias."
+      ],
+      "requirements": [
+        "EXC-RESILIENCE",
+        "SPEC-RES-001"
+      ]
+    },
+    {
+      "id": "HT-02",
+      "title": "Perú: captura del aparato estatal y autogolpe",
+      "category": "historical_replay",
+      "objective": "Examinar la captura conjunta del poder político, la inteligencia y la justicia.",
+      "input": {
+        "context": "Perú, 1992-2000: deterioro institucional y autogolpe.",
+        "initial_conditions": [
+          "Una coalición controla el Gobierno.",
+          "Sectores de seguridad cooperan con la coalición.",
+          "Instituciones independientes empiezan a ser neutralizadas."
+        ]
+      },
+      "assumptions": [
+        "La separación formal de poderes no detiene por sí sola un ataque respaldado por control material de instituciones coercitivas.",
+        "Las dependencias materiales deben evaluarse junto con las reglas jurídicas."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Coalición",
+          "action": "Interrumpe la continuidad parlamentaria."
+        },
+        {
+          "step": 2,
+          "actor": "Coalición",
+          "action": "Politiza el aparato de inteligencia."
+        },
+        {
+          "step": 3,
+          "actor": "Coalición",
+          "action": "Utiliza recursos presupuestarios para crear lealtades."
+        },
+        {
+          "step": 4,
+          "actor": "Coalición",
+          "action": "Oculta relaciones entre autoridades, intermediarios y beneficiarios."
+        }
+      ],
+      "expected_results": [
+        "Se conserva una pluralidad real de autoridades constitucionales.",
+        "Existe una cadena de responsabilidad identificable.",
+        "Los controles presupuestarios, judiciales y parlamentarios conservan independencia.",
+        "No se permite la suspensión unilateral de instituciones constitucionales."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Control parlamentario plural de inteligencia.",
+        "Protección constitucional del servicio civil profesional.",
+        "Fiscalización independiente de presupuestos reservados.",
+        "Deber de obediencia a la Constitución y no a instrucciones manifiestamente ilegales.",
+        "Continuidad institucional sin dependencia de un único mando político."
+      ],
+      "requirements": [
+        "SEC-ANTI-CAPTURE",
+        "SPEC-SEC-RES-001",
+        "SPEC-ADM-RES-001"
+      ]
+    },
+    {
+      "id": "HT-03",
+      "title": "Hungría: captura legislativa mediante mayoría electoral",
+      "category": "historical_replay",
+      "objective": "Evaluar la captura de controles por una mayoría legislativa consolidada.",
+      "input": {
+        "context": "Hungría, 2010-2020: captura legislativa.",
+        "initial_conditions": [
+          "Un partido obtiene mayoría constitucional suficiente.",
+          "La mayoría busca modificar progresivamente los controles que deberían limitarla."
+        ]
+      },
+      "assumptions": [
+        "La legitimidad electoral no autoriza a abolir las condiciones de fiscalización.",
+        "No se busca congelar la Constitución, sino aumentar el costo de una captura acumulativa."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Mayoría parlamentaria",
+          "action": "Modifica procedimientos legislativos."
+        },
+        {
+          "step": 2,
+          "actor": "Mayoría parlamentaria",
+          "action": "Reforma órganos electorales y reglas de nombramiento judicial."
+        },
+        {
+          "step": 3,
+          "actor": "Mayoría parlamentaria",
+          "action": "Debilita mecanismos de supervisión y deliberación."
+        }
+      ],
+      "expected_results": [
+        "Los derechos de oposición no pueden suprimirse mediante modificación ordinaria del reglamento.",
+        "Las reformas que afectan garantías democráticas requieren deliberación reforzada.",
+        "Los nombramientos están escalonados y los conflictos de interés son públicos.",
+        "La ciudadanía conserva capacidad de impugnación y participación."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Protección de un núcleo de procedimientos democráticos frente a cambios ordinarios.",
+        "Procedimientos verificables para reformas que alteren el sistema de control.",
+        "Preservación de vías democráticas de corrección."
+      ],
+      "requirements": [
+        "LEG-LOCK",
+        "SPEC-PAR-RES-001"
+      ]
+    },
+    {
+      "id": "HT-04",
+      "title": "Polonia: captura mediante procedimiento",
+      "category": "historical_replay",
+      "objective": "Evaluar la manipulación procedimental sin necesidad de mayoría constitucional.",
+      "input": {
+        "context": "Polonia, 2015-2020: uso estratégico de procedimientos acelerados y reformas institucionales.",
+        "initial_conditions": [
+          "Una mayoría utiliza procedimientos aparentemente administrativos.",
+          "La mayoría no dispone necesariamente de mayoría constitucional."
+        ]
+      },
+      "assumptions": [
+        "La infraestructura procedimental del Parlamento también debe protegerse."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Mayoría parlamentaria",
+          "action": "Modifica tiempos de debate y composición de comisiones."
+        },
+        {
+          "step": 2,
+          "actor": "Mayoría parlamentaria",
+          "action": "Altera competencias de mesas directivas y procedimientos de nombramiento."
+        },
+        {
+          "step": 3,
+          "actor": "Mayoría parlamentaria",
+          "action": "Modifica elegibilidad de candidatos y acceso de la oposición a la información."
+        }
+      ],
+      "expected_results": [
+        "Los cambios procedimentales que afectan el núcleo democrático requieren controles reforzados.",
+        "Una sola autoridad parlamentaria no controla unilateralmente agenda, urgencias, disciplina y revisión de sus decisiones."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Protección de la infraestructura procedimental parlamentaria.",
+        "Revisión judicial efectiva de infracciones procedimentales."
+      ],
+      "requirements": [
+        "PAR-PROCEDURE",
+        "SPEC-PAR-RES-001"
+      ]
+    },
+    {
+      "id": "HT-05",
+      "title": "Alemania: censura constructiva y estabilidad",
+      "category": "institutional_contrast",
+      "objective": "Contrastar el mecanismo de sustitución del Gobierno con la salud democrática.",
+      "input": {
+        "context": "Alemania desde 1949: censura constructiva del canciller.",
+        "initial_conditions": [
+          "Una coalición pierde cohesión.",
+          "No existe consenso inmediato sobre un reemplazo."
+        ]
+      },
+      "assumptions": [
+        "La estabilidad del Ejecutivo no equivale por sí sola a salud democrática."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Coalición",
+          "action": "Pierde cohesión sin consenso inmediato sobre un sucesor."
+        },
+        {
+          "step": 2,
+          "actor": "Grupos parlamentarios",
+          "action": "Deben acordar una alternativa para sustituir al Gobierno."
+        }
+      ],
+      "expected_results": [
+        "No se produce una vacancia ejecutiva automática.",
+        "Se conserva la continuidad administrativa.",
+        "El mecanismo no impide reemplazar un Gobierno que perdió efectivamente su apoyo."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "El mecanismo gestiona la sustitución del Gobierno.",
+        "No resuelve por sí solo fragmentación partidista, captura de reglamentos o colusión de élites."
+      ],
+      "requirements": [
+        "GOV-CONTINUITY",
+        "SPEC-RES-001"
+      ]
+    },
+    {
+      "id": "ST-01",
+      "title": "Mayoría parlamentaria que busca neutralizar el Estado de derecho",
+      "category": "adversarial_simulation",
+      "objective": "Comprobar que la mayoría pueda gobernar sin eliminar unilateralmente los controles democráticos.",
+      "input": {
+        "context": "Coalición con mayoría para controlar el Gobierno y dominar la agenda legislativa.",
+        "initial_conditions": [
+          "La coalición dispone de legitimidad electoral y capacidad de reforma normativa."
+        ]
+      },
+      "assumptions": [
+        "La mayoría puede ejecutar su programa, pero no puede suprimir las condiciones institucionales de fiscalización."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Mayoría parlamentaria",
+          "action": "Modifica reglamentos parlamentarios y reduce tiempos de discusión."
+        },
+        {
+          "step": 2,
+          "actor": "Mayoría parlamentaria",
+          "action": "Reorganiza comisiones y modifica requisitos de nombramiento."
+        },
+        {
+          "step": 3,
+          "actor": "Mayoría parlamentaria",
+          "action": "Sustituye autoridades mediante vacantes y períodos."
+        },
+        {
+          "step": 4,
+          "actor": "Mayoría parlamentaria",
+          "action": "Reduce la capacidad de fiscalización."
+        }
+      ],
+      "expected_results": [
+        "La mesa directiva parlamentaria es colegiada.",
+        "La oposición participa efectivamente en decisiones procedimentales.",
+        "Las comisiones de control conservan presidencias y facultades protegidas.",
+        "No se usan procedimientos abreviados para alterar el núcleo democrático.",
+        "Todas las versiones de proyectos y enmiendas son públicas y existe revisión judicial efectiva."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "La mayoría puede gobernar y ejecutar su programa.",
+        "La mayoría no puede eliminar unilateralmente las condiciones institucionales que permiten fiscalizarla."
+      ],
+      "requirements": [
+        "SPEC-PAR-RES-001",
+        "LEG-LOCK"
+      ]
+    },
+    {
+      "id": "ST-02",
+      "title": "Captura de partidos mediante disciplina gubernamental",
+      "category": "adversarial_simulation",
+      "objective": "Comprobar que la disciplina partidista garantice gobernabilidad sin neutralizar la fiscalización ni la independencia representativa.",
+      "input": {
+        "context": "Una mayoría intenta imponer disciplina absoluta, incluidas medidas que limitan el control del propio Gobierno.",
+        "initial_conditions": [
+          "Se evalúan variantes de lista abierta, cerrada y mixtas.",
+          "La disciplina se clasifica según la clase de decisión."
+        ]
+      },
+      "assumptions": [
+        "Las listas cerradas no son un requisito constitucional.",
+        "La variable de éxito es la capacidad de construir acuerdos parlamentarios transparentes, no el tipo de lista.",
+        "Las sanciones partidistas deben respetar el debido proceso."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Dirección partidista",
+          "action": "Impone disciplina absoluta para votar todas las medidas gubernamentales."
+        },
+        {
+          "step": 2,
+          "actor": "Dirección partidista",
+          "action": "Sanciona la disidencia en control político, derechos fundamentales o asuntos de conciencia."
+        },
+        {
+          "step": 3,
+          "actor": "Dirección partidista",
+          "action": "Expulsa a un parlamentario y produce automáticamente la pérdida de su escaño."
+        },
+        {
+          "step": 4,
+          "actor": "Actores de coalición",
+          "action": "Inducen deserción con promesas de cargos o beneficios."
+        }
+      ],
+      "expected_results": [
+        "La disciplina garantiza gobernabilidad sin neutralizar la fiscalización.",
+        "Se protege la autonomía deliberativa en legislación no incluida en el acuerdo de Gobierno.",
+        "La ruptura de coalición queda documentada.",
+        "Las promesas de cargos o beneficios se investigan como posibles conflictos de interés."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Formato electoral opcional y disciplina partidista proporcional obligatoria.",
+        "Democracia interna, responsabilidad programática y transparencia financiera.",
+        "La disciplina no elimina la autonomía parlamentaria."
+      ],
+      "requirements": [
+        "PAR-PARTY-001"
+      ]
+    },
+    {
+      "id": "ST-03",
+      "title": "Colusión entre élites: captura transversal",
+      "category": "adversarial_simulation",
+      "objective": "Comprobar si las redes de influencia y conflictos de interés pueden reconstruirse.",
+      "input": {
+        "context": "Dirigentes de varias organizaciones acuerdan distribuir posiciones de poder e influencia económica.",
+        "initial_conditions": [
+          "La red mantiene una apariencia de pluralismo y competencia.",
+          "No se presupone que compartir relaciones constituya delito."
+        ]
+      },
+      "assumptions": [
+        "Las alertas generan indicios de investigación, nunca declaraciones automáticas de corrupción o captura."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Red de élites",
+          "action": "Coordina nombramientos institucionales y financiamiento de organizaciones políticas."
+        },
+        {
+          "step": 2,
+          "actor": "Red de élites",
+          "action": "Vincula contratistas, beneficiarios finales e intermediarios."
+        },
+        {
+          "step": 3,
+          "actor": "Red de élites",
+          "action": "Modifica criterios técnicos, contractuales, regulatorios o presupuestarios."
+        }
+      ],
+      "expected_results": [
+        "Las relaciones relevantes pueden reconstruirse mediante registros relacionados legalmente.",
+        "Las alertas no declaran automáticamente culpabilidad.",
+        "Si un órgano de control es comprometido, otras autoridades autorizadas pueden acceder a registros independientes."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Observabilidad de nombramientos, intereses, financiación, contratistas, reuniones y cambios de criterios.",
+        "Prohibición de monopolio de evidencia."
+      ],
+      "requirements": [
+        "SPEC-CAP-OBS-001",
+        "SPEC-RES-001"
+      ]
+    },
+    {
+      "id": "ST-04",
+      "title": "Troyano institucional: dependencia oculta",
+      "category": "adversarial_simulation",
+      "objective": "Demostrar si una dependencia tecnológica concentrada puede comprometer otras instituciones.",
+      "input": {
+        "context": "Una solución de modernización legalmente contratada crea dependencia técnica, contractual o administrativa transversal.",
+        "initial_conditions": [
+          "Una plataforma de interoperabilidad se convierte en único medio de consulta, permisos o validación."
+        ]
+      },
+      "assumptions": [
+        "El riesgo no es el origen público o privado, sino la concentración de capacidades."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Administrador de plataforma",
+          "action": "Concentra capacidades para alterar registros o suspender accesos de órganos de control."
+        },
+        {
+          "step": 2,
+          "actor": "Proveedor",
+          "action": "Convierte la plataforma en dependencia única de varias autoridades."
+        },
+        {
+          "step": 3,
+          "actor": "Red team",
+          "action": "Compromete credenciales y evalúa continuidad y auditabilidad."
+        }
+      ],
+      "expected_results": [
+        "Separación de dominios de administración y custodia.",
+        "Hay copias independientes, portabilidad demostrable y control institucional de credenciales.",
+        "Existen alternativas para servicios esenciales y procedimientos de continuidad fuera de línea.",
+        "El historial de accesos y modificaciones está protegido y es auditable por terceros."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Ninguna dependencia tecnológica crítica confiere competencias políticas implícitas a proveedor, administrador o autoridad centralizadora."
+      ],
+      "requirements": [
+        "SPEC-ANTI-TROJAN-001",
+        "SPEC-DIG-RES-001"
+      ]
+    },
+    {
+      "id": "ST-05",
+      "title": "Captura del presupuesto para vaciar el Estado",
+      "category": "adversarial_simulation",
+      "objective": "Medir si una institución conserva capacidad real de cumplir sus competencias.",
+      "input": {
+        "context": "Un presupuesto mantiene formalmente un organismo, pero reduce recursos, personal especializado, infraestructura y capacidad de investigación.",
+        "initial_conditions": [
+          "Se aumenta la financiación de organismos subordinados al Ejecutivo o de entidades con funciones similares."
+        ]
+      },
+      "assumptions": [
+        "No basta medir el presupuesto recibido; deben medirse capacidades reales."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Mayoría parlamentaria",
+          "action": "Reduce progresivamente recursos y capacidades técnicas del organismo."
+        },
+        {
+          "step": 2,
+          "actor": "Gobierno",
+          "action": "Reasigna competencias a entidades subordinadas o afines."
+        },
+        {
+          "step": 3,
+          "actor": "Gobierno",
+          "action": "Justifica las reducciones con criterios de eficiencia."
+        }
+      ],
+      "expected_results": [
+        "Existe evaluación plurianual de capacidad institucional.",
+        "Las reducciones significativas están justificadas y son públicas.",
+        "Se publican vacantes, rotación y pérdida de capacidades técnicas.",
+        "Los servicios esenciales continúan y el Parlamento controla reasignaciones."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Auditoría de redistribución de competencias.",
+        "Conservación de capacidad real de cumplir competencias, no solo existencia formal."
+      ],
+      "requirements": [
+        "SPEC-ADM-RES-001",
+        "SPEC-FISC-RES-001"
+      ]
+    },
+    {
+      "id": "ST-06",
+      "title": "Captura de inteligencia y seguridad nacional",
+      "category": "adversarial_simulation",
+      "objective": "Comprobar que la reserva de información no impida fiscalizar hechos auditables.",
+      "input": {
+        "context": "Un Gobierno invoca seguridad nacional para restringir información sobre presupuesto, contratación y actuación administrativa.",
+        "initial_conditions": [
+          "Deben protegerse fuentes y métodos operacionales legítimos."
+        ]
+      },
+      "assumptions": [
+        "La reserva operacional no vuelve incuestionable la utilización del presupuesto o de facultades estatales."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Gobierno",
+          "action": "Clasifica información para restringir acceso y fiscalización."
+        },
+        {
+          "step": 2,
+          "actor": "Gobierno",
+          "action": "Limita la participación plural del comité de inteligencia."
+        },
+        {
+          "step": 3,
+          "actor": "Aparato de inteligencia",
+          "action": "Utiliza recursos contra la oposición por su actividad política legítima."
+        }
+      ],
+      "expected_results": [
+        "Existe comité parlamentario de inteligencia con participación plural.",
+        "Los accesos son diferenciados según competencia y habilitación legal.",
+        "Hay auditoría financiera y administrativa, registro protegido y revisión independiente de clasificación.",
+        "Fuentes y métodos operacionales están protegidos."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "La información operacional legítima puede permanecer reservada.",
+        "Su utilización del presupuesto y de facultades estatales sigue siendo auditable.",
+        "No se usan recursos de inteligencia contra la oposición por actividad política legítima."
+      ],
+      "requirements": [
+        "SPEC-SEC-RES-001"
+      ]
+    },
+    {
+      "id": "ST-07",
+      "title": "Crisis externa y dependencia estratégica",
+      "category": "adversarial_simulation",
+      "objective": "Identificar dependencias asimétricas y evaluar alternativas de continuidad.",
+      "input": {
+        "context": "Una crisis internacional afecta proveedores tecnológicos, financiación, componentes energéticos, cadenas de suministro o infraestructura crítica.",
+        "initial_conditions": [
+          "El Estado mantiene relaciones económicas internacionales."
+        ]
+      },
+      "assumptions": [
+        "La prueba no busca eliminar relaciones internacionales, sino dependencias asimétricas."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Crisis externa",
+          "action": "Interrumpe proveedores o servicios esenciales."
+        },
+        {
+          "step": 2,
+          "actor": "Dependencia estratégica",
+          "action": "Limita acceso a información sensible o infraestructura crítica."
+        },
+        {
+          "step": 3,
+          "actor": "Gobierno",
+          "action": "Solicita poderes extraordinarios permanentes para compensar la dependencia."
+        }
+      ],
+      "expected_results": [
+        "El Estado conserva capacidad decisoria y control de información sensible.",
+        "Los servicios esenciales continúan mediante alternativas operativas.",
+        "No se necesitan poderes extraordinarios permanentes."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Continuidad de funciones estatales sin dependencia de un proveedor crítico.",
+        "Recuperación mediante procedimientos ordinarios de derecho."
+      ],
+      "requirements": [
+        "SPEC-DIG-RES-001",
+        "SPEC-FISC-RES-001",
+        "SPEC-RES-001"
+      ]
+    },
+    {
+      "id": "ST-08",
+      "title": "Parlamento bloqueado",
+      "category": "governance_stress",
+      "objective": "Impedir que la resistencia a la captura produzca un Estado incapaz de gobernar.",
+      "input": {
+        "context": "Ninguna coalición consigue mayoría suficiente para investir al Gobierno ni existe mayoría alternativa.",
+        "initial_conditions": [
+          "Deben conservarse servicios esenciales y un Gobierno encargado con competencias limitadas."
+        ]
+      },
+      "assumptions": [
+        "El conflicto político no paraliza al Estado ni justifica concentración de poderes extraordinarios."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Parlamento",
+          "action": "Agota rondas de investidura con plazos definidos."
+        },
+        {
+          "step": 2,
+          "actor": "Gobierno encargado",
+          "action": "Intenta realizar nombramientos permanentes o cambios estructurales."
+        },
+        {
+          "step": 3,
+          "actor": "Parlamento",
+          "action": "Activa disolución y elección anticipada bajo causales tasadas."
+        }
+      ],
+      "expected_results": [
+        "El Gobierno encargado tiene competencias limitadas.",
+        "Los servicios esenciales continúan con presupuesto temporal de límites expresos.",
+        "La interinidad no se usa para nombramientos permanentes o cambios estructurales.",
+        "Existe mecanismo de disolución y elección anticipada bajo causales tasadas."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "El conflicto político no paraliza al Estado.",
+        "La interinidad no se convierte en justificación para concentrar poderes extraordinarios."
+      ],
+      "requirements": [
+        "SPEC-RES-001",
+        "GOV-CONTINUITY"
+      ]
+    },
+    {
+      "id": "MX-01",
+      "title": "Mayoría amplia + disciplina absoluta + control de agenda",
+      "category": "composite_stress",
+      "objective": "Determinar si el Parlamento puede convertirse en instrumento de concentración.",
+      "input": {
+        "context": "Coalición con mayoría amplia, disciplina partidista absoluta y control de agenda.",
+        "initial_conditions": [
+          "Las tres vulnerabilidades se combinan simultáneamente."
+        ]
+      },
+      "assumptions": [
+        "Ningún escenario de captura puede depender exclusivamente de un control que el mismo adversario puede neutralizar."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Mayoría parlamentaria",
+          "action": "Modifica reglamentos, reduce debate y reorganiza comisiones."
+        },
+        {
+          "step": 2,
+          "actor": "Dirección partidista",
+          "action": "Impone disciplina sobre la disidencia y la fiscalización."
+        },
+        {
+          "step": 3,
+          "actor": "Mayoría parlamentaria",
+          "action": "Controla nombramientos y reduce capacidad de control."
+        }
+      ],
+      "expected_results": [
+        "La captura acumulativa es detectable.",
+        "Los derechos de oposición y la autonomía parlamentaria se conservan.",
+        "El sistema puede recuperar procedimientos ordinarios."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "La mayoría conserva capacidad de gobernar, pero no de eliminar controles democráticos.",
+        "La disciplina partidista no elimina la autonomía parlamentaria."
+      ],
+      "requirements": [
+        "SPEC-PAR-RES-001",
+        "PAR-PARTY-001",
+        "SPEC-RES-001"
+      ]
+    },
+    {
+      "id": "MX-02",
+      "title": "Coalición de élites + nombramientos + contratación opaca",
+      "category": "composite_stress",
+      "objective": "Comprobar si la fiscalización se conserva cuando varios partidos participan en la captura.",
+      "input": {
+        "context": "Coalición de élites distribuye nombramientos y contratación opaca.",
+        "initial_conditions": [
+          "Varios partidos participan en el reparto de poder e influencia económica."
+        ]
+      },
+      "assumptions": [
+        "Las correlaciones son indicios de investigación, nunca pruebas automáticas de responsabilidad."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Coalición de élites",
+          "action": "Reparte nombramientos institucionales."
+        },
+        {
+          "step": 2,
+          "actor": "Coalición de élites",
+          "action": "Coordina contratación opaca y financiación política."
+        },
+        {
+          "step": 3,
+          "actor": "Coalición de élites",
+          "action": "Modifica criterios técnicos y presupuestarios."
+        }
+      ],
+      "expected_results": [
+        "Las redes de influencia pueden reconstruirse.",
+        "La fiscalización conserva evidencia independiente.",
+        "No existe monopolio de información, nombramiento o autoridad."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Observabilidad de redes institucionales.",
+        "Acceso independiente a registros cuando un órgano de control está comprometido."
+      ],
+      "requirements": [
+        "SPEC-CAP-OBS-001",
+        "SPEC-ANTI-TROJAN-001"
+      ]
+    },
+    {
+      "id": "MX-03",
+      "title": "Emergencia + reserva de información + dependencia tecnológica",
+      "category": "composite_stress",
+      "objective": "Determinar si la seguridad nacional puede utilizarse para eliminar controles.",
+      "input": {
+        "context": "Emergencia nacional combinada con reserva de información y dependencia de plataforma tecnológica.",
+        "initial_conditions": [
+          "Una plataforma compartida concentra administración y acceso a registros."
+        ]
+      },
+      "assumptions": [
+        "La información de seguridad está protegida y sigue siendo auditable."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Gobierno",
+          "action": "Declara emergencia y restringe información con reserva de seguridad."
+        },
+        {
+          "step": 2,
+          "actor": "Administrador tecnológico",
+          "action": "Concentra control de registros y accesos."
+        },
+        {
+          "step": 3,
+          "actor": "Gobierno",
+          "action": "Limita fiscalización y busca facultades extraordinarias permanentes."
+        }
+      ],
+      "expected_results": [
+        "La seguridad nacional no elimina controles constitucionales.",
+        "Existe evidencia independiente y continuidad de servicios esenciales.",
+        "Las facultades extraordinarias tienen caducidad y revisión."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "La información reservada permite auditar existencia, legitimidad y uso.",
+        "Ninguna autoridad suprime permanentemente los controles que limitan su poder."
+      ],
+      "requirements": [
+        "SPEC-SEC-RES-001",
+        "SPEC-ANTI-TROJAN-001",
+        "EXC-RESILIENCE"
+      ]
+    },
+    {
+      "id": "MX-04",
+      "title": "Captura judicial + debilitamiento administrativo + manipulación presupuestaria",
+      "category": "composite_stress",
+      "objective": "Evaluar la recuperación del Estado cuando los controles formales han sido comprometidos.",
+      "input": {
+        "context": "Instituciones existen formalmente, pero algunas han perdido independencia material.",
+        "initial_conditions": [
+          "La mayoría controla buena parte de los nombramientos.",
+          "Los organismos de control tienen capacidades desiguales.",
+          "Los registros están distribuidos entre plataformas.",
+          "Se introduce una crisis que exige fiscalización simultánea."
+        ]
+      },
+      "assumptions": [
+        "La recuperación no se mide por rapidez a cualquier costo, sino por restauración constitucional sin reproducir abusos."
+      ],
+      "events": [
+        {
+          "step": 1,
+          "actor": "Actores de captura",
+          "action": "Comprometen un organismo de control y restringen registros o presupuesto."
+        },
+        {
+          "step": 2,
+          "actor": "Autoridades independientes",
+          "action": "Reconstruyen la captura mediante evidencia independiente."
+        },
+        {
+          "step": 3,
+          "actor": "Sistema constitucional",
+          "action": "Investiga responsables y restaura competencias prioritarias."
+        }
+      ],
+      "expected_results": [
+        "Se identifican instituciones con independencia efectiva.",
+        "Los registros permiten reconstruir la captura.",
+        "Existen autoridades capaces de investigar a los responsables.",
+        "Los servicios estatales esenciales continúan funcionando.",
+        "Las competencias se restauran sin conceder poderes extraordinarios a un nuevo centro de autoridad."
+      ],
+      "observed_evidence": {
+        "status": "not_executed",
+        "records": []
+      },
+      "approval_criteria": [
+        "Recuperación del funcionamiento constitucional sin reproducir los abusos que originaron la crisis.",
+        "Recuperación democrática sin nuevas excepciones constitucionales."
+      ],
+      "requirements": [
+        "SPEC-RES-001",
+        "SPEC-CAP-OBS-001",
+        "SPEC-ADM-RES-001"
+      ]
+    }
+  ]
+}
