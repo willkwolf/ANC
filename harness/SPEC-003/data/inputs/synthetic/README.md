@@ -22,3 +22,5 @@ python3 -B harness/SPEC-003/scripts/generate_synthetic.py
 ```
 
 Las limitaciones de cada dataset se recogen en `reports/synthetic-report.md`.
+
+Los CSV se regeneran con saltos de línea LF para mantener diffs consistentes.
