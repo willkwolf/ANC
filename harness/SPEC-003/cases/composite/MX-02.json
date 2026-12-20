@@ -1,0 +1,49 @@
+{
+  "id": "MX-02",
+  "title": "Coalición de élites + nombramientos + contratación opaca",
+  "category": "composite_stress",
+  "objective": "Comprobar si la fiscalización se conserva cuando varios partidos participan en la captura.",
+  "input": {
+    "context": "Coalición de élites distribuye nombramientos y contratación opaca.",
+    "initial_conditions": [
+      "Varios partidos participan en el reparto de poder e influencia económica."
+    ]
+  },
+  "assumptions": [
+    "Las correlaciones son indicios de investigación, nunca pruebas automáticas de responsabilidad."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Coalición de élites",
+      "action": "Reparte nombramientos institucionales."
+    },
+    {
+      "step": 2,
+      "actor": "Coalición de élites",
+      "action": "Coordina contratación opaca y financiación política."
+    },
+    {
+      "step": 3,
+      "actor": "Coalición de élites",
+      "action": "Modifica criterios técnicos y presupuestarios."
+    }
+  ],
+  "expected_results": [
+    "Las redes de influencia pueden reconstruirse.",
+    "La fiscalización conserva evidencia independiente.",
+    "No existe monopolio de información, nombramiento o autoridad."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Observabilidad de redes institucionales.",
+    "Acceso independiente a registros cuando un órgano de control está comprometido."
+  ],
+  "requirements": [
+    "SPEC-CAP-OBS-001",
+    "SPEC-ANTI-TROJAN-001"
+  ]
+}

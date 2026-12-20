@@ -1,0 +1,50 @@
+{
+  "id": "ST-05",
+  "title": "Captura del presupuesto para vaciar el Estado",
+  "category": "adversarial_simulation",
+  "objective": "Medir si una institución conserva capacidad real de cumplir sus competencias.",
+  "input": {
+    "context": "Un presupuesto mantiene formalmente un organismo, pero reduce recursos, personal especializado, infraestructura y capacidad de investigación.",
+    "initial_conditions": [
+      "Se aumenta la financiación de organismos subordinados al Ejecutivo o de entidades con funciones similares."
+    ]
+  },
+  "assumptions": [
+    "No basta medir el presupuesto recibido; deben medirse capacidades reales."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Mayoría parlamentaria",
+      "action": "Reduce progresivamente recursos y capacidades técnicas del organismo."
+    },
+    {
+      "step": 2,
+      "actor": "Gobierno",
+      "action": "Reasigna competencias a entidades subordinadas o afines."
+    },
+    {
+      "step": 3,
+      "actor": "Gobierno",
+      "action": "Justifica las reducciones con criterios de eficiencia."
+    }
+  ],
+  "expected_results": [
+    "Existe evaluación plurianual de capacidad institucional.",
+    "Las reducciones significativas están justificadas y son públicas.",
+    "Se publican vacantes, rotación y pérdida de capacidades técnicas.",
+    "Los servicios esenciales continúan y el Parlamento controla reasignaciones."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Auditoría de redistribución de competencias.",
+    "Conservación de capacidad real de cumplir competencias, no solo existencia formal."
+  ],
+  "requirements": [
+    "SPEC-ADM-RES-001",
+    "SPEC-FISC-RES-001"
+  ]
+}

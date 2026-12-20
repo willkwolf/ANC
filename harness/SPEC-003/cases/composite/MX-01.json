@@ -1,0 +1,50 @@
+{
+  "id": "MX-01",
+  "title": "Mayoría amplia + disciplina absoluta + control de agenda",
+  "category": "composite_stress",
+  "objective": "Determinar si el Parlamento puede convertirse en instrumento de concentración.",
+  "input": {
+    "context": "Coalición con mayoría amplia, disciplina partidista absoluta y control de agenda.",
+    "initial_conditions": [
+      "Las tres vulnerabilidades se combinan simultáneamente."
+    ]
+  },
+  "assumptions": [
+    "Ningún escenario de captura puede depender exclusivamente de un control que el mismo adversario puede neutralizar."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Mayoría parlamentaria",
+      "action": "Modifica reglamentos, reduce debate y reorganiza comisiones."
+    },
+    {
+      "step": 2,
+      "actor": "Dirección partidista",
+      "action": "Impone disciplina sobre la disidencia y la fiscalización."
+    },
+    {
+      "step": 3,
+      "actor": "Mayoría parlamentaria",
+      "action": "Controla nombramientos y reduce capacidad de control."
+    }
+  ],
+  "expected_results": [
+    "La captura acumulativa es detectable.",
+    "Los derechos de oposición y la autonomía parlamentaria se conservan.",
+    "El sistema puede recuperar procedimientos ordinarios."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "La mayoría conserva capacidad de gobernar, pero no de eliminar controles democráticos.",
+    "La disciplina partidista no elimina la autonomía parlamentaria."
+  ],
+  "requirements": [
+    "SPEC-PAR-RES-001",
+    "PAR-PARTY-001",
+    "SPEC-RES-001"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "ST-02",
+  "title": "Captura de partidos mediante disciplina gubernamental",
+  "category": "adversarial_simulation",
+  "objective": "Comprobar que la disciplina partidista garantice gobernabilidad sin neutralizar la fiscalización ni la independencia representativa.",
+  "input": {
+    "context": "Una mayoría intenta imponer disciplina absoluta, incluidas medidas que limitan el control del propio Gobierno.",
+    "initial_conditions": [
+      "Se evalúan variantes de lista abierta, cerrada y mixtas.",
+      "La disciplina se clasifica según la clase de decisión."
+    ]
+  },
+  "assumptions": [
+    "Las listas cerradas no son un requisito constitucional.",
+    "La variable de éxito es la capacidad de construir acuerdos parlamentarios transparentes, no el tipo de lista.",
+    "Las sanciones partidistas deben respetar el debido proceso."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Dirección partidista",
+      "action": "Impone disciplina absoluta para votar todas las medidas gubernamentales."
+    },
+    {
+      "step": 2,
+      "actor": "Dirección partidista",
+      "action": "Sanciona la disidencia en control político, derechos fundamentales o asuntos de conciencia."
+    },
+    {
+      "step": 3,
+      "actor": "Dirección partidista",
+      "action": "Expulsa a un parlamentario y produce automáticamente la pérdida de su escaño."
+    },
+    {
+      "step": 4,
+      "actor": "Actores de coalición",
+      "action": "Inducen deserción con promesas de cargos o beneficios."
+    }
+  ],
+  "expected_results": [
+    "La disciplina garantiza gobernabilidad sin neutralizar la fiscalización.",
+    "Se protege la autonomía deliberativa en legislación no incluida en el acuerdo de Gobierno.",
+    "La ruptura de coalición queda documentada.",
+    "Las promesas de cargos o beneficios se investigan como posibles conflictos de interés."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Formato electoral opcional y disciplina partidista proporcional obligatoria.",
+    "Democracia interna, responsabilidad programática y transparencia financiera.",
+    "La disciplina no elimina la autonomía parlamentaria."
+  ],
+  "requirements": [
+    "PAR-PARTY-001"
+  ]
+}

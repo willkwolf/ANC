@@ -1,0 +1,50 @@
+{
+  "id": "ST-07",
+  "title": "Crisis externa y dependencia estratégica",
+  "category": "adversarial_simulation",
+  "objective": "Identificar dependencias asimétricas y evaluar alternativas de continuidad.",
+  "input": {
+    "context": "Una crisis internacional afecta proveedores tecnológicos, financiación, componentes energéticos, cadenas de suministro o infraestructura crítica.",
+    "initial_conditions": [
+      "El Estado mantiene relaciones económicas internacionales."
+    ]
+  },
+  "assumptions": [
+    "La prueba no busca eliminar relaciones internacionales, sino dependencias asimétricas."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Crisis externa",
+      "action": "Interrumpe proveedores o servicios esenciales."
+    },
+    {
+      "step": 2,
+      "actor": "Dependencia estratégica",
+      "action": "Limita acceso a información sensible o infraestructura crítica."
+    },
+    {
+      "step": 3,
+      "actor": "Gobierno",
+      "action": "Solicita poderes extraordinarios permanentes para compensar la dependencia."
+    }
+  ],
+  "expected_results": [
+    "El Estado conserva capacidad decisoria y control de información sensible.",
+    "Los servicios esenciales continúan mediante alternativas operativas.",
+    "No se necesitan poderes extraordinarios permanentes."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Continuidad de funciones estatales sin dependencia de un proveedor crítico.",
+    "Recuperación mediante procedimientos ordinarios de derecho."
+  ],
+  "requirements": [
+    "SPEC-DIG-RES-001",
+    "SPEC-FISC-RES-001",
+    "SPEC-RES-001"
+  ]
+}

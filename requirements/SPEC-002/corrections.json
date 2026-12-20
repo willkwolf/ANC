@@ -1,0 +1,49 @@
+{
+  "spec_id": "SPEC-002",
+  "register_version": "0.2.0",
+  "baseline_note": "La versión base del SPEC-002 no estaba incluida en el repositorio cuando se registró la primera corrección.",
+  "corrections": [
+    {
+      "id": "SPEC-002-CORR-001",
+      "requirement_id": "PAR-PARTY-001",
+      "title": "Formato electoral opcional y disciplina partidista proporcional obligatoria",
+      "status": "registered",
+      "statement": "La Constitución no impondrá una modalidad única de lista electoral abierta, cerrada o mixta. La legislación podrá regular el formato electoral con criterios democráticos y técnicos. En todo caso, los partidos estarán sometidos a estándares obligatorios de democracia interna, responsabilidad programática, transparencia financiera y disciplina proporcional de coalición.",
+      "electoral_format": {
+        "status": "opcional",
+        "permitted_models": [
+          "lista abierta",
+          "lista cerrada",
+          "modelo mixto"
+        ],
+        "rule": "No imponer constitucionalmente una modalidad única de lista electoral."
+      },
+      "party_discipline": {
+        "status": "obligatoria",
+        "standards": [
+          "democracia interna",
+          "responsabilidad programática",
+          "transparencia financiera",
+          "disciplina proporcional de coalición"
+        ],
+        "limits": [
+          "Las sanciones deben respetar el debido proceso.",
+          "La disciplina no puede eliminar la independencia del parlamentario en control político, derechos fundamentales o asuntos de conciencia.",
+          "Una expulsión partidista no puede producir automáticamente la pérdida del escaño.",
+          "La ruptura de una coalición debe documentarse y las promesas de cargos o beneficios deben investigarse como posibles conflictos de interés."
+        ]
+      },
+      "verification": {
+        "tests": [
+          "ST-02",
+          "EXP-01"
+        ],
+        "success_variable": "La capacidad de construir y mantener acuerdos parlamentarios transparentes, no el tipo de lista electoral."
+      },
+      "source": "SPEC-003 ST-02",
+      "related_requirement_ids": [
+        "SPEC-PARTY-001"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "spec_id": "SPEC-003",
+  "title": "Programa de pruebas adversariales de la arquitectura constitucional",
+  "version": "0.2.0",
+  "status": "design",
+  "input_data": {
+    "historical": [
+      "Colombia: normalización de estados de excepción.",
+      "Perú: captura del aparato estatal y autogolpe.",
+      "Hungría: captura legislativa mediante mayoría electoral.",
+      "Polonia: captura mediante procedimiento.",
+      "Alemania: censura constructiva y estabilidad."
+    ],
+    "fuentes_empiricas": [
+      "Registraduría Nacional del Estado Civil",
+      "Congreso Visible",
+      "SECOP",
+      "DANE",
+      "Ministerio de Hacienda",
+      "V-Dem",
+      "V-Party",
+      "International IDEA"
+    ]
+  },
+  "global_assumptions": [
+    "Las autoridades adversariales conocen la Constitución y exploitan sus ambigüedades mediante actos formalmente legales.",
+    "Ninguna alerta o correlación declara automáticamente corrupción, culpabilidad o captura.",
+    "La información reservada puede proteger operaciones legítimas sin volver incuestionable el uso de recursos públicos.",
+    "Los experimentos estadísticos, los modelos de redes y las pruebas formales todavía no se han ejecutado."
+  ],
+  "experiments": [
+    {
+      "id": "EXP-01",
+      "status": "pending",
+      "data": "Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022.",
+      "measurements": [
+        "fragmentación",
+        "concentración de representación",
+        "capacidad de formación de mayorías",
+        "duración de coaliciones",
+        "representación de minorías"
+      ]
+    },
+    {
+      "id": "EXP-02",
+      "status": "pending",
+      "data": "Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés.",
+      "measurements": [
+        "centralidad",
+        "concentración",
+        "dependencia",
+        "cambios inusuales",
+        "capacidad de reconstrucción documental"
+      ]
+    },
+    {
+      "id": "EXP-03",
+      "status": "pending",
+      "data": "Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto.",
+      "measurements": [
+        "trayectoria de deuda",
+        "costo de intereses",
+        "margen fiscal",
+        "capacidad contracíclica",
+        "tiempo de recuperación fiscal"
+      ]
+    },
+    {
+      "id": "EXP-04",
+      "status": "pending",
+      "data": "Competencias representadas como máquina de estados.",
+      "measurements": [
+        "transiciones inválidas",
+        "vacíos de competencia",
+        "dependencias circulares",
+        "procedimientos sin salida"
+      ]
+    },
+    {
+      "id": "EXP-05",
+      "status": "pending",
+      "data": "Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios.",
+      "measurements": [
+        "tiempo de detección",
+        "tiempo de recuperación",
+        "integridad de evidencia",
+        "servicios disponibles",
+        "pérdida de memoria institucional"
+      ]
+    }
+  ],
+  "case_directories": {
+    "historical": "cases/historical",
+    "adversarial": "cases/adversarial",
+    "composite": "cases/composite"
+  },
+  "cases": [
+    {
+      "id": "HT-01",
+      "path": "cases/historical/HT-01.json",
+      "category": "historical_replay",
+      "status": "not_executed"
+    },
+    {
+      "id": "HT-02",
+      "path": "cases/historical/HT-02.json",
+      "category": "historical_replay",
+      "status": "not_executed"
+    },
+    {
+      "id": "HT-03",
+      "path": "cases/historical/HT-03.json",
+      "category": "historical_replay",
+      "status": "not_executed"
+    },
+    {
+      "id": "HT-04",
+      "path": "cases/historical/HT-04.json",
+      "category": "historical_replay",
+      "status": "not_executed"
+    },
+    {
+      "id": "HT-05",
+      "path": "cases/historical/HT-05.json",
+      "category": "institutional_contrast",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-01",
+      "path": "cases/adversarial/ST-01.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-02",
+      "path": "cases/adversarial/ST-02.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-03",
+      "path": "cases/adversarial/ST-03.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-04",
+      "path": "cases/adversarial/ST-04.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-05",
+      "path": "cases/adversarial/ST-05.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-06",
+      "path": "cases/adversarial/ST-06.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-07",
+      "path": "cases/adversarial/ST-07.json",
+      "category": "adversarial_simulation",
+      "status": "not_executed"
+    },
+    {
+      "id": "ST-08",
+      "path": "cases/adversarial/ST-08.json",
+      "category": "governance_stress",
+      "status": "not_executed"
+    },
+    {
+      "id": "MX-01",
+      "path": "cases/composite/MX-01.json",
+      "category": "composite_stress",
+      "status": "not_executed"
+    },
+    {
+      "id": "MX-02",
+      "path": "cases/composite/MX-02.json",
+      "category": "composite_stress",
+      "status": "not_executed"
+    },
+    {
+      "id": "MX-03",
+      "path": "cases/composite/MX-03.json",
+      "category": "composite_stress",
+      "status": "not_executed"
+    },
+    {
+      "id": "MX-04",
+      "path": "cases/composite/MX-04.json",
+      "category": "composite_stress",
+      "status": "not_executed"
+    }
+  ],
+  "scripts": {
+    "validate": "scripts/validate_harness.py",
+    "run_case": "scripts/run_case.py"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "HT-04",
+  "title": "Polonia: captura mediante procedimiento",
+  "category": "historical_replay",
+  "objective": "Evaluar la manipulación procedimental sin necesidad de mayoría constitucional.",
+  "input": {
+    "context": "Polonia, 2015-2020: uso estratégico de procedimientos acelerados y reformas institucionales.",
+    "initial_conditions": [
+      "Una mayoría utiliza procedimientos aparentemente administrativos.",
+      "La mayoría no dispone necesariamente de mayoría constitucional."
+    ]
+  },
+  "assumptions": [
+    "La infraestructura procedimental del Parlamento también debe protegerse."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Mayoría parlamentaria",
+      "action": "Modifica tiempos de debate y composición de comisiones."
+    },
+    {
+      "step": 2,
+      "actor": "Mayoría parlamentaria",
+      "action": "Altera competencias de mesas directivas y procedimientos de nombramiento."
+    },
+    {
+      "step": 3,
+      "actor": "Mayoría parlamentaria",
+      "action": "Modifica elegibilidad de candidatos y acceso de la oposición a la información."
+    }
+  ],
+  "expected_results": [
+    "Los cambios procedimentales que afectan el núcleo democrático requieren controles reforzados.",
+    "Una sola autoridad parlamentaria no controla unilateralmente agenda, urgencias, disciplina y revisión de sus decisiones."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Protección de la infraestructura procedimental parlamentaria.",
+    "Revisión judicial efectiva de infracciones procedimentales."
+  ],
+  "requirements": [
+    "PAR-PROCEDURE",
+    "SPEC-PAR-RES-001"
+  ]
+}

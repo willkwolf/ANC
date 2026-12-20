@@ -1,0 +1,10 @@
+{
+  "case_id": "HT-02",
+  "validation_status": "valid",
+  "execution_status": "not_executed",
+  "execution_mode": "structural",
+  "reason": "El harness no incluye un motor de simulación constitucional; este comando valida y prepara el caso.",
+  "expected_results": 4,
+  "evidence_records": 0,
+  "errors": []
+}

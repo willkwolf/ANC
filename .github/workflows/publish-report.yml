@@ -1,0 +1,73 @@
+name: publish-research-report
+
+on:
+  push:
+    branches:
+      - "vibe/**"
+    paths:
+      - ".github/workflows/publish-report.yml"
+      - "harness/SPEC-003/scripts/**"
+      - "harness/SPEC-003/manifest.json"
+      - "harness/SPEC-003/cases/**"
+      - "requirements/**"
+      - "tests/**"
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: github.ref_name != 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar harness
+        run: python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
+      - name: Preparar casos
+        run: python3 -B harness/SPEC-003/scripts/run_all.py
+      - name: Construir informe
+        run: python3 -B harness/SPEC-003/scripts/build_report.py
+      - name: Ejecutar pruebas
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Registrar ejecución
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SOURCE_SHA: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          report = {
+              "workflow_run_id": os.environ["RUN_ID"],
+              "workflow_run_url": os.environ["RUN_URL"],
+              "source_sha": os.environ["SOURCE_SHA"],
+              "branch": os.environ["BRANCH"],
+          }
+          path = Path("harness/SPEC-003/reports/publish-info.json")
+          path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+      - name: Commit y push de reportes
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add harness/SPEC-003/reports
+          if git diff --cached --quiet; then
+            echo "No hay cambios en los reportes."
+            exit 0
+          fi
+          git commit -m "docs: actualizar informe de investigación SPEC-003"
+          git push origin "HEAD:${BRANCH}"

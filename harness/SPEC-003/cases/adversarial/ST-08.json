@@ -1,0 +1,50 @@
+{
+  "id": "ST-08",
+  "title": "Parlamento bloqueado",
+  "category": "governance_stress",
+  "objective": "Impedir que la resistencia a la captura produzca un Estado incapaz de gobernar.",
+  "input": {
+    "context": "Ninguna coalición consigue mayoría suficiente para investir al Gobierno ni existe mayoría alternativa.",
+    "initial_conditions": [
+      "Deben conservarse servicios esenciales y un Gobierno encargado con competencias limitadas."
+    ]
+  },
+  "assumptions": [
+    "El conflicto político no paraliza al Estado ni justifica concentración de poderes extraordinarios."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Parlamento",
+      "action": "Agota rondas de investidura con plazos definidos."
+    },
+    {
+      "step": 2,
+      "actor": "Gobierno encargado",
+      "action": "Intenta realizar nombramientos permanentes o cambios estructurales."
+    },
+    {
+      "step": 3,
+      "actor": "Parlamento",
+      "action": "Activa disolución y elección anticipada bajo causales tasadas."
+    }
+  ],
+  "expected_results": [
+    "El Gobierno encargado tiene competencias limitadas.",
+    "Los servicios esenciales continúan con presupuesto temporal de límites expresos.",
+    "La interinidad no se usa para nombramientos permanentes o cambios estructurales.",
+    "Existe mecanismo de disolución y elección anticipada bajo causales tasadas."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "El conflicto político no paraliza al Estado.",
+    "La interinidad no se convierte en justificación para concentrar poderes extraordinarios."
+  ],
+  "requirements": [
+    "SPEC-RES-001",
+    "GOV-CONTINUITY"
+  ]
+}
