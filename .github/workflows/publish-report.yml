@@ -16,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 jobs:
   publish:
@@ -41,6 +42,17 @@ jobs:
         run: python3 -B harness/SPEC-003/scripts/run_synthetic.py
       - name: Ejecutar pruebas
         run: python3 -B -m unittest discover -s tests -v
+      - name: Detect open PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          count=$(gh pr list --repo "${GITHUB_REPOSITORY}" --head "${BRANCH}" --state open --json number --jq 'length')
+          if [ "$count" -gt 0 ]; then
+            echo "OPEN_PR=true" >> "$GITHUB_ENV"
+          else
+            echo "OPEN_PR=false" >> "$GITHUB_ENV"
+          fi
       - name: Registrar ejecución
         env:
           RUN_ID: ${{ github.run_id }}
@@ -63,6 +75,7 @@ jobs:
           path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           PY
       - name: Commit y push de reportes
+        if: env.OPEN_PR != 'true'
         env:
           BRANCH: ${{ github.ref_name }}
         run: |
