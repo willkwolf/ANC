@@ -1,0 +1,88 @@
+{
+  "id": "EXP-01",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "years": [
+      {
+        "year": 2002,
+        "effective_number_of_parties": 3.3333,
+        "largest_party_share": 0.45,
+        "hhi": 0.3,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 70,
+        "minority_seat_share": 0.05
+      },
+      {
+        "year": 2006,
+        "effective_number_of_parties": 3.7679,
+        "largest_party_share": 0.38,
+        "hhi": 0.2654,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 65,
+        "minority_seat_share": 0.06
+      },
+      {
+        "year": 2010,
+        "effective_number_of_parties": 4.4444,
+        "largest_party_share": 0.3,
+        "hhi": 0.225,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 55,
+        "minority_seat_share": 0.0
+      },
+      {
+        "year": 2014,
+        "effective_number_of_parties": 3.647,
+        "largest_party_share": 0.42,
+        "hhi": 0.2742,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 65,
+        "minority_seat_share": 0.07
+      },
+      {
+        "year": 2018,
+        "effective_number_of_parties": 4.2088,
+        "largest_party_share": 0.33,
+        "hhi": 0.2376,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 59,
+        "minority_seat_share": 0.09
+      },
+      {
+        "year": 2022,
+        "effective_number_of_parties": 4.6296,
+        "largest_party_share": 0.28,
+        "hhi": 0.216,
+        "minimum_winning_coalition_parties": [
+          "partido_a",
+          "partido_b"
+        ],
+        "minimum_winning_coalition_seats": 52,
+        "minority_seat_share": 0.0
+      }
+    ],
+    "average_effective_number_of_parties": 4.0052,
+    "average_coalition_duration_years": 3.6667
+  },
+  "limitations": [
+    "Asignaciones de escaños sintéticas; no evalúan reglas electorales reales ni magnitude de circunscripción.",
+    "La duración de coaliciones es simplificada y no modela negociación real."
+  ]
+}

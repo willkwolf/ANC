@@ -1,0 +1,50 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "cases_executed": 5,
+  "cases_with_gaps": 5,
+  "cases": [
+    {
+      "case_id": "HT-01",
+      "status": "synthetic_replayed",
+      "gaps": [
+        "caducidad_de_facultades: presente=False, evidencia=True"
+      ]
+    },
+    {
+      "case_id": "HT-02",
+      "status": "synthetic_replayed",
+      "gaps": [
+        "continuidad_parlamentaria: presente=False, evidencia=True",
+        "auditoria_presupuestaria: presente=False, evidencia=False"
+      ]
+    },
+    {
+      "case_id": "HT-03",
+      "status": "synthetic_replayed",
+      "gaps": [
+        "deliberacion_reforzada: presente=False, evidencia=True"
+      ]
+    },
+    {
+      "case_id": "HT-04",
+      "status": "synthetic_replayed",
+      "gaps": [
+        "salvaguardas_procedimentales: presente=False, evidencia=True",
+        "control_de_agenda: presente=False, evidencia=True"
+      ]
+    },
+    {
+      "case_id": "HT-05",
+      "status": "synthetic_replayed",
+      "gaps": [
+        "acuerdo_de_alternativa: presente=False, evidencia=True",
+        "resolucion_fragmentacion: presente=False, evidencia=False"
+      ]
+    }
+  ],
+  "limitations": [
+    "Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos."
+  ],
+  "errors": []
+}

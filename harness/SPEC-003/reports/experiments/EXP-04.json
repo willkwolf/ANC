@@ -1,0 +1,96 @@
+{
+  "id": "EXP-04",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "sequences": [
+      {
+        "id": "valid_coalition",
+        "final_state": "invested",
+        "path": [
+          "invested",
+          "confidence_lost",
+          "constructive_no_confidence",
+          "invested"
+        ],
+        "invalid_transitions": []
+      },
+      {
+        "id": "valid_emergency",
+        "final_state": "invested",
+        "path": [
+          "invested",
+          "emergency_declared",
+          "judicial_review",
+          "emergency_ended",
+          "invested"
+        ],
+        "invalid_transitions": []
+      },
+      {
+        "id": "invalid_transition",
+        "final_state": "invested",
+        "path": [
+          "invested"
+        ],
+        "invalid_transitions": [
+          {
+            "state": "invested",
+            "event": "emergency_ended"
+          }
+        ]
+      },
+      {
+        "id": "intentional_no_exit",
+        "final_state": "opaque_emergency",
+        "path": [
+          "invested",
+          "emergency_declared",
+          "opaque_emergency",
+          "opaque_emergency"
+        ],
+        "invalid_transitions": []
+      }
+    ],
+    "invalid_transition_count": 1,
+    "states_without_exit": [
+      "opaque_emergency"
+    ],
+    "cycles": [
+      [
+        "confidence_lost",
+        "constructive_no_confidence",
+        "invested"
+      ],
+      [
+        "confidence_lost",
+        "invested",
+        "provisional"
+      ],
+      [
+        "emergency_declared",
+        "emergency_ended",
+        "invested"
+      ],
+      [
+        "emergency_declared",
+        "emergency_ended",
+        "invested",
+        "judicial_review"
+      ],
+      [
+        "emergency_declared",
+        "judicial_review"
+      ],
+      [
+        "opaque_emergency"
+      ]
+    ],
+    "duplicate_transitions": []
+  },
+  "limitations": [
+    "Modelo formal sintético; la transición opaque_emergency es un caso negativo deliberado.",
+    "No demuestra completitud de la arquitectura constitucional real."
+  ]
+}

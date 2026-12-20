@@ -1,0 +1,184 @@
+{
+  "case_id": "ST-08",
+  "synthetic": true,
+  "not_empirical": true,
+  "evaluations": [
+    {
+      "variant": "baseline",
+      "profile": "capture",
+      "equilibrium": false,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 5.0,
+          "best_pure_deviation": "capturar",
+          "best_payoff": 5.0,
+          "is_equilibrium": true
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 1.0,
+          "best_pure_deviation": "fiscalizar",
+          "best_payoff": 2.0,
+          "is_equilibrium": false
+        }
+      ],
+      "deviations": [
+        {
+          "player": "opponent",
+          "best_pure_deviation": "fiscalizar",
+          "current_payoff": 1.0,
+          "best_payoff": 2.0
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "profile": "controls",
+      "equilibrium": false,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 3.0,
+          "best_pure_deviation": "capturar",
+          "best_payoff": 4.0,
+          "is_equilibrium": false
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 2.0,
+          "best_pure_deviation": "cooperar",
+          "best_payoff": 3.0,
+          "is_equilibrium": false
+        }
+      ],
+      "deviations": [
+        {
+          "player": "actor",
+          "best_pure_deviation": "capturar",
+          "current_payoff": 3.0,
+          "best_payoff": 4.0
+        },
+        {
+          "player": "opponent",
+          "best_pure_deviation": "cooperar",
+          "current_payoff": 2.0,
+          "best_payoff": 3.0
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "profile": "mixed",
+      "equilibrium": false,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 3.5,
+          "best_pure_deviation": "capturar",
+          "best_payoff": 4.5,
+          "is_equilibrium": false
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 2.0,
+          "best_pure_deviation": "cooperar",
+          "best_payoff": 2.0,
+          "is_equilibrium": true
+        }
+      ],
+      "deviations": [
+        {
+          "player": "actor",
+          "best_pure_deviation": "capturar",
+          "current_payoff": 3.5,
+          "best_payoff": 4.5
+        }
+      ]
+    },
+    {
+      "variant": "reform",
+      "profile": "capture",
+      "equilibrium": false,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 2.0,
+          "best_pure_deviation": "respetar",
+          "best_payoff": 3.0,
+          "is_equilibrium": false
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 2.0,
+          "best_pure_deviation": "cooperar",
+          "best_payoff": 2.0,
+          "is_equilibrium": true
+        }
+      ],
+      "deviations": [
+        {
+          "player": "actor",
+          "best_pure_deviation": "respetar",
+          "current_payoff": 2.0,
+          "best_payoff": 3.0
+        }
+      ]
+    },
+    {
+      "variant": "reform",
+      "profile": "controls",
+      "equilibrium": true,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 4.0,
+          "best_pure_deviation": "respetar",
+          "best_payoff": 4.0,
+          "is_equilibrium": true
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 3.0,
+          "best_pure_deviation": "fiscalizar",
+          "best_payoff": 3.0,
+          "is_equilibrium": true
+        }
+      ],
+      "deviations": []
+    },
+    {
+      "variant": "reform",
+      "profile": "mixed",
+      "equilibrium": false,
+      "players": [
+        {
+          "player": "actor",
+          "current_payoff": 2.25,
+          "best_pure_deviation": "respetar",
+          "best_payoff": 3.5,
+          "is_equilibrium": false
+        },
+        {
+          "player": "opponent",
+          "current_payoff": 2.0,
+          "best_pure_deviation": "cooperar",
+          "best_payoff": 2.0,
+          "is_equilibrium": true
+        }
+      ],
+      "deviations": [
+        {
+          "player": "actor",
+          "best_pure_deviation": "respetar",
+          "current_payoff": 2.25,
+          "best_payoff": 3.5
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
+    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+  ]
+}

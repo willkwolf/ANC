@@ -1,0 +1,15 @@
+{
+  "case_id": "HT-01",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_replayed",
+  "controls_total": 4,
+  "controls_present": 3,
+  "evidence_complete": true,
+  "gaps": [
+    "caducidad_de_facultades: presente=False, evidencia=True"
+  ],
+  "limitations": [
+    "Replay sintético cualitativo; no reproduce por sí solo hechos históricos reales."
+  ]
+}

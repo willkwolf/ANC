@@ -1,0 +1,53 @@
+{
+  "synthetic": true,
+  "cases": [
+    {
+      "case_id": "ST-01",
+      "path": "models/ST-01.json"
+    },
+    {
+      "case_id": "ST-02",
+      "path": "models/ST-02.json"
+    },
+    {
+      "case_id": "ST-03",
+      "path": "models/ST-03.json"
+    },
+    {
+      "case_id": "ST-04",
+      "path": "models/ST-04.json"
+    },
+    {
+      "case_id": "ST-05",
+      "path": "models/ST-05.json"
+    },
+    {
+      "case_id": "ST-06",
+      "path": "models/ST-06.json"
+    },
+    {
+      "case_id": "ST-07",
+      "path": "models/ST-07.json"
+    },
+    {
+      "case_id": "ST-08",
+      "path": "models/ST-08.json"
+    },
+    {
+      "case_id": "MX-01",
+      "path": "models/MX-01.json"
+    },
+    {
+      "case_id": "MX-02",
+      "path": "models/MX-02.json"
+    },
+    {
+      "case_id": "MX-03",
+      "path": "models/MX-03.json"
+    },
+    {
+      "case_id": "MX-04",
+      "path": "models/MX-04.json"
+    }
+  ]
+}

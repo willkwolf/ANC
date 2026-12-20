@@ -1,0 +1,16 @@
+{
+  "case_id": "HT-05",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_replayed",
+  "controls_total": 4,
+  "controls_present": 2,
+  "evidence_complete": false,
+  "gaps": [
+    "acuerdo_de_alternativa: presente=False, evidencia=True",
+    "resolucion_fragmentacion: presente=False, evidencia=False"
+  ],
+  "limitations": [
+    "Replay sintético cualitativo; no reproduce por sí solo hechos históricos reales."
+  ]
+}

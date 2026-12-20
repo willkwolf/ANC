@@ -33,12 +33,22 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   └── composite/
 │       ├── data/
 │       │   ├── inputs/
+│       │   │   └── synthetic/
 │       │   └── evidence/
+│       ├── game/
+│       │   ├── registry.json
+│       │   └── models/
 │       ├── scripts/
 │       │   ├── validate_harness.py
 │       │   ├── run_case.py
 │       │   ├── run_all.py
-│       │   └── build_report.py
+│       │   ├── build_report.py
+│       │   ├── generate_synthetic.py
+│       │   ├── run_historical.py
+│       │   ├── run_games.py
+│       │   ├── run_experiments.py
+│       │   ├── run_synthetic.py
+│       │   └── build_synthetic_report.py
 │       └── reports/
 ├── skills/
 │   ├── README.md
@@ -65,7 +75,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 3. Cada caso contiene entrada, supuestos, eventos, resultados esperados, evidencia y criterios.
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
-6. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
+7. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
 
@@ -108,6 +119,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 ## Brechas conocidas
 
 - SPEC-002 sin línea base versionada.
-- Sin motor de simulación constitucional.
-- EXP-01 a EXP-05 pendientes.
-- Sin evidencia de ejecución de casos HT, ST o MX.
+- Sin motor empírico de simulación constitucional; el motor sintético está disponible.
+- EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
+- Sin evidencia empírica de ejecución de casos HT, ST o MX.
+- Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.

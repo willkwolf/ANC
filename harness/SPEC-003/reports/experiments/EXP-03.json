@@ -1,0 +1,325 @@
+{
+  "id": "EXP-03",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "series": [
+      {
+        "year": 2000,
+        "debt_to_gdp": 44.976,
+        "interest_cost_gdp": 2.2645,
+        "fiscal_margin_gdp": -2.946,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.955,
+        "inflation": 3.091,
+        "public_investment_gdp": 2.596
+      },
+      {
+        "year": 2001,
+        "debt_to_gdp": 45.011,
+        "interest_cost_gdp": 2.4968,
+        "fiscal_margin_gdp": -1.644,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.316,
+        "inflation": 2.462,
+        "public_investment_gdp": 2.566
+      },
+      {
+        "year": 2002,
+        "debt_to_gdp": 45.221,
+        "interest_cost_gdp": 1.9151,
+        "fiscal_margin_gdp": -3.354,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.967,
+        "inflation": 2.313,
+        "public_investment_gdp": 3.507
+      },
+      {
+        "year": 2003,
+        "debt_to_gdp": 47.938,
+        "interest_cost_gdp": 2.7488,
+        "fiscal_margin_gdp": -2.555,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.487,
+        "inflation": 3.7,
+        "public_investment_gdp": 3.191
+      },
+      {
+        "year": 2004,
+        "debt_to_gdp": 45.616,
+        "interest_cost_gdp": 2.284,
+        "fiscal_margin_gdp": -2.908,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.135,
+        "inflation": 3.465,
+        "public_investment_gdp": 3.091
+      },
+      {
+        "year": 2005,
+        "debt_to_gdp": 49.747,
+        "interest_cost_gdp": 2.9425,
+        "fiscal_margin_gdp": -1.709,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.401,
+        "inflation": 3.352,
+        "public_investment_gdp": 2.644
+      },
+      {
+        "year": 2006,
+        "debt_to_gdp": 46.958,
+        "interest_cost_gdp": 2.5263,
+        "fiscal_margin_gdp": -2.143,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.026,
+        "inflation": 3.851,
+        "public_investment_gdp": 3.095
+      },
+      {
+        "year": 2007,
+        "debt_to_gdp": 51.498,
+        "interest_cost_gdp": 2.8072,
+        "fiscal_margin_gdp": -2.409,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.209,
+        "inflation": 2.18,
+        "public_investment_gdp": 3.532
+      },
+      {
+        "year": 2008,
+        "debt_to_gdp": 60.292,
+        "interest_cost_gdp": 4.7769,
+        "fiscal_margin_gdp": -4.537,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.438,
+        "inflation": 2.131,
+        "public_investment_gdp": 3.048
+      },
+      {
+        "year": 2009,
+        "debt_to_gdp": 60.906,
+        "interest_cost_gdp": 4.49,
+        "fiscal_margin_gdp": -5.724,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.461,
+        "inflation": 3.91,
+        "public_investment_gdp": 3.485
+      },
+      {
+        "year": 2010,
+        "debt_to_gdp": 56.048,
+        "interest_cost_gdp": 2.8074,
+        "fiscal_margin_gdp": -3.405,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.375,
+        "inflation": 2.467,
+        "public_investment_gdp": 3.035
+      },
+      {
+        "year": 2011,
+        "debt_to_gdp": 51.506,
+        "interest_cost_gdp": 2.8653,
+        "fiscal_margin_gdp": -3.318,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.8,
+        "inflation": 3.365,
+        "public_investment_gdp": 2.964
+      },
+      {
+        "year": 2012,
+        "debt_to_gdp": 51.9,
+        "interest_cost_gdp": 2.7917,
+        "fiscal_margin_gdp": -1.489,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.788,
+        "inflation": 2.859,
+        "public_investment_gdp": 3.147
+      },
+      {
+        "year": 2013,
+        "debt_to_gdp": 51.956,
+        "interest_cost_gdp": 2.1655,
+        "fiscal_margin_gdp": -2.662,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.633,
+        "inflation": 2.86,
+        "public_investment_gdp": 2.818
+      },
+      {
+        "year": 2014,
+        "debt_to_gdp": 54.772,
+        "interest_cost_gdp": 2.7884,
+        "fiscal_margin_gdp": -3.794,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.649,
+        "inflation": 2.375,
+        "public_investment_gdp": 2.996
+      },
+      {
+        "year": 2015,
+        "debt_to_gdp": 53.309,
+        "interest_cost_gdp": 2.9277,
+        "fiscal_margin_gdp": -2.086,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.401,
+        "inflation": 3.132,
+        "public_investment_gdp": 2.948
+      },
+      {
+        "year": 2016,
+        "debt_to_gdp": 54.471,
+        "interest_cost_gdp": 2.3521,
+        "fiscal_margin_gdp": -2.013,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 3.434,
+        "inflation": 3.448,
+        "public_investment_gdp": 3.535
+      },
+      {
+        "year": 2017,
+        "debt_to_gdp": 54.79,
+        "interest_cost_gdp": 3.1006,
+        "fiscal_margin_gdp": -2.521,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.377,
+        "inflation": 3.183,
+        "public_investment_gdp": 2.843
+      },
+      {
+        "year": 2018,
+        "debt_to_gdp": 56.587,
+        "interest_cost_gdp": 2.599,
+        "fiscal_margin_gdp": -1.945,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.23,
+        "inflation": 3.673,
+        "public_investment_gdp": 3.275
+      },
+      {
+        "year": 2019,
+        "debt_to_gdp": 57.785,
+        "interest_cost_gdp": 3.1926,
+        "fiscal_margin_gdp": -2.424,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.611,
+        "inflation": 3.161,
+        "public_investment_gdp": 3.609
+      },
+      {
+        "year": 2020,
+        "debt_to_gdp": 75.431,
+        "interest_cost_gdp": 4.1578,
+        "fiscal_margin_gdp": -3.392,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.533,
+        "inflation": 2.973,
+        "public_investment_gdp": 3.03
+      },
+      {
+        "year": 2021,
+        "debt_to_gdp": 70.639,
+        "interest_cost_gdp": 3.5044,
+        "fiscal_margin_gdp": -3.124,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.009,
+        "inflation": 8.151,
+        "public_investment_gdp": 3.233
+      },
+      {
+        "year": 2022,
+        "debt_to_gdp": 71.195,
+        "interest_cost_gdp": 5.5988,
+        "fiscal_margin_gdp": -5.406,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.359,
+        "inflation": 8.601,
+        "public_investment_gdp": 3.756
+      },
+      {
+        "year": 2023,
+        "debt_to_gdp": 63.587,
+        "interest_cost_gdp": 3.1539,
+        "fiscal_margin_gdp": -4.37,
+        "countercyclical_capacity_gdp": 0,
+        "growth": -0.235,
+        "inflation": 2.847,
+        "public_investment_gdp": 3.682
+      },
+      {
+        "year": 2024,
+        "debt_to_gdp": 61.551,
+        "interest_cost_gdp": 3.3521,
+        "fiscal_margin_gdp": -2.968,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.972,
+        "inflation": 3.731,
+        "public_investment_gdp": 3.547
+      },
+      {
+        "year": 2025,
+        "debt_to_gdp": 62.2,
+        "interest_cost_gdp": 3.3787,
+        "fiscal_margin_gdp": -2.831,
+        "countercyclical_capacity_gdp": 0,
+        "growth": 2.683,
+        "inflation": 3.506,
+        "public_investment_gdp": 3.548
+      }
+    ],
+    "max_debt_to_gdp": 75.431,
+    "max_interest_cost_gdp": 5.5988,
+    "min_fiscal_margin_gdp": -5.724,
+    "average_countercyclical_capacity_gdp": 0.0,
+    "average_public_investment_gdp": 3.1816,
+    "shock_years": [
+      2008,
+      2009,
+      2010,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "recovery": [
+      {
+        "shock_year": 2008,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2009,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2010,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2020,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2021,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2022,
+        "recovery_year": null,
+        "years_to_recovery": null
+      },
+      {
+        "shock_year": 2023,
+        "recovery_year": null,
+        "years_to_recovery": null
+      }
+    ]
+  },
+  "limitations": [
+    "Series macro sintéticas; no constituyen pronóstico ni evaluación de política fiscal real.",
+    "La recuperación se define con una regla simplificada de deuda y margen fiscal."
+  ]
+}

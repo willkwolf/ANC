@@ -1,7 +1,7 @@
 {
   "spec_id": "SPEC-003",
   "title": "Programa de pruebas adversariales de la arquitectura constitucional",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "design",
   "input_data": {
     "historical": [
@@ -26,7 +26,7 @@
     "Las autoridades adversariales conocen la Constitución y exploitan sus ambigüedades mediante actos formalmente legales.",
     "Ninguna alerta o correlación declara automáticamente corrupción, culpabilidad o captura.",
     "La información reservada puede proteger operaciones legítimas sin volver incuestionable el uso de recursos públicos.",
-    "Los experimentos estadísticos, los modelos de redes y las pruebas formales todavía no se han ejecutado."
+    "Los experimentos empíricos con microdatos no se han ejecutado; las ejecuciones sintéticas están separadas, etiquetadas y no constituyen evidencia empírica."
   ],
   "experiments": [
     {
@@ -39,7 +39,12 @@
         "capacidad de formación de mayorías",
         "duración de coaliciones",
         "representación de minorías"
-      ]
+      ],
+      "synthetic": {
+        "status": "executed",
+        "data": "data/inputs/synthetic/exp-01/",
+        "report": "reports/experiments/EXP-01.json"
+      }
     },
     {
       "id": "EXP-02",
@@ -51,7 +56,12 @@
         "dependencia",
         "cambios inusuales",
         "capacidad de reconstrucción documental"
-      ]
+      ],
+      "synthetic": {
+        "status": "executed",
+        "data": "data/inputs/synthetic/exp-02/",
+        "report": "reports/experiments/EXP-02.json"
+      }
     },
     {
       "id": "EXP-03",
@@ -63,7 +73,12 @@
         "margen fiscal",
         "capacidad contracíclica",
         "tiempo de recuperación fiscal"
-      ]
+      ],
+      "synthetic": {
+        "status": "executed",
+        "data": "data/inputs/synthetic/exp-03/",
+        "report": "reports/experiments/EXP-03.json"
+      }
     },
     {
       "id": "EXP-04",
@@ -74,7 +89,12 @@
         "vacíos de competencia",
         "dependencias circulares",
         "procedimientos sin salida"
-      ]
+      ],
+      "synthetic": {
+        "status": "executed",
+        "data": "data/inputs/synthetic/exp-04/",
+        "report": "reports/experiments/EXP-04.json"
+      }
     },
     {
       "id": "EXP-05",
@@ -86,7 +106,12 @@
         "integridad de evidencia",
         "servicios disponibles",
         "pérdida de memoria institucional"
-      ]
+      ],
+      "synthetic": {
+        "status": "executed",
+        "data": "data/inputs/synthetic/exp-05/",
+        "report": "reports/experiments/EXP-05.json"
+      }
     }
   ],
   "case_directories": {
@@ -201,5 +226,21 @@
   "scripts": {
     "validate": "scripts/validate_harness.py",
     "run_case": "scripts/run_case.py"
+  },
+  "synthetic": {
+    "status": "executed",
+    "notice": "Datos, replays y modelos sintéticos; no evidencia empírica ni causal.",
+    "data_root": "data/inputs/synthetic",
+    "game_registry": "game/registry.json",
+    "report": "reports/synthetic-report.md",
+    "results": "reports/synthetic-results.json",
+    "historical_report": "reports/historical/summary.json",
+    "games_report": "reports/games/summary.json",
+    "experiments_report": "reports/experiments/summary.json",
+    "limitations": [
+      "Datos sintéticos deterministas; no representan casos reales.",
+      "Modelos de juego de dos jugadores con payoffs ilustrativos.",
+      "La transición opaque_emergency es un caso negativo deliberado para pruebas del detector."
+    ]
   }
 }

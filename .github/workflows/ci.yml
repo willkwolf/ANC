@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   research:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,6 +28,8 @@ jobs:
         run: python3 -B harness/SPEC-003/scripts/run_all.py
       - name: Construir informe
         run: python3 -B harness/SPEC-003/scripts/build_report.py
+      - name: Ejecutar pipeline sintético
+        run: python3 -B harness/SPEC-003/scripts/run_synthetic.py
       - name: Ejecutar pruebas
         run: python3 -B -m unittest discover -s tests -v
       - name: Publicar artefactos

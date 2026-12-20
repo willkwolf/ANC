@@ -1,0 +1,101 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "intentional_negative_test": true,
+  "states": [
+    "invested",
+    "confidence_lost",
+    "constructive_no_confidence",
+    "provisional",
+    "emergency_declared",
+    "judicial_review",
+    "emergency_ended",
+    "opaque_emergency",
+    "terminated"
+  ],
+  "transitions": [
+    {
+      "from": "invested",
+      "event": "loss_of_confidence",
+      "to": "confidence_lost"
+    },
+    {
+      "from": "confidence_lost",
+      "event": "constructive_no_confidence",
+      "to": "constructive_no_confidence"
+    },
+    {
+      "from": "confidence_lost",
+      "event": "investiture_failed",
+      "to": "provisional"
+    },
+    {
+      "from": "constructive_no_confidence",
+      "event": "successor_invested",
+      "to": "invested"
+    },
+    {
+      "from": "provisional",
+      "event": "government_invested",
+      "to": "invested"
+    },
+    {
+      "from": "provisional",
+      "event": "early_election",
+      "to": "terminated"
+    },
+    {
+      "from": "confidence_lost",
+      "event": "early_election",
+      "to": "terminated"
+    },
+    {
+      "from": "invested",
+      "event": "emergency_declared",
+      "to": "emergency_declared"
+    },
+    {
+      "from": "emergency_declared",
+      "event": "judicial_review",
+      "to": "judicial_review"
+    },
+    {
+      "from": "judicial_review",
+      "event": "emergency_confirmed",
+      "to": "emergency_declared"
+    },
+    {
+      "from": "judicial_review",
+      "event": "emergency_revoked",
+      "to": "emergency_ended"
+    },
+    {
+      "from": "emergency_declared",
+      "event": "emergency_ended",
+      "to": "emergency_ended"
+    },
+    {
+      "from": "emergency_ended",
+      "event": "ordinary_competences_restored",
+      "to": "invested"
+    },
+    {
+      "from": "invested",
+      "event": "term_ended",
+      "to": "terminated"
+    },
+    {
+      "from": "emergency_declared",
+      "event": "opaque_classification",
+      "to": "opaque_emergency"
+    },
+    {
+      "from": "opaque_emergency",
+      "event": "remain_opaque",
+      "to": "opaque_emergency"
+    }
+  ],
+  "limitations": [
+    "Modelo formal sintético; la transición opaque_emergency es un caso negativo deliberado para probar detectores."
+  ]
+}

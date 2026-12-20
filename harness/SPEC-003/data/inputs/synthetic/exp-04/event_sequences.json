@@ -1,0 +1,40 @@
+{
+  "synthetic": true,
+  "sequences": [
+    {
+      "id": "valid_coalition",
+      "initial_state": "invested",
+      "events": [
+        "loss_of_confidence",
+        "constructive_no_confidence",
+        "successor_invested"
+      ]
+    },
+    {
+      "id": "valid_emergency",
+      "initial_state": "invested",
+      "events": [
+        "emergency_declared",
+        "judicial_review",
+        "emergency_revoked",
+        "ordinary_competences_restored"
+      ]
+    },
+    {
+      "id": "invalid_transition",
+      "initial_state": "invested",
+      "events": [
+        "emergency_ended"
+      ]
+    },
+    {
+      "id": "intentional_no_exit",
+      "initial_state": "invested",
+      "events": [
+        "emergency_declared",
+        "opaque_classification",
+        "remain_opaque"
+      ]
+    }
+  ]
+}

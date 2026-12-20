@@ -34,12 +34,12 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 ## Estado conocido
 
-- SPEC-003 está en diseño, harness `0.2.0`.
-- Hay 17 casos indexados y ninguno tiene evidencia de ejecución.
-- `EXP-01` a `EXP-05` están pendientes.
+- SPEC-003 está en diseño, harness `0.3.0`.
+- Hay 17 casos indexados y ninguno tiene evidencia empírica de ejecución.
+- `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
-- No hay motor de simulación constitucional configurado.
-- El pipeline estructural genera `harness/SPEC-003/reports/research-report.md`; los experimentos empíricos siguen pendientes.
+- No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
+- El pipeline estructural genera `harness/SPEC-003/reports/research-report.md`; el pipeline sintético genera `reports/synthetic-report.md` con limitaciones y errores.
 
 ## Comandos
 
@@ -49,14 +49,16 @@ Desde la raíz del repositorio:
 python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
 python3 -B harness/SPEC-003/scripts/run_all.py
 python3 -B harness/SPEC-003/scripts/build_report.py
+python3 -B harness/SPEC-003/scripts/run_synthetic.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts, casos, manifiesto, requisitos o tests. El workflow commitea los reportes en `harness/SPEC-003/reports/` y deja `publish-info.json` con el ID del run y el SHA de origen para trazabilidad; los cambios que solo tocan reportes no lo disparan de nuevo. CI ignora cambios que solo modifican `harness/SPEC-003/reports/` para evitar runs recursivos.
+La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts, casos, manifiesto, requisitos o tests. El workflow commitea los reportes en `harness/SPEC-003/reports/` y deja `publish-info.json` con el ID del run y el SHA de origen para trazabilidad; los cambios que solo tocan reportes no lo disparan de nuevo. CI ignora cambios que solo modifican `harness/SPEC-003/reports/` para evitar runs recursivos. Si existe un PR abierto para la rama, el workflow de publicación no commitea y utiliza los artefactos de CI.
 
 ## Reglas de continuidad
 
 - No inventar contenido de la línea base del SPEC-002.
+- No presentar resultados sintéticos como empíricos; documentar limitaciones y errores en `reports/synthetic-report.md`.
 - No marcar un caso como ejecutado sin registros en `observed_evidence` y, cuando corresponda, en `data/evidence/`.
 - Mantener sincronizados el id, categoría, ruta y estado entre `manifest.json` y cada caso.
 - Al agregar un caso, indexarlo en el manifiesto y actualizar la especificación si cambia el catálogo.

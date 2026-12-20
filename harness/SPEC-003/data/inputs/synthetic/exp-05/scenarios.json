@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "scenarios": [
+    {
+      "id": "provider_loss",
+      "incident_time": 0,
+      "records_total": 100,
+      "records_intact": 95,
+      "services_total": 10,
+      "services_available_end": 9,
+      "memory_lost": 5,
+      "events": [
+        {
+          "type": "detection",
+          "time": 2
+        },
+        {
+          "type": "alternative_activated",
+          "time": 5
+        },
+        {
+          "type": "service_restored",
+          "time": 8
+        }
+      ]
+    },
+    {
+      "id": "credential_compromise",
+      "incident_time": 0,
+      "records_total": 100,
+      "records_intact": 98,
+      "services_total": 10,
+      "services_available_end": 10,
+      "memory_lost": 2,
+      "events": [
+        {
+          "type": "detection",
+          "time": 1
+        },
+        {
+          "type": "credentials_rotated",
+          "time": 4
+        },
+        {
+          "type": "service_restored",
+          "time": 6
+        }
+      ]
+    },
+    {
+      "id": "mass_staff_change",
+      "incident_time": 0,
+      "records_total": 100,
+      "records_intact": 80,
+      "services_total": 10,
+      "services_available_end": 8,
+      "memory_lost": 20,
+      "events": [
+        {
+          "type": "detection",
+          "time": 3
+        },
+        {
+          "type": "handover_complete",
+          "time": 10
+        },
+        {
+          "type": "service_restored",
+          "time": 12
+        }
+      ]
+    }
+  ]
+}
