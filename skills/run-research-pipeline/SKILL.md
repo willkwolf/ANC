@@ -23,7 +23,7 @@ Para validar el harness, preparar todos los casos, generar reportes y comprobar 
    ```
 
 3. Revisa `harness/SPEC-003/reports/research-report.md` y `harness/SPEC-003/reports/synthetic-report.md`, incluyendo limitaciones y errores.
-4. Para publicar en remoto, haz push en una rama `vibe/**` con cambios en scripts, casos, manifiesto, requisitos o tests. El workflow `publish-report.yml` generará y commiteará los reportes automáticamente; si existe un PR abierto, no commitea y utiliza los artefactos de CI.
+4. Para publicar en remoto, haz push en una rama `vibe/**` con cambios en scripts, casos, manifiesto, requisitos o tests. El workflow `publish-report.yml` generará y commiteará los reportes automáticamente; si existe un PR abierto, no commitea y utiliza los artefactos de CI. En `main`, `publish-main.yml` ejecuta el pipeline y commitea solo los reportes modificados, sin force-push.
 
 ## Salidas
 

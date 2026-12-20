@@ -11,7 +11,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
-│       └── publish-report.yml
+│       ├── publish-report.yml
+│       └── publish-main.yml
 ├── AGENTS.md
 ├── README.md
 ├── specs/
@@ -64,7 +65,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes.
-- `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions y registra `publish-info.json`.
+- `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
 
