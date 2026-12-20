@@ -30,6 +30,7 @@ Para validar el harness, preparar todos los casos, generar reportes y comprobar 
 - Reportes JSON de los casos en `reports/cases/`.
 - Informe Markdown en `reports/research-report.md`.
 - Resultado de tests.
+- `publish-info.json` cuando el workflow de publicación commitea en remoto.
 
 ## Reglas
 

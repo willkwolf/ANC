@@ -54,7 +54,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes.
-- `.github/workflows/`: ejecuta el pipeline en CI y publica reportes desde Actions.
+- `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions y registra `publish-info.json`.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
 

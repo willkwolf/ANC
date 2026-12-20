@@ -16,7 +16,7 @@ Harness versión `0.2.0`, en fase de diseño.
 - `data/inputs/`: documentación y datos de entrada cuando estén disponibles.
 - `data/evidence/`: evidencia observada cuando exista.
 - `scripts/`: validador, runner y pipeline de reportes.
-- `reports/`: reportes generados por los scripts.
+- `reports/`: reportes generados por los scripts y `publish-info.json` con trazabilidad del workflow de publicación.
 
 ## Comandos
 
