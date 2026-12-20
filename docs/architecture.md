@@ -8,6 +8,10 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       ├── ci.yml
+│       └── publish-report.yml
 ├── AGENTS.md
 ├── README.md
 ├── specs/
@@ -32,7 +36,9 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   └── evidence/
 │       ├── scripts/
 │       │   ├── validate_harness.py
-│       │   └── run_case.py
+│       │   ├── run_case.py
+│       │   ├── run_all.py
+│       │   └── build_report.py
 │       └── reports/
 ├── skills/
 │   ├── README.md
@@ -48,6 +54,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes.
+- `.github/workflows/`: ejecuta el pipeline en CI y publica reportes desde Actions.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
 
@@ -95,7 +102,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 4. Identificar la fuente canónica de la tarea.
 5. Ejecutar el validador antes de cambiar.
 6. Hacer el cambio mínimo y actualizar índice, documentación o evidencia cuando corresponda.
-7. Ejecutar validador, runner y tests.
+7. Ejecutar el pipeline (`run_all.py` y `build_report.py`) y los tests.
 8. Revisar diff y entregar según la sesión.
 
 ## Brechas conocidas

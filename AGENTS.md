@@ -19,6 +19,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 | `specs/` | Especificaciones normativas y estado de líneas base |
 | `requirements/` | Registro versionado de requisitos y correcciones |
 | `harness/SPEC-003/` | Manifiesto, casos, datos, scripts y reportes del harness |
+| `.github/workflows/` | CI y publicación de reportes mediante GitHub Actions |
 | `skills/` | Acciones repetibles catalogadas para agentes |
 | `tests/` | Pruebas automatizadas del harness |
 | `docs/` | Arquitectura y reglas de continuidad |
@@ -38,6 +39,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - `EXP-01` a `EXP-05` están pendientes.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor de simulación constitucional configurado.
+- El pipeline estructural genera `harness/SPEC-003/reports/research-report.md`; los experimentos empíricos siguen pendientes.
 
 ## Comandos
 
@@ -45,9 +47,12 @@ Desde la raíz del repositorio:
 
 ```bash
 python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
-python3 -B harness/SPEC-003/scripts/run_case.py ST-02 --output harness/SPEC-003/reports/ST-02-preparation.json
+python3 -B harness/SPEC-003/scripts/run_all.py
+python3 -B harness/SPEC-003/scripts/build_report.py
 python3 -B -m unittest discover -s tests -v
 ```
+
+La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts, casos, manifiesto, requisitos o tests. El workflow commitea los reportes en `harness/SPEC-003/reports/`; los cambios que solo tocan reportes no lo disparan de nuevo.
 
 ## Reglas de continuidad
 

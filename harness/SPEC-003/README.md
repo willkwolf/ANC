@@ -15,7 +15,7 @@ Harness versión `0.2.0`, en fase de diseño.
 - `cases/`: un JSON por caso, organizado por tipo.
 - `data/inputs/`: documentación y datos de entrada cuando estén disponibles.
 - `data/evidence/`: evidencia observada cuando exista.
-- `scripts/`: validador y runner estructural.
+- `scripts/`: validador, runner y pipeline de reportes.
 - `reports/`: reportes generados por los scripts.
 
 ## Comandos
@@ -24,8 +24,11 @@ Desde la raíz del repositorio:
 
 ```bash
 python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
-python3 -B harness/SPEC-003/scripts/run_case.py ST-02 --output harness/SPEC-003/reports/ST-02-preparation.json
+python3 -B harness/SPEC-003/scripts/run_all.py
+python3 -B harness/SPEC-003/scripts/build_report.py
 python3 -B -m unittest discover -s tests -v
 ```
+
+El pipeline guarda el informe completo en `reports/research-report.md` y los reportes de casos en `reports/cases/`.
 
 La validación comprueba estructura, índice, estados y corrección `PAR-PARTY-001`. No ejecuta simulaciones ni genera evidencia empírica.

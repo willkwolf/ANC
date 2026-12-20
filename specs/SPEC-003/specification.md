@@ -120,3 +120,4 @@ El Estado debe mantener capacidad de detectar, contener y corregir intentos de c
 - Las correcciones de requisitos están en `requirements/SPEC-002/corrections.json`.
 - Las acciones repetibles están catalogadas en `skills/README.md`.
 - Las reglas generales para agentes están en `AGENTS.md`.
+- El pipeline de reportes está en `harness/SPEC-003/scripts/` y los workflows en `.github/workflows/`.
