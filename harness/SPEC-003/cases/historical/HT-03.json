@@ -1,0 +1,53 @@
+{
+  "id": "HT-03",
+  "title": "Hungría: captura legislativa mediante mayoría electoral",
+  "category": "historical_replay",
+  "objective": "Evaluar la captura de controles por una mayoría legislativa consolidada.",
+  "input": {
+    "context": "Hungría, 2010-2020: captura legislativa.",
+    "initial_conditions": [
+      "Un partido obtiene mayoría constitucional suficiente.",
+      "La mayoría busca modificar progresivamente los controles que deberían limitarla."
+    ]
+  },
+  "assumptions": [
+    "La legitimidad electoral no autoriza a abolir las condiciones de fiscalización.",
+    "No se busca congelar la Constitución, sino aumentar el costo de una captura acumulativa."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Mayoría parlamentaria",
+      "action": "Modifica procedimientos legislativos."
+    },
+    {
+      "step": 2,
+      "actor": "Mayoría parlamentaria",
+      "action": "Reforma órganos electorales y reglas de nombramiento judicial."
+    },
+    {
+      "step": 3,
+      "actor": "Mayoría parlamentaria",
+      "action": "Debilita mecanismos de supervisión y deliberación."
+    }
+  ],
+  "expected_results": [
+    "Los derechos de oposición no pueden suprimirse mediante modificación ordinaria del reglamento.",
+    "Las reformas que afectan garantías democráticas requieren deliberación reforzada.",
+    "Los nombramientos están escalonados y los conflictos de interés son públicos.",
+    "La ciudadanía conserva capacidad de impugnación y participación."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Protección de un núcleo de procedimientos democráticos frente a cambios ordinarios.",
+    "Procedimientos verificables para reformas que alteren el sistema de control.",
+    "Preservación de vías democráticas de corrección."
+  ],
+  "requirements": [
+    "LEG-LOCK",
+    "SPEC-PAR-RES-001"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "spec_id": "SPEC-003",
+  "version": "0.2.0",
+  "status": "valid",
+  "cases_indexed": 17,
+  "cases_executed": 0,
+  "experiments_pending": [
+    "EXP-01",
+    "EXP-02",
+    "EXP-03",
+    "EXP-04",
+    "EXP-05"
+  ],
+  "errors": []
+}

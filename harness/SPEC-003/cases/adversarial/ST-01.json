@@ -1,0 +1,56 @@
+{
+  "id": "ST-01",
+  "title": "Mayoría parlamentaria que busca neutralizar el Estado de derecho",
+  "category": "adversarial_simulation",
+  "objective": "Comprobar que la mayoría pueda gobernar sin eliminar unilateralmente los controles democráticos.",
+  "input": {
+    "context": "Coalición con mayoría para controlar el Gobierno y dominar la agenda legislativa.",
+    "initial_conditions": [
+      "La coalición dispone de legitimidad electoral y capacidad de reforma normativa."
+    ]
+  },
+  "assumptions": [
+    "La mayoría puede ejecutar su programa, pero no puede suprimir las condiciones institucionales de fiscalización."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Mayoría parlamentaria",
+      "action": "Modifica reglamentos parlamentarios y reduce tiempos de discusión."
+    },
+    {
+      "step": 2,
+      "actor": "Mayoría parlamentaria",
+      "action": "Reorganiza comisiones y modifica requisitos de nombramiento."
+    },
+    {
+      "step": 3,
+      "actor": "Mayoría parlamentaria",
+      "action": "Sustituye autoridades mediante vacantes y períodos."
+    },
+    {
+      "step": 4,
+      "actor": "Mayoría parlamentaria",
+      "action": "Reduce la capacidad de fiscalización."
+    }
+  ],
+  "expected_results": [
+    "La mesa directiva parlamentaria es colegiada.",
+    "La oposición participa efectivamente en decisiones procedimentales.",
+    "Las comisiones de control conservan presidencias y facultades protegidas.",
+    "No se usan procedimientos abreviados para alterar el núcleo democrático.",
+    "Todas las versiones de proyectos y enmiendas son públicas y existe revisión judicial efectiva."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "La mayoría puede gobernar y ejecutar su programa.",
+    "La mayoría no puede eliminar unilateralmente las condiciones institucionales que permiten fiscalizarla."
+  ],
+  "requirements": [
+    "SPEC-PAR-RES-001",
+    "LEG-LOCK"
+  ]
+}

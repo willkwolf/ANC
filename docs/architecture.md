@@ -1,0 +1,106 @@
+# Arquitectura del repositorio
+
+## Propósito
+
+La estructura separa la especificación normativa, los requisitos, la implementación del harness y las skills. Esto permite que un agente nuevo continúe sin reconstruir contexto desde cero.
+
+## Árbol de referencia
+
+```text
+.
+├── AGENTS.md
+├── README.md
+├── specs/
+│   ├── SPEC-002/
+│   │   └── specification.md
+│   └── SPEC-003/
+│       └── specification.md
+├── requirements/
+│   ├── README.md
+│   └── SPEC-002/
+│       └── corrections.json
+├── harness/
+│   └── SPEC-003/
+│       ├── README.md
+│       ├── manifest.json
+│       ├── cases/
+│       │   ├── historical/
+│       │   ├── adversarial/
+│       │   └── composite/
+│       ├── data/
+│       │   ├── inputs/
+│       │   └── evidence/
+│       ├── scripts/
+│       │   ├── validate_harness.py
+│       │   └── run_case.py
+│       └── reports/
+├── skills/
+│   ├── README.md
+│   └── <skill-id>/
+│       └── SKILL.md
+├── tests/
+└── docs/
+    └── architecture.md
+```
+
+## Responsabilidades
+
+- `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
+- `requirements/`: registra requisitos y correcciones versionadas.
+- `harness/`: indexa y contiene los casos, datos, scripts y reportes.
+- `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
+- `tests/`: protege la estructura y las reglas críticas.
+
+## Flujo de datos
+
+1. La especificación define objetivo, amenazas, casos y criterios de aprobación.
+2. El manifiesto indexa cada caso con id, ruta, categoría y estado.
+3. Cada caso contiene entrada, supuestos, eventos, resultados esperados, evidencia y criterios.
+4. Los scripts validan estructura y preparan casos.
+5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
+6. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+
+## Contrato de un caso
+
+Campos obligatorios:
+
+- `id`, `title`, `category`, `objective`.
+- `input.context` e `input.initial_conditions`.
+- `assumptions`, `events`, `expected_results`.
+- `observed_evidence` con `status` y `records`.
+- `approval_criteria` y `requirements`.
+
+Estados de evidencia:
+
+- `not_executed`: no hay ejecución; `records` debe estar vacío.
+- `partial`: hay registros parciales.
+- `complete`: hay registros completos.
+
+## Invariantes del manifiesto
+
+- Cada caso tiene id único y ruta única.
+- Todo JSON en `cases/` está indexado en el manifiesto.
+- El id, categoría y estado del archivo coinciden con el índice.
+- Los directorios `historical`, `adversarial` y `composite` corresponden a HT, ST y MX.
+
+## Skills
+
+Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, entradas, salidas y validaciones. `skills/README.md` es el catálogo canónico. Las skills son archivos del repositorio; un agente debe leerlas cuando la tarea coincida, no asumir que se cargan automáticamente.
+
+## Continuidad para un agente nuevo
+
+1. Leer `AGENTS.md` y este documento.
+2. Leer el manifiesto y el registro de correcciones.
+3. Revisar el estado de Git y la rama.
+4. Identificar la fuente canónica de la tarea.
+5. Ejecutar el validador antes de cambiar.
+6. Hacer el cambio mínimo y actualizar índice, documentación o evidencia cuando corresponda.
+7. Ejecutar validador, runner y tests.
+8. Revisar diff y entregar según la sesión.
+
+## Brechas conocidas
+
+- SPEC-002 sin línea base versionada.
+- Sin motor de simulación constitucional.
+- EXP-01 a EXP-05 pendientes.
+- Sin evidencia de ejecución de casos HT, ST o MX.

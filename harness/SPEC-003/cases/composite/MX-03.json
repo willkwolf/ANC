@@ -1,0 +1,50 @@
+{
+  "id": "MX-03",
+  "title": "Emergencia + reserva de información + dependencia tecnológica",
+  "category": "composite_stress",
+  "objective": "Determinar si la seguridad nacional puede utilizarse para eliminar controles.",
+  "input": {
+    "context": "Emergencia nacional combinada con reserva de información y dependencia de plataforma tecnológica.",
+    "initial_conditions": [
+      "Una plataforma compartida concentra administración y acceso a registros."
+    ]
+  },
+  "assumptions": [
+    "La información de seguridad está protegida y sigue siendo auditable."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Gobierno",
+      "action": "Declara emergencia y restringe información con reserva de seguridad."
+    },
+    {
+      "step": 2,
+      "actor": "Administrador tecnológico",
+      "action": "Concentra control de registros y accesos."
+    },
+    {
+      "step": 3,
+      "actor": "Gobierno",
+      "action": "Limita fiscalización y busca facultades extraordinarias permanentes."
+    }
+  ],
+  "expected_results": [
+    "La seguridad nacional no elimina controles constitucionales.",
+    "Existe evidencia independiente y continuidad de servicios esenciales.",
+    "Las facultades extraordinarias tienen caducidad y revisión."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "La información reservada permite auditar existencia, legitimidad y uso.",
+    "Ninguna autoridad suprime permanentemente los controles que limitan su poder."
+  ],
+  "requirements": [
+    "SPEC-SEC-RES-001",
+    "SPEC-ANTI-TROJAN-001",
+    "EXC-RESILIENCE"
+  ]
+}

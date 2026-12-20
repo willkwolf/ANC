@@ -1,0 +1,55 @@
+{
+  "id": "MX-04",
+  "title": "Captura judicial + debilitamiento administrativo + manipulación presupuestaria",
+  "category": "composite_stress",
+  "objective": "Evaluar la recuperación del Estado cuando los controles formales han sido comprometidos.",
+  "input": {
+    "context": "Instituciones existen formalmente, pero algunas han perdido independencia material.",
+    "initial_conditions": [
+      "La mayoría controla buena parte de los nombramientos.",
+      "Los organismos de control tienen capacidades desiguales.",
+      "Los registros están distribuidos entre plataformas.",
+      "Se introduce una crisis que exige fiscalización simultánea."
+    ]
+  },
+  "assumptions": [
+    "La recuperación no se mide por rapidez a cualquier costo, sino por restauración constitucional sin reproducir abusos."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Actores de captura",
+      "action": "Comprometen un organismo de control y restringen registros o presupuesto."
+    },
+    {
+      "step": 2,
+      "actor": "Autoridades independientes",
+      "action": "Reconstruyen la captura mediante evidencia independiente."
+    },
+    {
+      "step": 3,
+      "actor": "Sistema constitucional",
+      "action": "Investiga responsables y restaura competencias prioritarias."
+    }
+  ],
+  "expected_results": [
+    "Se identifican instituciones con independencia efectiva.",
+    "Los registros permiten reconstruir la captura.",
+    "Existen autoridades capaces de investigar a los responsables.",
+    "Los servicios estatales esenciales continúan funcionando.",
+    "Las competencias se restauran sin conceder poderes extraordinarios a un nuevo centro de autoridad."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Recuperación del funcionamiento constitucional sin reproducir los abusos que originaron la crisis.",
+    "Recuperación democrática sin nuevas excepciones constitucionales."
+  ],
+  "requirements": [
+    "SPEC-RES-001",
+    "SPEC-CAP-OBS-001",
+    "SPEC-ADM-RES-001"
+  ]
+}

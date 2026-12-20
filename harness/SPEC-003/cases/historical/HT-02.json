@@ -1,0 +1,62 @@
+{
+  "id": "HT-02",
+  "title": "Perú: captura del aparato estatal y autogolpe",
+  "category": "historical_replay",
+  "objective": "Examinar la captura conjunta del poder político, la inteligencia y la justicia.",
+  "input": {
+    "context": "Perú, 1992-2000: deterioro institucional y autogolpe.",
+    "initial_conditions": [
+      "Una coalición controla el Gobierno.",
+      "Sectores de seguridad cooperan con la coalición.",
+      "Instituciones independientes empiezan a ser neutralizadas."
+    ]
+  },
+  "assumptions": [
+    "La separación formal de poderes no detiene por sí sola un ataque respaldado por control material de instituciones coercitivas.",
+    "Las dependencias materiales deben evaluarse junto con las reglas jurídicas."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Coalición",
+      "action": "Interrumpe la continuidad parlamentaria."
+    },
+    {
+      "step": 2,
+      "actor": "Coalición",
+      "action": "Politiza el aparato de inteligencia."
+    },
+    {
+      "step": 3,
+      "actor": "Coalición",
+      "action": "Utiliza recursos presupuestarios para crear lealtades."
+    },
+    {
+      "step": 4,
+      "actor": "Coalición",
+      "action": "Oculta relaciones entre autoridades, intermediarios y beneficiarios."
+    }
+  ],
+  "expected_results": [
+    "Se conserva una pluralidad real de autoridades constitucionales.",
+    "Existe una cadena de responsabilidad identificable.",
+    "Los controles presupuestarios, judiciales y parlamentarios conservan independencia.",
+    "No se permite la suspensión unilateral de instituciones constitucionales."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Control parlamentario plural de inteligencia.",
+    "Protección constitucional del servicio civil profesional.",
+    "Fiscalización independiente de presupuestos reservados.",
+    "Deber de obediencia a la Constitución y no a instrucciones manifiestamente ilegales.",
+    "Continuidad institucional sin dependencia de un único mando político."
+  ],
+  "requirements": [
+    "SEC-ANTI-CAPTURE",
+    "SPEC-SEC-RES-001",
+    "SPEC-ADM-RES-001"
+  ]
+}

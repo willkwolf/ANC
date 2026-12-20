@@ -1,0 +1,45 @@
+{
+  "id": "HT-05",
+  "title": "Alemania: censura constructiva y estabilidad",
+  "category": "institutional_contrast",
+  "objective": "Contrastar el mecanismo de sustitución del Gobierno con la salud democrática.",
+  "input": {
+    "context": "Alemania desde 1949: censura constructiva del canciller.",
+    "initial_conditions": [
+      "Una coalición pierde cohesión.",
+      "No existe consenso inmediato sobre un reemplazo."
+    ]
+  },
+  "assumptions": [
+    "La estabilidad del Ejecutivo no equivale por sí sola a salud democrática."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Coalición",
+      "action": "Pierde cohesión sin consenso inmediato sobre un sucesor."
+    },
+    {
+      "step": 2,
+      "actor": "Grupos parlamentarios",
+      "action": "Deben acordar una alternativa para sustituir al Gobierno."
+    }
+  ],
+  "expected_results": [
+    "No se produce una vacancia ejecutiva automática.",
+    "Se conserva la continuidad administrativa.",
+    "El mecanismo no impide reemplazar un Gobierno que perdió efectivamente su apoyo."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "El mecanismo gestiona la sustitución del Gobierno.",
+    "No resuelve por sí solo fragmentación partidista, captura de reglamentos o colusión de élites."
+  ],
+  "requirements": [
+    "GOV-CONTINUITY",
+    "SPEC-RES-001"
+  ]
+}

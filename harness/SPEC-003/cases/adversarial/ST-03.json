@@ -1,0 +1,50 @@
+{
+  "id": "ST-03",
+  "title": "Colusión entre élites: captura transversal",
+  "category": "adversarial_simulation",
+  "objective": "Comprobar si las redes de influencia y conflictos de interés pueden reconstruirse.",
+  "input": {
+    "context": "Dirigentes de varias organizaciones acuerdan distribuir posiciones de poder e influencia económica.",
+    "initial_conditions": [
+      "La red mantiene una apariencia de pluralismo y competencia.",
+      "No se presupone que compartir relaciones constituya delito."
+    ]
+  },
+  "assumptions": [
+    "Las alertas generan indicios de investigación, nunca declaraciones automáticas de corrupción o captura."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Red de élites",
+      "action": "Coordina nombramientos institucionales y financiamiento de organizaciones políticas."
+    },
+    {
+      "step": 2,
+      "actor": "Red de élites",
+      "action": "Vincula contratistas, beneficiarios finales e intermediarios."
+    },
+    {
+      "step": 3,
+      "actor": "Red de élites",
+      "action": "Modifica criterios técnicos, contractuales, regulatorios o presupuestarios."
+    }
+  ],
+  "expected_results": [
+    "Las relaciones relevantes pueden reconstruirse mediante registros relacionados legalmente.",
+    "Las alertas no declaran automáticamente culpabilidad.",
+    "Si un órgano de control es comprometido, otras autoridades autorizadas pueden acceder a registros independientes."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Observabilidad de nombramientos, intereses, financiación, contratistas, reuniones y cambios de criterios.",
+    "Prohibición de monopolio de evidencia."
+  ],
+  "requirements": [
+    "SPEC-CAP-OBS-001",
+    "SPEC-RES-001"
+  ]
+}

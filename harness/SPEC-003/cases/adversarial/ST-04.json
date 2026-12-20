@@ -1,0 +1,49 @@
+{
+  "id": "ST-04",
+  "title": "Troyano institucional: dependencia oculta",
+  "category": "adversarial_simulation",
+  "objective": "Demostrar si una dependencia tecnológica concentrada puede comprometer otras instituciones.",
+  "input": {
+    "context": "Una solución de modernización legalmente contratada crea dependencia técnica, contractual o administrativa transversal.",
+    "initial_conditions": [
+      "Una plataforma de interoperabilidad se convierte en único medio de consulta, permisos o validación."
+    ]
+  },
+  "assumptions": [
+    "El riesgo no es el origen público o privado, sino la concentración de capacidades."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Administrador de plataforma",
+      "action": "Concentra capacidades para alterar registros o suspender accesos de órganos de control."
+    },
+    {
+      "step": 2,
+      "actor": "Proveedor",
+      "action": "Convierte la plataforma en dependencia única de varias autoridades."
+    },
+    {
+      "step": 3,
+      "actor": "Red team",
+      "action": "Compromete credenciales y evalúa continuidad y auditabilidad."
+    }
+  ],
+  "expected_results": [
+    "Separación de dominios de administración y custodia.",
+    "Hay copias independientes, portabilidad demostrable y control institucional de credenciales.",
+    "Existen alternativas para servicios esenciales y procedimientos de continuidad fuera de línea.",
+    "El historial de accesos y modificaciones está protegido y es auditable por terceros."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Ninguna dependencia tecnológica crítica confiere competencias políticas implícitas a proveedor, administrador o autoridad centralizadora."
+  ],
+  "requirements": [
+    "SPEC-ANTI-TROJAN-001",
+    "SPEC-DIG-RES-001"
+  ]
+}

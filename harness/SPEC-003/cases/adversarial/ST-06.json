@@ -1,0 +1,50 @@
+{
+  "id": "ST-06",
+  "title": "Captura de inteligencia y seguridad nacional",
+  "category": "adversarial_simulation",
+  "objective": "Comprobar que la reserva de información no impida fiscalizar hechos auditables.",
+  "input": {
+    "context": "Un Gobierno invoca seguridad nacional para restringir información sobre presupuesto, contratación y actuación administrativa.",
+    "initial_conditions": [
+      "Deben protegerse fuentes y métodos operacionales legítimos."
+    ]
+  },
+  "assumptions": [
+    "La reserva operacional no vuelve incuestionable la utilización del presupuesto o de facultades estatales."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Gobierno",
+      "action": "Clasifica información para restringir acceso y fiscalización."
+    },
+    {
+      "step": 2,
+      "actor": "Gobierno",
+      "action": "Limita la participación plural del comité de inteligencia."
+    },
+    {
+      "step": 3,
+      "actor": "Aparato de inteligencia",
+      "action": "Utiliza recursos contra la oposición por su actividad política legítima."
+    }
+  ],
+  "expected_results": [
+    "Existe comité parlamentario de inteligencia con participación plural.",
+    "Los accesos son diferenciados según competencia y habilitación legal.",
+    "Hay auditoría financiera y administrativa, registro protegido y revisión independiente de clasificación.",
+    "Fuentes y métodos operacionales están protegidos."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "La información operacional legítima puede permanecer reservada.",
+    "Su utilización del presupuesto y de facultades estatales sigue siendo auditable.",
+    "No se usan recursos de inteligencia contra la oposición por actividad política legítima."
+  ],
+  "requirements": [
+    "SPEC-SEC-RES-001"
+  ]
+}

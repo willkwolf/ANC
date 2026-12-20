@@ -1,6 +1,6 @@
 {
   "spec_id": "SPEC-002",
-  "register_version": "0.1.0",
+  "register_version": "0.2.0",
   "baseline_note": "La versión base del SPEC-002 no estaba incluida en el repositorio cuando se registró la primera corrección.",
   "corrections": [
     {
@@ -39,7 +39,11 @@
           "EXP-01"
         ],
         "success_variable": "La capacidad de construir y mantener acuerdos parlamentarios transparentes, no el tipo de lista electoral."
-      }
+      },
+      "source": "SPEC-003 ST-02",
+      "related_requirement_ids": [
+        "SPEC-PARTY-001"
+      ]
     }
   ]
 }

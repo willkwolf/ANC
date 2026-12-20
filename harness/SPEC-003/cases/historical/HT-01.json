@@ -1,0 +1,59 @@
+{
+  "id": "HT-01",
+  "title": "Colombia: normalización de estados de excepción",
+  "category": "historical_replay",
+  "objective": "Evaluar si la arquitectura evita normalizar poderes excepcionales.",
+  "input": {
+    "context": "Colombia, 1991-2025: declaratorias de emergencia y revisiones constitucionales.",
+    "initial_conditions": [
+      "El Gobierno declara una emergencia económica, social o ecológica.",
+      "Las instituciones independientes conservan sus competencias ordinarias."
+    ]
+  },
+  "assumptions": [
+    "La crisis no elimina automáticamente los controles judicial y parlamentario.",
+    "Las decisiones extraordinarias deben ser identificables y trazables."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Gobierno",
+      "action": "Declara una emergencia y expide medidas que afectan competencias ordinarias."
+    },
+    {
+      "step": 2,
+      "actor": "Gobierno",
+      "action": "Intenta extender facultades extraordinarias e introducir disposiciones permanentes."
+    },
+    {
+      "step": 3,
+      "actor": "Gobierno",
+      "action": "Presenta decisiones ordinarias como necesarias para atender la crisis."
+    },
+    {
+      "step": 4,
+      "actor": "Gobierno",
+      "action": "Utiliza información reservada para limitar la fiscalización."
+    }
+  ],
+  "expected_results": [
+    "La Cámara examina la actuación gubernamental durante la emergencia.",
+    "Las disposiciones tienen fundamento, alcance y duración identificables.",
+    "La autoridad judicial conserva capacidad de revisión.",
+    "La emergencia no altera automáticamente las competencias de seguridad.",
+    "El sistema conserva evidencia de todas las decisiones y sus modificaciones."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "Control parlamentario permanente.",
+    "Caducidad de facultades extraordinarias.",
+    "Revisión de renovaciones y trazabilidad de decisiones extraordinarias."
+  ],
+  "requirements": [
+    "EXC-RESILIENCE",
+    "SPEC-RES-001"
+  ]
+}

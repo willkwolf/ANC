@@ -1,0 +1,68 @@
+# AGENTS.md
+
+## Propósito
+
+Este repositorio reúne la arquitectura constitucional de Colombia, sus requisitos y el harness de pruebas adversariales del SPEC-003. Todo agente que trabaje aquí debe leer este archivo y `docs/architecture.md` antes de modificar contenido.
+
+## Inicio rápido
+
+1. Identifica si la tarea toca especificación, requisito, caso, evidencia o skill.
+2. Revisa `git status` y la rama actual.
+3. Lee la fuente canónica indicada en `docs/architecture.md`.
+4. Si la tarea coincide con una skill, lee su `SKILL.md` desde `skills/`.
+5. Ejecuta las validaciones antes de entregar.
+
+## Estructura canónica
+
+| Ruta | Responsable |
+|---|---|
+| `specs/` | Especificaciones normativas y estado de líneas base |
+| `requirements/` | Registro versionado de requisitos y correcciones |
+| `harness/SPEC-003/` | Manifiesto, casos, datos, scripts y reportes del harness |
+| `skills/` | Acciones repetibles catalogadas para agentes |
+| `tests/` | Pruebas automatizadas del harness |
+| `docs/` | Arquitectura y reglas de continuidad |
+
+## Fuentes de verdad
+
+- SPEC-003 normativo: `specs/SPEC-003/specification.md`.
+- Índice de casos: `harness/SPEC-003/manifest.json`.
+- Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
+- Evidencia de ejecución: `harness/SPEC-003/data/evidence/` y `observed_evidence` de cada caso.
+- Catálogo de skills: `skills/README.md`.
+
+## Estado conocido
+
+- SPEC-003 está en diseño, harness `0.2.0`.
+- Hay 17 casos indexados y ninguno tiene evidencia de ejecución.
+- `EXP-01` a `EXP-05` están pendientes.
+- La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
+- No hay motor de simulación constitucional configurado.
+
+## Comandos
+
+Desde la raíz del repositorio:
+
+```bash
+python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
+python3 -B harness/SPEC-003/scripts/run_case.py ST-02 --output harness/SPEC-003/reports/ST-02-preparation.json
+python3 -B -m unittest discover -s tests -v
+```
+
+## Reglas de continuidad
+
+- No inventar contenido de la línea base del SPEC-002.
+- No marcar un caso como ejecutado sin registros en `observed_evidence` y, cuando corresponda, en `data/evidence/`.
+- Mantener sincronizados el id, categoría, ruta y estado entre `manifest.json` y cada caso.
+- Al agregar un caso, indexarlo en el manifiesto y actualizar la especificación si cambia el catálogo.
+- Al agregar una skill, catalogarla en `skills/README.md` con propósito, entradas y salidas.
+- No editar manualmente reportes generados; regenerarlos con los scripts.
+- Mantener JSON válido y las pruebas en verde.
+
+## Flujo de cambio
+
+1. Leer la documentación relacionada.
+2. Hacer el cambio mínimo y coherente con la estructura.
+3. Ejecutar validador, runner cuando corresponda y tests.
+4. Revisar `git diff` y `git status`.
+5. Commit y entrega según las autorizaciones de la sesión.
