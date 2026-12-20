@@ -2,7 +2,11 @@ name: research-pipeline
 
 on:
   push:
+    paths-ignore:
+      - "harness/SPEC-003/reports/**"
   pull_request:
+    paths-ignore:
+      - "harness/SPEC-003/reports/**"
 
 permissions:
   contents: read
