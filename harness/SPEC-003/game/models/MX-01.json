@@ -1,0 +1,108 @@
+{
+  "case_id": "MX-01",
+  "synthetic": true,
+  "not_empirical": true,
+  "description": "Modelo sintético ilustrativo para MX-01; no representa preferencias reales.",
+  "players": [
+    "actor",
+    "opponent"
+  ],
+  "actions": [
+    [
+      "capturar",
+      "respetar"
+    ],
+    [
+      "cooperar",
+      "fiscalizar"
+    ]
+  ],
+  "payoffs": {
+    "baseline": {
+      "actor": [
+        [
+          5,
+          4
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "opponent": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    "reform": {
+      "actor": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "opponent": [
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    }
+  },
+  "strategy_profiles": {
+    "capture": [
+      {
+        "type": "pure",
+        "action": "capturar"
+      },
+      {
+        "type": "pure",
+        "action": "cooperar"
+      }
+    ],
+    "controls": [
+      {
+        "type": "pure",
+        "action": "respetar"
+      },
+      {
+        "type": "pure",
+        "action": "fiscalizar"
+      }
+    ],
+    "mixed": [
+      {
+        "type": "mixed",
+        "probs": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "type": "mixed",
+        "probs": [
+          0.5,
+          0.5
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
+    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+  ]
+}

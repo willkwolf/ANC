@@ -1,0 +1,15 @@
+{
+  "case_id": "HT-03",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_replayed",
+  "controls_total": 4,
+  "controls_present": 3,
+  "evidence_complete": true,
+  "gaps": [
+    "deliberacion_reforzada: presente=False, evidencia=True"
+  ],
+  "limitations": [
+    "Replay sintético cualitativo; no reproduce por sí solo hechos históricos reales."
+  ]
+}

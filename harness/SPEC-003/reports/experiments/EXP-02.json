@@ -1,0 +1,64 @@
+{
+  "id": "EXP-02",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "entities": 12,
+    "edges": 72,
+    "top_centrality": [
+      {
+        "entity_id": "actor_s01",
+        "weighted_degree": 189.49,
+        "share_of_total_weight": 0.4462
+      },
+      {
+        "entity_id": "actor_s03",
+        "weighted_degree": 86.24,
+        "share_of_total_weight": 0.2031
+      },
+      {
+        "entity_id": "actor_s11",
+        "weighted_degree": 82.61,
+        "share_of_total_weight": 0.1945
+      },
+      {
+        "entity_id": "actor_s09",
+        "weighted_degree": 73.97,
+        "share_of_total_weight": 0.1742
+      },
+      {
+        "entity_id": "actor_s10",
+        "weighted_degree": 64.37,
+        "share_of_total_weight": 0.1516
+      }
+    ],
+    "top_actor_share_of_total_weight": 0.4462,
+    "max_distinct_sources_per_target": 7,
+    "year_over_year_changes": [
+      {
+        "from_year": 2020,
+        "to_year": 2021,
+        "change_percent": -2.288,
+        "unusual": false
+      },
+      {
+        "from_year": 2021,
+        "to_year": 2022,
+        "change_percent": -11.127,
+        "unusual": false
+      },
+      {
+        "from_year": 2022,
+        "to_year": 2023,
+        "change_percent": 6.066,
+        "unusual": false
+      }
+    ],
+    "documentary_reconstruction_coverage": 0.8889
+  },
+  "limitations": [
+    "Red sintética; centralidad y concentración no declaran corrupción ni captura.",
+    "No hay verificación jurídica de identidades, contratos o beneficiarios finales."
+  ]
+}

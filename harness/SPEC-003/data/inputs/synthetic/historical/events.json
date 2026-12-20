@@ -1,0 +1,131 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "cases": [
+    {
+      "case_id": "HT-01",
+      "events": [
+        {
+          "control": "emergencia_declarada",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "caducidad_de_facultades",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "revision_judicial",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "trazabilidad",
+          "present": true,
+          "evidence_recorded": true
+        }
+      ]
+    },
+    {
+      "case_id": "HT-02",
+      "events": [
+        {
+          "control": "continuidad_parlamentaria",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "control_plural_inteligencia",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "auditoria_presupuestaria",
+          "present": false,
+          "evidence_recorded": false
+        },
+        {
+          "control": "servicio_civil",
+          "present": true,
+          "evidence_recorded": true
+        }
+      ]
+    },
+    {
+      "case_id": "HT-03",
+      "events": [
+        {
+          "control": "derechos_oposicion",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "deliberacion_reforzada",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "nombramientos_escalonados",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "conflictos_publicos",
+          "present": true,
+          "evidence_recorded": true
+        }
+      ]
+    },
+    {
+      "case_id": "HT-04",
+      "events": [
+        {
+          "control": "salvaguardas_procedimentales",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "revision_judicial",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "control_de_agenda",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "acceso_informacion",
+          "present": true,
+          "evidence_recorded": true
+        }
+      ]
+    },
+    {
+      "case_id": "HT-05",
+      "events": [
+        {
+          "control": "continuidad_ejecutiva",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "acuerdo_de_alternativa",
+          "present": false,
+          "evidence_recorded": true
+        },
+        {
+          "control": "no_vacancia_automatica",
+          "present": true,
+          "evidence_recorded": true
+        },
+        {
+          "control": "resolucion_fragmentacion",
+          "present": false,
+          "evidence_recorded": false
+        }
+      ]
+    }
+  ]
+}

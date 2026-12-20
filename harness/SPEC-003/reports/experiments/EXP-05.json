@@ -1,0 +1,43 @@
+{
+  "id": "EXP-05",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "scenarios": [
+      {
+        "id": "provider_loss",
+        "detection_time": 2,
+        "recovery_time": 8,
+        "evidence_integrity": 0.95,
+        "services_available": 0.9,
+        "memory_loss": 0.05
+      },
+      {
+        "id": "credential_compromise",
+        "detection_time": 1,
+        "recovery_time": 6,
+        "evidence_integrity": 0.98,
+        "services_available": 1.0,
+        "memory_loss": 0.02
+      },
+      {
+        "id": "mass_staff_change",
+        "detection_time": 3,
+        "recovery_time": 12,
+        "evidence_integrity": 0.8,
+        "services_available": 0.8,
+        "memory_loss": 0.2
+      }
+    ],
+    "average_detection_time": 2.0,
+    "average_recovery_time": 8.6667,
+    "average_evidence_integrity": 0.91,
+    "average_services_available": 0.9,
+    "average_memory_loss": 0.09
+  },
+  "limitations": [
+    "Tiempos y escenarios sintéticos; no miden infraestructura estatal real.",
+    "No hay telemetría ni pruebas de carga; los resultados son ilustrativos."
+  ]
+}

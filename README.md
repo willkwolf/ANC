@@ -18,5 +18,6 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 ```bash
 python3 -B harness/SPEC-003/scripts/run_all.py
 python3 -B harness/SPEC-003/scripts/build_report.py
+python3 -B harness/SPEC-003/scripts/run_synthetic.py
 python3 -B -m unittest discover -s tests -v
 ```

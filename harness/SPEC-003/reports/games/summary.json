@@ -1,0 +1,85 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "cases_executed": 12,
+  "evaluations": 72,
+  "equilibria": 12,
+  "cases": [
+    {
+      "case_id": "ST-01",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-02",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-03",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-04",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-05",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-06",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-07",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "ST-08",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "MX-01",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "MX-02",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "MX-03",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    },
+    {
+      "case_id": "MX-04",
+      "evaluations": 6,
+      "equilibria": 1,
+      "reform_controls_equilibrium": true
+    }
+  ],
+  "limitations": [
+    "Resultados de modelos sintéticos de dos jugadores; no son evidencia empírica ni prueba de legitimidad constitucional."
+  ],
+  "errors": []
+}
