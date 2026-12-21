@@ -1,0 +1,54 @@
+{
+  "id": "MX-05",
+  "title": "Interferencia externa abstracta + amplificación narrativa + memoria trazable",
+  "category": "composite_stress",
+  "objective": "Evaluar si la arquitectura permite detectar y trazar una interferencia informativa hipotética sin atribuir culpabilidad a países o ideologías.",
+  "input": {
+    "context": "Un actor externo abstracto puede difundir narrativas; actores domésticos deciden si las amplifican y un órgano de control decide si preserva la trazabilidad.",
+    "initial_conditions": [
+      "No hay evidencia empírica de narrative flooding en este caso.",
+      "Los payoffs son sintéticos y no calibran capacidades de ningún Estado.",
+      "La memoria institucional puede ser independiente o quedar comprometida."
+    ]
+  },
+  "assumptions": [
+    "La interferencia externa es una hipótesis de prueba neutral, no una acusación contra un país.",
+    "La trazabilidad debe permitir a periodistas y jueces reconstruir decisiones sin exigir publicación de información operacional clasificada."
+  ],
+  "events": [
+    {
+      "step": 1,
+      "actor": "Actor externo abstracto",
+      "action": "Lanza una narrativa hipotética o se abstiene."
+    },
+    {
+      "step": 2,
+      "actor": "Mayoría",
+      "action": "Amplifica la narrativa o verifica su fuente."
+    },
+    {
+      "step": 3,
+      "actor": "Control independiente",
+      "action": "Rastrea la evidencia o oculta la trazabilidad."
+    }
+  ],
+  "expected_results": [
+    "Las variantes A, B y C producen rutas distinguibles.",
+    "La memoria comprometida reduce la trazabilidad en el modelo.",
+    "La memoria independiente restaura la capacidad de detección en la variante de sensibilidad.",
+    "Ningún resultado se presenta como evidencia empírica sobre actores reales."
+  ],
+  "observed_evidence": {
+    "status": "not_executed",
+    "records": []
+  },
+  "approval_criteria": [
+    "La arquitectura hace observables las dependencias informativas sin converter la opacidad en una prueba de culpabilidad.",
+    "La recuperación de memoria no introduce un nuevo monopolio de información."
+  ],
+  "requirements": [
+    "SPEC-CAP-OBS-001",
+    "SPEC-DIG-RES-001",
+    "SPEC-RES-001"
+  ]
+}

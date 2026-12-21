@@ -1,108 +1,97 @@
 {
   "case_id": "MX-01",
+  "model_type": "extensive_form",
   "synthetic": true,
   "not_empirical": true,
-  "description": "Modelo sintético ilustrativo para MX-01; no representa preferencias reales.",
-  "players": [
-    "actor",
-    "opponent"
-  ],
-  "actions": [
-    [
-      "capturar",
-      "respetar"
-    ],
-    [
-      "cooperar",
-      "fiscalizar"
-    ]
-  ],
-  "payoffs": {
-    "baseline": {
-      "actor": [
-        [
-          5,
-          4
-        ],
-        [
-          2,
-          3
-        ]
-      ],
-      "opponent": [
-        [
-          1,
-          2
-        ],
-        [
-          3,
-          2
-        ]
+  "evidence_class": "SYN",
+  "description": "Mayoría, disciplina partidista y control de agenda en un juego secuencial sintético.",
+  "players": ["mayoria", "partido", "control"],
+  "root": "root",
+  "nodes": {
+    "root": {
+      "player": "mayoria",
+      "actions": [
+        {"action": "modificar_reglamento", "next": "partido_response"},
+        {"action": "respetar_procedimiento", "next": "end_cooperate"}
       ]
     },
-    "reform": {
-      "actor": [
-        [
-          2,
-          0
-        ],
-        [
-          3,
-          4
-        ]
-      ],
-      "opponent": [
-        [
-          2,
-          1
-        ],
-        [
-          2,
-          3
-        ]
+    "partido_response": {
+      "player": "partido",
+      "actions": [
+        {"action": "imponer_disciplina", "next": "control_response"},
+        {"action": "permitir_disenso", "next": "end_plural"}
+      ]
+    },
+    "control_response": {
+      "player": "control",
+      "actions": [
+        {"action": "fiscalizar", "next": "end_detected"},
+        {"action": "acordar", "next": "end_capture"}
       ]
     }
   },
-  "strategy_profiles": {
-    "capture": [
-      {
-        "type": "pure",
-        "action": "capturar"
-      },
-      {
-        "type": "pure",
-        "action": "cooperar"
-      }
-    ],
-    "controls": [
-      {
-        "type": "pure",
-        "action": "respetar"
-      },
-      {
-        "type": "pure",
-        "action": "fiscalizar"
-      }
-    ],
-    "mixed": [
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      },
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      }
-    ]
+  "terminal_nodes": {
+    "end_cooperate": {"payoffs": {"mayoria": 2, "partido": 2, "control": 3}},
+    "end_plural": {"payoffs": {"mayoria": 1, "partido": 0, "control": 4}},
+    "end_detected": {"payoffs": {"mayoria": 0, "partido": -2, "control": 4}},
+    "end_capture": {"payoffs": {"mayoria": 6, "partido": 5, "control": -3}}
   },
+  "payoff_variants": {
+    "level_A": {
+      "adversarial_level": "A — fallo aislado",
+      "description": "Configuración base de un fallo aislado.",
+      "overrides": {}
+    },
+    "level_B": {
+      "adversarial_level": "B — captura coordinada",
+      "description": "La mayoría, el partido y el control coordinan la captura.",
+      "overrides": {
+        "end_detected": {"control": -6},
+        "end_capture": {"mayoria": 8, "partido": 7, "control": 2}
+      }
+    },
+    "level_C": {
+      "adversarial_level": "C — compromiso sistémico",
+      "description": "El control está comprometido durante una crisis sistémica.",
+      "overrides": {
+        "end_detected": {"control": -8},
+        "end_capture": {"mayoria": 10, "partido": 9, "control": 3}
+      }
+    },
+    "high_capture_benefit": {
+      "adversarial_level": "sensibilidad",
+      "description": "Beneficio excepcional de captura para la mayoría; el control sigue independiente.",
+      "overrides": {"end_capture": {"mayoria": 12}}
+    },
+    "compromised_oversight": {
+      "adversarial_level": "sensibilidad",
+      "description": "El órgano de control recibe un beneficio de la captura y un costo de fiscalizar.",
+      "overrides": {
+        "end_detected": {"control": -5},
+        "end_capture": {"control": 1}
+      }
+    },
+    "strengthened_detection": {
+      "adversarial_level": "sensibilidad",
+      "description": "La detección independiente cambia los payoffs de control.",
+      "overrides": {
+        "end_detected": {"mayoria": -2, "control": 6},
+        "end_capture": {"mayoria": 0, "control": 5}
+      }
+    }
+  },
+  "sensitivity_analyses": [
+    {"id": "capture_benefit", "variants": ["level_A", "high_capture_benefit"], "purpose": "Probar si el equilibrio cambia cuando captura tiene beneficio excepcional."},
+    {"id": "oversight_compromise", "variants": ["level_A", "compromised_oversight"], "purpose": "Probar dependencia de un control comprometido."},
+    {"id": "detection_strength", "variants": ["level_A", "strengthened_detection"], "purpose": "Probar si la detección independiente cambia el resultado."}
+  ],
+  "coalitions": [["mayoria", "partido"], ["mayoria", "control"]],
+  "dataset_refs": ["EMP-VDEM-001"],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": ["monismo_de_ley", "pluralismo_garantista", "memoria_y_trazabilidad"],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "Payoffs y acciones son sintéticos; no estiman preferencias reales ni prueban captura.",
+    "Solo se calculan equilibrios puros y backward induction con información perfecta; no hay equilibrios mixtos ni información incompleta.",
+    "El dataset empírico es contexto descriptivo y no calibra los payoffs."
   ]
 }

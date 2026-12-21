@@ -90,12 +90,13 @@ def main():
     lines = [
         "# Informe sintético SPEC-003",
         "",
-        "> ADVERTENCIA: todos los datasets, replays, modelos de juego y evaluaciones ANC de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.",
+        "> ADVERTENCIA: esta capa contiene datasets, replays, modelos de juego y evaluaciones ANC sintéticos. Los snapshots EMP y las fuentes documentales se publican por separado; ningún resultado de esta capa es evidencia empírica o causal.",
         "",
         "## Resumen estructural",
         "",
         f"- Estado: `{structural.get('status')}`.",
         f"- Casos indexados: {structural.get('cases_indexed')}.",
+        f"- Casos preparados: {structural.get('cases_prepared', 0)}.",
         f"- Casos ejecutados: {structural.get('cases_executed')}.",
         f"- Experimentos empíricos pendientes: {len(structural.get('experiments_pending', []))}.",
         "",
@@ -113,13 +114,18 @@ def main():
         "",
         f"- Casos: {games.get('cases_executed')}.",
         f"- Evaluaciones: {games.get('evaluations')}.",
-        f"- Equilibrios de perfiles proporcionados: {games.get('equilibria')}.",
+        f"- Equilibrios calculados: {games.get('equilibria')} (no comparables entre tipos de modelo).",
         "",
-        "| Caso | Evaluaciones | Equilibrios | Reforma + controles es equilibrio |",
-        "|---|---:|---:|---|",
+        "| Caso | Tipo | Evaluaciones | Equilibrios | Reforma + controles | Sensible a supuestos | Calibración |",
+        "|---|---|---:|---:|---|---|---|",
     ])
     for case in games.get("cases", []):
-        lines.append(f"| {case['case_id']} | {case['evaluations']} | {case['equilibria']} | {'sí' if case['reform_controls_equilibrium'] else 'no'} |")
+        reform = case.get("reform_controls_equilibrium")
+        reform_text = "N/A" if reform is None else ("sí" if reform else "no")
+        lines.append(
+            f"| {case['case_id']} | {case.get('model_type', 'normal_form')} | {case['evaluations']} | {case['equilibria']} | "
+            f"{reform_text} | {'sí' if case.get('assumption_sensitive') else 'no'} | {case.get('calibration_status', 'synthetic_not_calibrated')} |"
+        )
 
     lines.extend([
         "",
@@ -175,6 +181,16 @@ def main():
                 exact_text = recommendation["source_text"].replace("|", "\\|").replace("\n", " ")
                 lines.append(f"| {recommendation['finding']} | {recommendation['source_location']} | {exact_text} |")
 
+    lines.extend([
+        "",
+        "## Evidencia externa a esta capa sintética",
+        "",
+        "- [Snapshots empíricos descriptivos](empirical/report.md): evidencia EMP separada, sin calibración de payoffs.",
+        "- [Registro documental histórico](historical/documentary-report.md): fuentes DOC/HIS/LEG; replays no ejecutados.",
+        "- [Catálogo reproducible de datasets](datasets/report.md).",
+        "",
+    ])
+
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)
     lines.extend(["", "## Errores de ejecución", ""])
@@ -188,6 +204,8 @@ def main():
         "## Reproducción",
         "",
         "```bash",
+        "python3 -B harness/SPEC-003/scripts/run_research.py",
+        "# Capa sintética solamente:",
         "python3 -B harness/SPEC-003/scripts/run_synthetic.py",
         "python3 -B -m unittest discover -s tests -v",
         "```",
@@ -205,6 +223,11 @@ def main():
         "experiments": experiments,
         "anc": anc,
         "anc_report": anc_detail,
+        "related_evidence": {
+            "empirical_descriptive": "reports/empirical/summary.json",
+            "documentary": "reports/historical/documentary-summary.json",
+            "dataset_catalog": "reports/datasets/catalog.json",
+        },
         "limitations": limitations,
         "errors": errors,
     }

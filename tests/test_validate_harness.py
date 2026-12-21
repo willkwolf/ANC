@@ -20,7 +20,7 @@ class HarnessValidationTests(unittest.TestCase):
         self.assertEqual([], VALIDATOR.validate_register(self.register))
 
     def test_expected_case_count(self):
-        self.assertEqual(17, len(self.manifest["cases"]))
+        self.assertEqual(18, len(self.manifest["cases"]))
 
     def test_duplicate_case_id_is_detected(self):
         manifest = copy.deepcopy(self.manifest)

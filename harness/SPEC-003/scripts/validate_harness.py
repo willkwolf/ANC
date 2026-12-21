@@ -190,6 +190,15 @@ def build_report(manifest, errors):
             isinstance(entry, dict) and entry.get("status") != "not_executed"
             for entry in entries
         ),
+        "cases_prepared": 0,
+        "cases_passed": 0,
+        "cases_failed": 0,
+        "cases_blocked": 0,
+        "cases_skipped": 0,
+        "cases_invalidated": 0,
+        "experiments_executed": 0,
+        "empirical_experiments_completed": 0,
+        "counter_scope": "Casos estructurales HT/ST/MX; no incluye la capa sintética ni los snapshots EMP.",
         "experiments_pending": [
             experiment.get("id")
             for experiment in manifest.get("experiments", [])

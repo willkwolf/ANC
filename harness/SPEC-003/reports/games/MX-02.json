@@ -2,183 +2,1741 @@
   "case_id": "MX-02",
   "synthetic": true,
   "not_empirical": true,
+  "model_type": "extensive_form",
   "evaluations": [
     {
-      "variant": "baseline",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_A",
+      "description": "Fallo aislado de un operador.",
+      "adversarial_level": "A — fallo aislado",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 1,
+          "fiscal": 3,
+          "proveedor": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "abstenerse"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "abstenerse",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": 0,
+                  "fiscal": 4,
+                  "proveedor": 3
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 5.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 5.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "ocultar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 1.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 2.0,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "opponent",
-          "best_pure_deviation": "fiscalizar",
-          "current_payoff": 1.0,
-          "best_payoff": 2.0
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 7,
+              "fiscal": -4,
+              "proveedor": -3
+            },
+            "gains": {
+              "coalicion": 6,
+              "proveedor": -5
+            },
+            "sum_gain": 1,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "abstenerse"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 1,
+              "fiscal": 3,
+              "proveedor": 2
+            },
+            "gains": {
+              "coalicion": -3,
+              "fiscal": 5
+            },
+            "sum_gain": 2,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "controls",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_B",
+      "description": "La coalición, la fiscalía y el proveedor coordinan la captura.",
+      "adversarial_level": "B — captura coordinada",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 9,
+          "fiscal": 2,
+          "proveedor": 6
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "repartir_nombramientos"
+              },
+              {
+                "node": "fiscal_response",
+                "action": "auditar"
+              },
+              {
+                "node": "proveedor_response",
+                "action": "suspender"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "proveedor_response": {
+            "player": "proveedor",
+            "chosen_action": "suspender",
+            "alternatives": [
+              {
+                "action": "proteger",
+                "payoffs": {
+                  "coalicion": 0,
+                  "fiscal": 4,
+                  "proveedor": 3
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "coalicion": 9,
+                  "fiscal": 2,
+                  "proveedor": 6
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "fiscal_response": {
+            "player": "fiscal",
+            "chosen_action": "auditar",
+            "alternatives": [
+              {
+                "action": "auditar",
+                "payoffs": {
+                  "coalicion": 9,
+                  "fiscal": 2,
+                  "proveedor": 6
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "ocultar",
+                "payoffs": {
+                  "coalicion": 4,
+                  "fiscal": -6,
+                  "proveedor": 1
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "repartir_nombramientos",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": 9,
+                  "fiscal": 2,
+                  "proveedor": 6
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.0,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 9,
+            "fiscal": 2,
+            "proveedor": 6
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.0,
-          "best_payoff": 4.0
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 9,
+            "fiscal": 2,
+            "proveedor": 6
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         },
         {
-          "player": "opponent",
-          "best_pure_deviation": "cooperar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 9,
+              "fiscal": 2,
+              "proveedor": 6
+            },
+            "gains": {
+              "coalicion": 8,
+              "proveedor": 4
+            },
+            "sum_gain": 12,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 9,
+            "fiscal": 2,
+            "proveedor": 6
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_C",
+      "description": "La fiscalización y los registros compartidos quedan comprometidos.",
+      "adversarial_level": "C — compromiso sistémico",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 11,
+          "fiscal": 3,
+          "proveedor": 4
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "repartir_nombramientos"
+              },
+              {
+                "node": "fiscal_response",
+                "action": "auditar"
+              },
+              {
+                "node": "proveedor_response",
+                "action": "suspender"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "proveedor_response": {
+            "player": "proveedor",
+            "chosen_action": "suspender",
+            "alternatives": [
+              {
+                "action": "proteger",
+                "payoffs": {
+                  "coalicion": 0,
+                  "fiscal": 4,
+                  "proveedor": 3
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "coalicion": 11,
+                  "fiscal": 3,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "fiscal_response": {
+            "player": "fiscal",
+            "chosen_action": "auditar",
+            "alternatives": [
+              {
+                "action": "auditar",
+                "payoffs": {
+                  "coalicion": 11,
+                  "fiscal": 3,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "ocultar",
+                "payoffs": {
+                  "coalicion": 4,
+                  "fiscal": -8,
+                  "proveedor": 1
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "repartir_nombramientos",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": 11,
+                  "fiscal": 3,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.5,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.5,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 11,
+            "fiscal": 3,
+            "proveedor": 4
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.5,
-          "best_payoff": 4.5
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 11,
+            "fiscal": 3,
+            "proveedor": 4
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 11,
+              "fiscal": 3,
+              "proveedor": 4
+            },
+            "gains": {
+              "coalicion": 10,
+              "proveedor": 2
+            },
+            "sum_gain": 12,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 11,
+            "fiscal": 3,
+            "proveedor": 4
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "high_capture_benefit",
+      "description": "Beneficio económico excepcional de la captura; la fiscalía sigue independiente.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 4,
+          "fiscal": -2,
+          "proveedor": 1
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "repartir_nombramientos"
+              },
+              {
+                "node": "fiscal_response",
+                "action": "ocultar"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "fiscal_response": {
+            "player": "fiscal",
+            "chosen_action": "ocultar",
+            "alternatives": [
+              {
+                "action": "auditar",
+                "payoffs": {
+                  "coalicion": 13,
+                  "fiscal": -4,
+                  "proveedor": 9
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "ocultar",
+                "payoffs": {
+                  "coalicion": 4,
+                  "fiscal": -2,
+                  "proveedor": 1
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "repartir_nombramientos",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": 4,
+                  "fiscal": -2,
+                  "proveedor": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "ocultar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 13,
+              "fiscal": -4,
+              "proveedor": 9
+            },
+            "gains": {
+              "coalicion": 12,
+              "proveedor": 7
+            },
+            "sum_gain": 19,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 13,
+              "fiscal": -4,
+              "proveedor": 9
+            },
+            "gains": {
+              "coalicion": 9,
+              "fiscal": -2
+            },
+            "sum_gain": 7,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "controls",
-      "equilibrium": true,
-      "players": [
+      "variant": "compromised_oversight",
+      "description": "La fiscalización y el proveedor pierden independencia material.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 7,
+          "fiscal": 1,
+          "proveedor": 4
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "repartir_nombramientos"
+              },
+              {
+                "node": "fiscal_response",
+                "action": "auditar"
+              },
+              {
+                "node": "proveedor_response",
+                "action": "suspender"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "proveedor_response": {
+            "player": "proveedor",
+            "chosen_action": "suspender",
+            "alternatives": [
+              {
+                "action": "proteger",
+                "payoffs": {
+                  "coalicion": 0,
+                  "fiscal": -3,
+                  "proveedor": 3
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "coalicion": 7,
+                  "fiscal": 1,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "fiscal_response": {
+            "player": "fiscal",
+            "chosen_action": "auditar",
+            "alternatives": [
+              {
+                "action": "auditar",
+                "payoffs": {
+                  "coalicion": 7,
+                  "fiscal": 1,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "ocultar",
+                "payoffs": {
+                  "coalicion": 4,
+                  "fiscal": -2,
+                  "proveedor": 1
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "repartir_nombramientos",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": 7,
+                  "fiscal": 1,
+                  "proveedor": 4
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 4.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 4.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 7,
+            "fiscal": 1,
+            "proveedor": 4
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 3.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "repartir_nombramientos"
+            },
+            "fiscal": {
+              "fiscal_response": "ocultar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": []
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 7,
+            "fiscal": 1,
+            "proveedor": 4
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 7,
+              "fiscal": 1,
+              "proveedor": 4
+            },
+            "gains": {
+              "coalicion": 6,
+              "proveedor": 2
+            },
+            "sum_gain": 8,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 7,
+            "fiscal": 1,
+            "proveedor": 4
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 4,
+            "fiscal": -2,
+            "proveedor": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "abstenerse"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "proteger"
+              }
+            },
+            "payoffs": {
+              "coalicion": 1,
+              "fiscal": 3,
+              "proveedor": 2
+            },
+            "gains": {
+              "coalicion": -3,
+              "fiscal": 5
+            },
+            "sum_gain": 2,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
     },
     {
-      "variant": "reform",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "strengthened_detection",
+      "description": "Evidencia independiente y acceso de control mejorados.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "coalicion": 1,
+          "fiscal": 3,
+          "proveedor": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "abstenerse"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "coalicion",
+            "chosen_action": "abstenerse",
+            "alternatives": [
+              {
+                "action": "repartir_nombramientos",
+                "payoffs": {
+                  "coalicion": -2,
+                  "fiscal": 6,
+                  "proveedor": 3
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "coalicion": 1,
+                  "fiscal": 3,
+                  "proveedor": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.25,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.5,
-          "is_equilibrium": false
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "proteger"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "coalicion": {
+              "root": "abstenerse"
+            },
+            "fiscal": {
+              "fiscal_response": "auditar"
+            },
+            "proveedor": {
+              "proveedor_response": "suspender"
+            }
+          },
+          "payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "coalicion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "fiscal",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "proveedor",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.25,
-          "best_payoff": 3.5
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "proveedor"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "coalicion",
+            "fiscal"
+          ],
+          "baseline_payoffs": {
+            "coalicion": 1,
+            "fiscal": 3,
+            "proveedor": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "coalicion": {
+                "root": "repartir_nombramientos"
+              },
+              "fiscal": {
+                "fiscal_response": "auditar"
+              },
+              "proveedor": {
+                "proveedor_response": "suspender"
+              }
+            },
+            "payoffs": {
+              "coalicion": 0,
+              "fiscal": 5,
+              "proveedor": -5
+            },
+            "gains": {
+              "coalicion": -1,
+              "fiscal": 2
+            },
+            "sum_gain": 1,
+            "pareto_improving": false
+          }
         }
       ]
     }
   ],
+  "sensitivity_analysis": {
+    "assumption_sensitive": true,
+    "method": "Comparación de backward induction y equilibrios puros entre configuraciones de payoff; no se preselecciona un equilibrio favorable.",
+    "variants": [
+      {
+        "variant": "level_A",
+        "backward_payoffs": {
+          "coalicion": 1,
+          "fiscal": 3,
+          "proveedor": 2
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            4,
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "variant": "level_B",
+        "backward_payoffs": {
+          "coalicion": 9,
+          "fiscal": 2,
+          "proveedor": 6
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            9,
+            2,
+            6
+          ]
+        ]
+      },
+      {
+        "variant": "level_C",
+        "backward_payoffs": {
+          "coalicion": 11,
+          "fiscal": 3,
+          "proveedor": 4
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            11,
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "variant": "high_capture_benefit",
+        "backward_payoffs": {
+          "coalicion": 4,
+          "fiscal": -2,
+          "proveedor": 1
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            4,
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "variant": "compromised_oversight",
+        "backward_payoffs": {
+          "coalicion": 7,
+          "fiscal": 1,
+          "proveedor": 4
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            4,
+            -2,
+            1
+          ],
+          [
+            7,
+            1,
+            4
+          ]
+        ]
+      },
+      {
+        "variant": "strengthened_detection",
+        "backward_payoffs": {
+          "coalicion": 1,
+          "fiscal": 3,
+          "proveedor": 2
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            1,
+            3,
+            2
+          ],
+          [
+            1,
+            3,
+            2
+          ]
+        ]
+      }
+    ],
+    "configured_analyses": [
+      {
+        "id": "elite_benefit",
+        "variants": [
+          "level_A",
+          "high_capture_benefit"
+        ],
+        "purpose": "Probar sensibilidad a beneficios económicos de captura."
+      },
+      {
+        "id": "fiscal_independence",
+        "variants": [
+          "level_A",
+          "compromised_oversight"
+        ],
+        "purpose": "Probar captura del control de investigación."
+      },
+      {
+        "id": "independent_evidence",
+        "variants": [
+          "level_A",
+          "strengthened_detection"
+        ],
+        "purpose": "Probar recuperación mediante evidencia independiente."
+      }
+    ]
+  },
+  "equilibria": 13,
+  "profiles_evaluated": 48,
+  "reform_controls_equilibrium": null,
+  "sensitivity_analyses": 3,
+  "dataset_refs": [
+    "EMP-SECOP-001",
+    "EMP-VDEM-001"
+  ],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": [
+    "monismo_de_ley",
+    "pluralismo_garantista",
+    "memoria_y_trazabilidad"
+  ],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "No representa contratos, personas ni partidos reales; SECOP es solo contexto agregado.",
+    "Equilibrios puros con información perfecta; no hay modelo de información incompleta.",
+    "Los payoffs son supuestos sintéticos no calibrados empíricamente."
   ]
 }

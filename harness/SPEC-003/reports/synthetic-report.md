@@ -1,11 +1,12 @@
 # Informe sintético SPEC-003
 
-> ADVERTENCIA: todos los datasets, replays, modelos de juego y evaluaciones ANC de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.
+> ADVERTENCIA: esta capa contiene datasets, replays, modelos de juego y evaluaciones ANC sintéticos. Los snapshots EMP y las fuentes documentales se publican por separado; ningún resultado de esta capa es evidencia empírica o causal.
 
 ## Resumen estructural
 
 - Estado: `valid`.
-- Casos indexados: 17.
+- Casos indexados: 18.
+- Casos preparados: 18.
 - Casos ejecutados: 0.
 - Experimentos empíricos pendientes: 5.
 
@@ -21,24 +22,25 @@
 
 ## Modelos de juego sintéticos
 
-- Casos: 12.
-- Evaluaciones: 72.
-- Equilibrios de perfiles proporcionados: 12.
+- Casos: 13.
+- Evaluaciones: 336.
+- Equilibrios calculados: 104 (no comparables entre tipos de modelo).
 
-| Caso | Evaluaciones | Equilibrios | Reforma + controles es equilibrio |
-|---|---:|---:|---|
-| ST-01 | 6 | 1 | sí |
-| ST-02 | 6 | 1 | sí |
-| ST-03 | 6 | 1 | sí |
-| ST-04 | 6 | 1 | sí |
-| ST-05 | 6 | 1 | sí |
-| ST-06 | 6 | 1 | sí |
-| ST-07 | 6 | 1 | sí |
-| ST-08 | 6 | 1 | sí |
-| MX-01 | 6 | 1 | sí |
-| MX-02 | 6 | 1 | sí |
-| MX-03 | 6 | 1 | sí |
-| MX-04 | 6 | 1 | sí |
+| Caso | Tipo | Evaluaciones | Equilibrios | Reforma + controles | Sensible a supuestos | Calibración |
+|---|---|---:|---:|---|---|---|
+| ST-01 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-02 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-03 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-04 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-05 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-06 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-07 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| ST-08 | normal_form | 6 | 1 | sí | sí | synthetic_not_calibrated |
+| MX-01 | extensive_form | 48 | 22 | N/A | sí | context_only_not_calibrated_synthetic_payoffs |
+| MX-02 | extensive_form | 48 | 13 | N/A | sí | context_only_not_calibrated_synthetic_payoffs |
+| MX-03 | extensive_form | 48 | 22 | N/A | sí | context_only_not_calibrated_synthetic_payoffs |
+| MX-04 | extensive_form | 96 | 17 | N/A | sí | context_only_not_calibrated_synthetic_payoffs |
+| MX-05 | extensive_form | 48 | 22 | N/A | sí | synthetic_not_calibrated_no_narrative_dataset |
 
 ## Experimentos sintéticos
 
@@ -108,10 +110,20 @@
 | Incentivo de la mayoría en la investidura | 4. Bases normativas preliminares, línea 97 | Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo. |
 | Incentivo del Ejecutivo sobre autoridades de control | 4. Bases normativas preliminares, línea 119 | Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación. |
 
+## Evidencia externa a esta capa sintética
+
+- [Snapshots empíricos descriptivos](empirical/report.md): evidencia EMP separada, sin calibración de payoffs.
+- [Registro documental histórico](historical/documentary-report.md): fuentes DOC/HIS/LEG; replays no ejecutados.
+- [Catálogo reproducible de datasets](datasets/report.md).
+
+
 ## Limitaciones acumuladas
 
 - Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos.
-- Resultados de modelos sintéticos de dos jugadores; no son evidencia empírica ni prueba de legitimidad constitucional.
+- Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.
+- Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.
+- Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.
+- El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo.
 - Asignaciones de escaños sintéticas; no evalúan reglas electorales reales ni magnitude de circunscripción.
 - La duración de coaliciones es simplificada y no modela negociación real.
 - Red sintética; centralidad y concentración no declaran corrupción ni captura.
@@ -136,6 +148,8 @@ No se registraron errores de ejecución.
 ## Reproducción
 
 ```bash
+python3 -B harness/SPEC-003/scripts/run_research.py
+# Capa sintética solamente:
 python3 -B harness/SPEC-003/scripts/run_synthetic.py
 python3 -B -m unittest discover -s tests -v
 ```

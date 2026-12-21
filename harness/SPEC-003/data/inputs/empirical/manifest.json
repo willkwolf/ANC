@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0",
+  "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+  "network_required": true,
+  "notice": "Snapshots reales y descriptivos; no son experimentos causales ni estimaciones nacionales.",
+  "datasets": [
+    {
+      "id": "EMP-SECOP-001",
+      "path": "harness/SPEC-003/data/inputs/empirical/secop/contracts_monthly.csv",
+      "sha256": "9b610f93c8a14ae3018f71e4e1527d80544ac1706e104b1ec7f9a8b00d406e4b",
+      "rows": 13,
+      "source_rows": 500,
+      "source": {
+        "publisher": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, Bogotá D.C.",
+        "dataset": "SECOP II - Contratos Electrónicos",
+        "dataset_url": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+        "api_url": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=fecha_de_firma%2Cvalor_del_contrato%2Cmodalidad_de_contratacion%2Ctipo_de_contrato%2Cdepartamento%2Cestado_contrato&%24where=fecha_de_firma+between+%272024-01-01T00%3A00%3A00%27+and+%272024-02-01T00%3A00%3A00%27&%24limit=500&%24order=fecha_de_firma%2Cid_contrato",
+        "metadata_url": "https://www.datos.gov.co/api/views/jbjy-vk9h",
+        "license": "CC_40_BY_SA",
+        "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+        "source_last_updated": 1797845100,
+        "query": {
+          "$select": "fecha_de_firma,valor_del_contrato,modalidad_de_contratacion,tipo_de_contrato,departamento,estado_contrato",
+          "$where": "fecha_de_firma between '2024-01-01T00:00:00' and '2024-02-01T00:00:00'",
+          "$limit": "500",
+          "$order": "fecha_de_firma,id_contrato"
+        },
+        "transformation": "Muestra acotada de 500 contratos de enero de 2024; agregación local por mes, modalidad y departamento. Se excluyeron proveedores, documentos, cuentas y identificadores de contrato.",
+        "fields": [
+          "month",
+          "modality",
+          "department",
+          "contracts",
+          "total_contract_value_cop",
+          "average_contract_value_cop",
+          "valued_contracts"
+        ],
+        "source_row_count": 500,
+        "aggregate_row_count": 13,
+        "missing_contract_value_rows": 0
+      },
+      "limitations": [
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado."
+      ]
+    },
+    {
+      "id": "EMP-VDEM-001",
+      "path": "harness/SPEC-003/data/inputs/empirical/vdem/electoral_democracy.csv",
+      "sha256": "69febbff6694442a638024caede5a26e6eda081b1efe5849a8fad6d2817d90c8",
+      "rows": 305,
+      "source": {
+        "publisher": "Our World in Data, procesando V-Dem",
+        "dataset": "Electoral Democracy Index",
+        "dataset_url": "https://ourworldindata.org/grapher/electoral-democracy-index",
+        "api_url": "https://ourworldindata.org/grapher/electoral-democracy-index.csv",
+        "metadata_url": "https://ourworldindata.org/grapher/electoral-democracy-index.metadata.json",
+        "citation": "V-Dem (2026)",
+        "license": "Consult V-Dem and OWID terms; V-Dem states CC BY-SA 4.0",
+        "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+        "source_last_updated": "2026-03-17",
+        "timespan": "1789-2025",
+        "query": {
+          "countries": [
+            "CHN",
+            "COL",
+            "DEU",
+            "HUN",
+            "ISR",
+            "PER",
+            "POL",
+            "RUS",
+            "USA"
+          ],
+          "years": "1990-2023"
+        },
+        "transformation": "Filtrado local por país y año; se conservan las columnas originales.",
+        "fields": [
+          "Entity",
+          "Code",
+          "Year",
+          "Electoral democracy index",
+          "World region according to OWID"
+        ],
+        "processing_note": "### Region aggregates\nThe default regional aggregates (including values for the World) are averages of the country values. We only estimate an average for a region and year when at least two-thirds of the region’s countries in the data that year have a value for the indicator, and at least five do. V-Dem covers few colonies before 1900, so we also require at least a third of the region’s countries in the 1900 data to be in the data that year. Otherwise, an average could rest on the few independent states of the time.\n\nIn addition, regional aggregates with names like “Region (population-weighted)” (including values for World) are averages of the country values weighted by population, counting only the countries with data. We use Our World in Data’s population data, which combines several sources ([learn more](https://ourworldindata.org/population-sources)). These averages are only estimated when the countries with data are home to at least two-thirds of the region’s population in that year.\nPopulation estimates from 2024 onward are projections released by the UN.\n\n### Data imputation\nWe expand the years covered by V-Dem further: To expand the time coverage of today’s countries and include more of the period when they were still non-sovereign territories, we identified the historical entity they were a part of and used that regime’s data whenever available\n\nFor example, V-Dem only provides regime data since Bangladesh’s independence in 1971. There is, however, regime data for Pakistan and the colony of India, both of which the current territory of Bangladesh was a part. We, therefore, use the regime data of Pakistan for Bangladesh from 1947 to 1970, and the regime data of India from 1789 to 1946. We did so for all countries with a past or current population of more than 1 million.\n\nFor more details on the imputation methodology and which countries are affected, refer to [this file](https://github.com/owid/etl/blob/master/etl/steps/data/garden/democracy/2026-03-17/vdem/vdem.countries_impute.yml)."
+      },
+      "limitations": [
+        "El índice electoral no mide captura institucional ni corrupción.",
+        "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+        "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente."
+      ]
+    },
+    {
+      "id": "EMP-WB-001",
+      "path": "harness/SPEC-003/data/inputs/empirical/world_bank/macro_indicators.csv",
+      "sha256": "d5b5b62a540190a72a09a1dec27588977d256a5e6342c0e043fbef1e33951042",
+      "rows": 648,
+      "source": {
+        "publisher": "World Bank Open Data",
+        "dataset": "World Development Indicators API",
+        "dataset_url": "https://data.worldbank.org/",
+        "api_url": [
+          {
+            "indicator": "NY.GDP.MKTP.KD.ZG",
+            "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1000&date=2000%3A2023",
+            "page": {
+              "page": 1,
+              "pages": 1,
+              "per_page": 1000,
+              "total": 216,
+              "sourceid": "2",
+              "lastupdated": "2026-12-16"
+            }
+          },
+          {
+            "indicator": "FP.CPI.TOTL.ZG",
+            "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1000&date=2000%3A2023",
+            "page": {
+              "page": 1,
+              "pages": 1,
+              "per_page": 1000,
+              "total": 216,
+              "sourceid": "2",
+              "lastupdated": "2026-12-16"
+            }
+          },
+          {
+            "indicator": "GC.DOD.TOTL.GD.ZS",
+            "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=1000&date=2000%3A2023",
+            "page": {
+              "page": 1,
+              "pages": 1,
+              "per_page": 1000,
+              "total": 216,
+              "sourceid": "2",
+              "lastupdated": "2026-12-16"
+            }
+          }
+        ],
+        "license": "Consult World Bank terms of use",
+        "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+        "source_last_updated": [
+          "2026-12-16"
+        ],
+        "query": {
+          "countries": "COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR",
+          "indicators": [
+            "NY.GDP.MKTP.KD.ZG",
+            "FP.CPI.TOTL.ZG",
+            "GC.DOD.TOTL.GD.ZS"
+          ],
+          "years": "2000-2023"
+        },
+        "transformation": "Normalización local de respuestas JSON a CSV; valores nulos se conservan como missing.",
+        "fields": [
+          "indicator_id",
+          "indicator_name",
+          "country_code",
+          "country_name",
+          "year",
+          "value",
+          "value_missing",
+          "source_last_updated",
+          "source_url"
+        ]
+      },
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+      ]
+    }
+  ]
+}

@@ -34,6 +34,8 @@ def main():
     reports_dir = HARNESS_ROOT / "reports"
     cases_dir = reports_dir / "cases"
     cases_dir.mkdir(parents=True, exist_ok=True)
+    prepared = 0
+    invalidated = 0
 
     for entry in manifest.get("cases", []):
         if not isinstance(entry, dict) or not entry.get("id") or not entry.get("path"):
@@ -43,12 +45,20 @@ def main():
             case = load_json(HARNESS_ROOT / entry["path"])
         except (OSError, json.JSONDecodeError) as error:
             errors.append(f"{case_id}: error de lectura: {error}")
+            invalidated += 1
             continue
         case_report = build_case_report(case, case_id)
         write_json(cases_dir / f"{case_id}.json", case_report)
-        errors.extend(case_report["errors"])
+        case_errors = case_report["errors"]
+        errors.extend(case_errors)
+        if case_errors:
+            invalidated += 1
+        else:
+            prepared += 1
 
     validation_report = build_report(manifest, errors)
+    validation_report["cases_prepared"] = prepared
+    validation_report["cases_invalidated"] = invalidated
     write_json(reports_dir / "validation-latest.json", validation_report)
 
     if errors:

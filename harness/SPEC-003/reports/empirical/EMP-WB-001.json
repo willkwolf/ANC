@@ -1,0 +1,219 @@
+{
+  "dataset_id": "EMP-WB-001",
+  "evidence_class": "EMP",
+  "status": "DESCRIPTIVE_EXECUTED",
+  "causal_inference": false,
+  "representativeness": "LIMITED_SAMPLE_OR_FILTERED_SNAPSHOT",
+  "sha256": "d5b5b62a540190a72a09a1dec27588977d256a5e6342c0e043fbef1e33951042",
+  "source": {
+    "publisher": "World Bank Open Data",
+    "dataset": "World Development Indicators API",
+    "dataset_url": "https://data.worldbank.org/",
+    "api_url": [
+      {
+        "indicator": "NY.GDP.MKTP.KD.ZG",
+        "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1000&date=2000%3A2023",
+        "page": {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 216,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      },
+      {
+        "indicator": "FP.CPI.TOTL.ZG",
+        "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1000&date=2000%3A2023",
+        "page": {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 216,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      },
+      {
+        "indicator": "GC.DOD.TOTL.GD.ZS",
+        "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=1000&date=2000%3A2023",
+        "page": {
+          "page": 1,
+          "pages": 1,
+          "per_page": 1000,
+          "total": 216,
+          "sourceid": "2",
+          "lastupdated": "2026-12-16"
+        }
+      }
+    ],
+    "license": "Consult World Bank terms of use",
+    "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+    "source_last_updated": [
+      "2026-12-16"
+    ],
+    "query": {
+      "countries": "COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR",
+      "indicators": [
+        "NY.GDP.MKTP.KD.ZG",
+        "FP.CPI.TOTL.ZG",
+        "GC.DOD.TOTL.GD.ZS"
+      ],
+      "years": "2000-2023"
+    },
+    "transformation": "Normalización local de respuestas JSON a CSV; valores nulos se conservan como missing.",
+    "fields": [
+      "indicator_id",
+      "indicator_name",
+      "country_code",
+      "country_name",
+      "year",
+      "value",
+      "value_missing",
+      "source_last_updated",
+      "source_url"
+    ]
+  },
+  "rows": 648,
+  "metrics": [
+    {
+      "name": "FP.CPI.TOTL.ZG_nonmissing_coverage",
+      "formula": "216 / 216",
+      "numerator": 216,
+      "denominator": 216,
+      "population": "Serie FP.CPI.TOTL.ZG (Inflation, consumer prices (annual %)) para los países del snapshot.",
+      "sample_size": 216,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "Valores nulos conservados como faltantes; no se imputan.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+      ],
+      "value": 1.0
+    },
+    {
+      "name": "FP.CPI.TOTL.ZG_mean_nonmissing",
+      "formula": "sum(value) / nonmissing_rows",
+      "numerator": 850.277775,
+      "denominator": 216,
+      "population": "Serie FP.CPI.TOTL.ZG (Inflation, consumer prices (annual %)) para los países del snapshot.",
+      "sample_size": 216,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura.",
+        "El promedio se calcula solo sobre observaciones no faltantes."
+      ],
+      "value": 3.9364711805555554
+    },
+    {
+      "name": "GC.DOD.TOTL.GD.ZS_nonmissing_coverage",
+      "formula": "104 / 216",
+      "numerator": 104,
+      "denominator": 216,
+      "population": "Serie GC.DOD.TOTL.GD.ZS (Central government debt, total (% of GDP)) para los países del snapshot.",
+      "sample_size": 216,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "Valores nulos conservados como faltantes; no se imputan.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+      ],
+      "value": 0.48148148148148145
+    },
+    {
+      "name": "GC.DOD.TOTL.GD.ZS_mean_nonmissing",
+      "formula": "sum(value) / nonmissing_rows",
+      "numerator": 5901.880198,
+      "denominator": 104,
+      "population": "Serie GC.DOD.TOTL.GD.ZS (Central government debt, total (% of GDP)) para los países del snapshot.",
+      "sample_size": 104,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura.",
+        "El promedio se calcula solo sobre observaciones no faltantes."
+      ],
+      "value": 56.74884805769231
+    },
+    {
+      "name": "NY.GDP.MKTP.KD.ZG_nonmissing_coverage",
+      "formula": "216 / 216",
+      "numerator": 216,
+      "denominator": 216,
+      "population": "Serie NY.GDP.MKTP.KD.ZG (GDP growth (annual %)) para los países del snapshot.",
+      "sample_size": 216,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "Valores nulos conservados como faltantes; no se imputan.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+      ],
+      "value": 1.0
+    },
+    {
+      "name": "NY.GDP.MKTP.KD.ZG_mean_nonmissing",
+      "formula": "sum(value) / nonmissing_rows",
+      "numerator": 790.487451,
+      "denominator": 216,
+      "population": "Serie NY.GDP.MKTP.KD.ZG (GDP growth (annual %)) para los países del snapshot.",
+      "sample_size": 216,
+      "data_provenance": "EMP-WB-001 — https://data.worldbank.org/",
+      "time_period": "2000-2023",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+        "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+        "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura.",
+        "El promedio se calcula solo sobre observaciones no faltantes."
+      ],
+      "value": 3.659664125
+    }
+  ],
+  "not_calculated": [],
+  "observations": {
+    "indicators": {
+      "FP.CPI.TOTL.ZG": {
+        "name": "Inflation, consumer prices (annual %)",
+        "rows": 216,
+        "nonmissing": 216,
+        "missing": 0
+      },
+      "GC.DOD.TOTL.GD.ZS": {
+        "name": "Central government debt, total (% of GDP)",
+        "rows": 216,
+        "nonmissing": 104,
+        "missing": 112
+      },
+      "NY.GDP.MKTP.KD.ZG": {
+        "name": "GDP growth (annual %)",
+        "rows": 216,
+        "nonmissing": 216,
+        "missing": 0
+      }
+    }
+  },
+  "limitations": [
+    "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+    "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+    "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+  ]
+}

@@ -2,183 +2,2327 @@
   "case_id": "MX-04",
   "synthetic": true,
   "not_empirical": true,
+  "model_type": "extensive_form",
   "evaluations": [
     {
-      "variant": "baseline",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_A",
+      "description": "Compromiso aislado de un organismo de control.",
+      "adversarial_level": "A — fallo aislado",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "respetar_independencia"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "respetar_independencia",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": 0.0,
+                  "control": 4.0,
+                  "recuperacion": 4.0
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 5.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 5.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 1.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 2.0,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
         {
-          "player": "opponent",
-          "best_pure_deviation": "fiscalizar",
-          "current_payoff": 1.0,
-          "best_payoff": 2.0
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "control": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "suspender",
+                "control_bajo": "suspender"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "recuperacion": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "controls",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_B",
+      "description": "La mayoría, el control y la recuperación coordinan la captura permanente.",
+      "adversarial_level": "B — captura coordinada",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 9.0,
+          "control": 1.0,
+          "recuperacion": 2.0
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_alta"
+              },
+              {
+                "node": "control_crisis",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          },
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_baja"
+              },
+              {
+                "node": "control_bajo",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "recovery_response": {
+            "player": "recuperacion",
+            "chosen_action": "permanecer",
+            "alternatives": [
+              {
+                "action": "restaurar",
+                "payoffs": {
+                  "mayoria": 0,
+                  "control": -6,
+                  "recuperacion": -6
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "permanecer",
+                "payoffs": {
+                  "mayoria": 9,
+                  "control": 1,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "control_crisis": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 9,
+                  "control": 1,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 5,
+                  "control": -3,
+                  "recuperacion": -4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "control_bajo": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 9,
+                  "control": 1,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 5,
+                  "control": -3,
+                  "recuperacion": -4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "comprometer_control",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": 9.0,
+                  "control": 1.0,
+                  "recuperacion": 2.0
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.0,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 9.0,
+            "control": 1.0,
+            "recuperacion": 2.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.0,
-          "best_payoff": 4.0
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 9.0,
+            "control": 1.0,
+            "recuperacion": 2.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         },
         {
-          "player": "opponent",
-          "best_pure_deviation": "cooperar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "control": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 9.0,
+            "control": 1.0,
+            "recuperacion": 2.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "suspender",
+                "control_bajo": "suspender"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "recuperacion": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 9.0,
+              "control": 1.0,
+              "recuperacion": 2.0
+            },
+            "gains": {
+              "mayoria": 7.0,
+              "recuperacion": 0.0
+            },
+            "sum_gain": 7.0,
+            "pareto_improving": true
+          }
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_C",
+      "description": "Crisis simultánea con controles, registros y recuperación comprometida.",
+      "adversarial_level": "C — compromiso sistémico",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 12.0,
+          "control": 2.0,
+          "recuperacion": 3.0
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_alta"
+              },
+              {
+                "node": "control_crisis",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          },
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_baja"
+              },
+              {
+                "node": "control_bajo",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "recovery_response": {
+            "player": "recuperacion",
+            "chosen_action": "permanecer",
+            "alternatives": [
+              {
+                "action": "restaurar",
+                "payoffs": {
+                  "mayoria": 0,
+                  "control": -7,
+                  "recuperacion": -7
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "permanecer",
+                "payoffs": {
+                  "mayoria": 12,
+                  "control": 2,
+                  "recuperacion": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "control_crisis": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 12,
+                  "control": 2,
+                  "recuperacion": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 7,
+                  "control": -5,
+                  "recuperacion": -5
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "control_bajo": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 12,
+                  "control": 2,
+                  "recuperacion": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 7,
+                  "control": -5,
+                  "recuperacion": -5
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "comprometer_control",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": 12.0,
+                  "control": 2.0,
+                  "recuperacion": 3.0
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.5,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.5,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 12.0,
+            "control": 2.0,
+            "recuperacion": 3.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 7.0,
+            "control": -5.0,
+            "recuperacion": -5.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.5,
-          "best_payoff": 4.5
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 12.0,
+            "control": 2.0,
+            "recuperacion": 3.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 7.0,
+            "control": -5.0,
+            "recuperacion": -5.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -5.0,
+              "control": 8.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 12.0,
+            "control": 2.0,
+            "recuperacion": 3.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 7.0,
+            "control": -5.0,
+            "recuperacion": -5.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "suspender",
+                "control_bajo": "suspender"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -5.0,
+              "recuperacion": 7.0
+            },
+            "sum_gain": 2.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 12.0,
+              "control": 2.0,
+              "recuperacion": 3.0
+            },
+            "gains": {
+              "mayoria": 10.0,
+              "recuperacion": 1.0
+            },
+            "sum_gain": 11.0,
+            "pareto_improving": true
+          }
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "high_capture_benefit",
+      "description": "Beneficio excepcional de poderes permanentes; la recuperación sigue independiente.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "respetar_independencia"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "respetar_independencia",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": 0.0,
+                  "control": 4.0,
+                  "recuperacion": 4.0
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 14.0,
+              "control": -5.0,
+              "recuperacion": -5.0
+            },
+            "gains": {
+              "mayoria": 9.0,
+              "control": -2.0
+            },
+            "sum_gain": 7.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "suspender",
+                "control_bajo": "suspender"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "recuperacion": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 14.0,
+              "control": -5.0,
+              "recuperacion": -5.0
+            },
+            "gains": {
+              "mayoria": 12.0,
+              "recuperacion": -7.0
+            },
+            "sum_gain": 5.0,
+            "pareto_improving": false
+          }
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "controls",
-      "equilibrium": true,
-      "players": [
+      "variant": "compromised_oversight",
+      "description": "La autoridad de recuperación depende de la autoridad investigada.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 7.0,
+          "control": 1.0,
+          "recuperacion": 1.0
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_alta"
+              },
+              {
+                "node": "control_crisis",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          },
+          {
+            "probability": 0.5,
+            "path": [
+              {
+                "node": "root",
+                "action": "comprometer_control"
+              },
+              {
+                "node": "crisis_chance",
+                "action": "crisis_baja"
+              },
+              {
+                "node": "control_bajo",
+                "action": "revisar"
+              },
+              {
+                "node": "recovery_response",
+                "action": "permanecer"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "recovery_response": {
+            "player": "recuperacion",
+            "chosen_action": "permanecer",
+            "alternatives": [
+              {
+                "action": "restaurar",
+                "payoffs": {
+                  "mayoria": 0,
+                  "control": -3,
+                  "recuperacion": -4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "permanecer",
+                "payoffs": {
+                  "mayoria": 7,
+                  "control": 1,
+                  "recuperacion": 1
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "control_crisis": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 7,
+                  "control": 1,
+                  "recuperacion": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 5,
+                  "control": -3,
+                  "recuperacion": -4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "control_bajo": {
+            "player": "control",
+            "chosen_action": "revisar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "mayoria": 7,
+                  "control": 1,
+                  "recuperacion": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "suspender",
+                "payoffs": {
+                  "mayoria": 5,
+                  "control": -3,
+                  "recuperacion": -4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "comprometer_control",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": 7.0,
+                  "control": 1.0,
+                  "recuperacion": 1.0
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 4.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 4.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 7.0,
+            "control": 1.0,
+            "recuperacion": 1.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 3.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "comprometer_control"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": []
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 7.0,
+            "control": 1.0,
+            "recuperacion": 1.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "control": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 7.0,
+            "control": 1.0,
+            "recuperacion": 1.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 5.0,
+            "control": -3.0,
+            "recuperacion": -4.0
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "respetar_independencia"
+              },
+              "control": {
+                "control_crisis": "suspender",
+                "control_bajo": "suspender"
+              },
+              "recuperacion": {
+                "recovery_response": "restaurar"
+              }
+            },
+            "payoffs": {
+              "mayoria": 2,
+              "control": 3,
+              "recuperacion": 2
+            },
+            "gains": {
+              "mayoria": -3.0,
+              "recuperacion": 6.0
+            },
+            "sum_gain": 3.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 7.0,
+              "control": 1.0,
+              "recuperacion": 1.0
+            },
+            "gains": {
+              "mayoria": 5.0,
+              "recuperacion": -1.0
+            },
+            "sum_gain": 4.0,
+            "pareto_improving": false
+          }
+        }
+      ]
     },
     {
-      "variant": "reform",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "strengthened_detection",
+      "description": "Recuperación independiente y memoria institucional restaurada.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "respetar_independencia"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "mayoria",
+            "chosen_action": "respetar_independencia",
+            "alternatives": [
+              {
+                "action": "comprometer_control",
+                "payoffs": {
+                  "mayoria": -2.0,
+                  "control": 6.0,
+                  "recuperacion": 6.0
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "respetar_independencia",
+                "payoffs": {
+                  "mayoria": 2,
+                  "control": 3,
+                  "recuperacion": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.25,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.5,
-          "is_equilibrium": false
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "permanecer"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "revisar",
+              "control_bajo": "suspender"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "mayoria": {
+              "root": "respetar_independencia"
+            },
+            "control": {
+              "control_crisis": "suspender",
+              "control_bajo": "revisar"
+            },
+            "recuperacion": {
+              "recovery_response": "restaurar"
+            }
+          },
+          "payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "recuperacion",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 16,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.25,
-          "best_payoff": 3.5
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 7,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 0.0,
+              "control": 5.0,
+              "recuperacion": 5.0
+            },
+            "gains": {
+              "mayoria": -2.0,
+              "recuperacion": 3.0
+            },
+            "sum_gain": 1.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "mayoria": {
+                "root": "comprometer_control"
+              },
+              "control": {
+                "control_crisis": "revisar",
+                "control_bajo": "revisar"
+              },
+              "recuperacion": {
+                "recovery_response": "permanecer"
+              }
+            },
+            "payoffs": {
+              "mayoria": 0.0,
+              "control": 5.0,
+              "recuperacion": 5.0
+            },
+            "gains": {
+              "mayoria": -2.0,
+              "recuperacion": 3.0
+            },
+            "sum_gain": 1.0,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "mayoria",
+            "recuperacion"
+          ],
+          "baseline_payoffs": {
+            "mayoria": 2,
+            "control": 3,
+            "recuperacion": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     }
   ],
+  "sensitivity_analysis": {
+    "assumption_sensitive": true,
+    "method": "Comparación de backward induction y equilibrios puros entre configuraciones de payoff; no se preselecciona un equilibrio favorable.",
+    "variants": [
+      {
+        "variant": "level_A",
+        "backward_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            5.0,
+            -3.0,
+            -4.0
+          ]
+        ]
+      },
+      {
+        "variant": "level_B",
+        "backward_payoffs": {
+          "mayoria": 9.0,
+          "control": 1.0,
+          "recuperacion": 2.0
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            5.0,
+            -3.0,
+            -4.0
+          ],
+          [
+            9.0,
+            1.0,
+            2.0
+          ]
+        ]
+      },
+      {
+        "variant": "level_C",
+        "backward_payoffs": {
+          "mayoria": 12.0,
+          "control": 2.0,
+          "recuperacion": 3.0
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            7.0,
+            -5.0,
+            -5.0
+          ],
+          [
+            12.0,
+            2.0,
+            3.0
+          ]
+        ]
+      },
+      {
+        "variant": "high_capture_benefit",
+        "backward_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_count": 2,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            5.0,
+            -3.0,
+            -4.0
+          ]
+        ]
+      },
+      {
+        "variant": "compromised_oversight",
+        "backward_payoffs": {
+          "mayoria": 7.0,
+          "control": 1.0,
+          "recuperacion": 1.0
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            5.0,
+            -3.0,
+            -4.0
+          ],
+          [
+            7.0,
+            1.0,
+            1.0
+          ]
+        ]
+      },
+      {
+        "variant": "strengthened_detection",
+        "backward_payoffs": {
+          "mayoria": 2,
+          "control": 3,
+          "recuperacion": 2
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ],
+          [
+            2,
+            3,
+            2
+          ]
+        ]
+      }
+    ],
+    "configured_analyses": [
+      {
+        "id": "recovery_dependency",
+        "variants": [
+          "level_A",
+          "compromised_oversight"
+        ],
+        "purpose": "Probar recuperación dependiente de la autoridad comprometida."
+      },
+      {
+        "id": "crisis_severity",
+        "variants": [
+          "level_A",
+          "level_C"
+        ],
+        "purpose": "Probar sensibilidad a compromiso sistémico."
+      },
+      {
+        "id": "independent_recovery",
+        "variants": [
+          "level_A",
+          "strengthened_detection"
+        ],
+        "purpose": "Probar recuperación sin nuevas excepciones permanentes."
+      }
+    ]
+  },
+  "equilibria": 17,
+  "profiles_evaluated": 96,
+  "reform_controls_equilibrium": null,
+  "sensitivity_analyses": 3,
+  "dataset_refs": [
+    "EMP-WB-001",
+    "EMP-VDEM-001"
+  ],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": [
+    "monismo_de_ley",
+    "pluralismo_garantista",
+    "memoria_y_trazabilidad",
+    "recuperacion_independiente"
+  ],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "El nodo de azar representa una crisis hipotética, no una probabilidad empírica.",
+    "No demuestra recuperación real ni independencia material de autoridades.",
+    "Equilibrios puros con información perfecta; payoffs sintéticos no calibrados."
   ]
 }

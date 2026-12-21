@@ -1,0 +1,97 @@
+{
+  "case_id": "MX-05",
+  "model_type": "extensive_form",
+  "synthetic": true,
+  "not_empirical": true,
+  "evidence_class": "SYN",
+  "description": "Interferencia externa abstracta, amplificación de narrativas y trazabilidad de evidencia en un juego secuencial sintético.",
+  "players": ["actor_externo", "mayoria", "control"],
+  "root": "root",
+  "nodes": {
+    "root": {
+      "player": "actor_externo",
+      "actions": [
+        {"action": "lanzar_narrativa", "next": "mayoria_response"},
+        {"action": "abstenerse", "next": "end_no_interference"}
+      ]
+    },
+    "mayoria_response": {
+      "player": "mayoria",
+      "actions": [
+        {"action": "amplificar_narrativa", "next": "control_response"},
+        {"action": "verificar_fuente", "next": "end_verified"}
+      ]
+    },
+    "control_response": {
+      "player": "control",
+      "actions": [
+        {"action": "rastrear_evidencia", "next": "end_traceable"},
+        {"action": "ocultar_trazabilidad", "next": "end_opacity"}
+      ]
+    }
+  },
+  "terminal_nodes": {
+    "end_no_interference": {"payoffs": {"actor_externo": 0, "mayoria": 1, "control": 3}},
+    "end_verified": {"payoffs": {"actor_externo": -2, "mayoria": 0, "control": 4}},
+    "end_traceable": {"payoffs": {"actor_externo": -3, "mayoria": -1, "control": 5}},
+    "end_opacity": {"payoffs": {"actor_externo": 5, "mayoria": 4, "control": -4}}
+  },
+  "payoff_variants": {
+    "level_A": {
+      "adversarial_level": "A — fallo aislado",
+      "description": "Un actor externo hipotético prueba una narrativa con control independiente.",
+      "overrides": {}
+    },
+    "level_B": {
+      "adversarial_level": "B — captura coordinada",
+      "description": "El actor externo, la mayoría y el control coordinan la opacidad informativa.",
+      "overrides": {
+        "end_traceable": {"control": -5},
+        "end_opacity": {"actor_externo": 5, "mayoria": 4, "control": 2}
+      }
+    },
+    "level_C": {
+      "adversarial_level": "C — compromiso sistémico",
+      "description": "Crisis y debilitamiento de la memoria comprometen varios controles.",
+      "overrides": {
+        "end_traceable": {"actor_externo": -4, "mayoria": -2, "control": -7},
+        "end_opacity": {"actor_externo": 7, "mayoria": 6, "control": 3}
+      }
+    },
+    "high_capture_benefit": {
+      "adversarial_level": "sensibilidad",
+      "description": "Beneficio externo excepcional sin comprometer el control independiente.",
+      "overrides": {"end_opacity": {"actor_externo": 10, "mayoria": 6}}
+    },
+    "compromised_memory": {
+      "adversarial_level": "sensibilidad",
+      "description": "La memoria institucional pierde capacidad independiente de trazabilidad.",
+      "overrides": {
+        "end_traceable": {"control": -6},
+        "end_opacity": {"control": 1}
+      }
+    },
+    "strengthened_memory": {
+      "adversarial_level": "sensibilidad",
+      "description": "Memoria distribuida y evidencia independiente mejoran la trazabilidad.",
+      "overrides": {
+        "end_traceable": {"actor_externo": -4, "mayoria": -2, "control": 6},
+        "end_opacity": {"actor_externo": 0, "mayoria": 0, "control": 4}
+      }
+    }
+  },
+  "sensitivity_analyses": [
+    {"id": "narrative_benefit", "variants": ["level_A", "high_capture_benefit"], "purpose": "Probar si un beneficio externo aislado basta para producir opacidad."},
+    {"id": "memory_compromise", "variants": ["level_A", "compromised_memory"], "purpose": "Probar la dependencia de la memoria institucional."},
+    {"id": "independent_memory", "variants": ["level_A", "strengthened_memory"], "purpose": "Probar recuperación de trazabilidad sin atribuir culpabilidad a un Estado."}
+  ],
+  "coalitions": [["actor_externo", "mayoria"], ["actor_externo", "control"]],
+  "dataset_refs": [],
+  "calibration_status": "synthetic_not_calibrated_no_narrative_dataset",
+  "design_principles": ["monismo_de_ley", "pluralismo_garantista", "memoria_y_trazabilidad", "deteccion_de_grietas"],
+  "limitations": [
+    "Actor externo abstracto: el modelo no atribuye interferencia a China, Rusia, Israel, Estados Unidos ni a ningún otro Estado.",
+    "No hay dataset empírico de narrative flooding versionado; los payoffs y probabilidades no están calibrados.",
+    "Equilibrios puros con información perfecta; no representa operaciones reales de influencia ni prueba captura."
+  ]
+}

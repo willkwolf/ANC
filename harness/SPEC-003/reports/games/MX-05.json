@@ -1,0 +1,2370 @@
+{
+  "case_id": "MX-05",
+  "synthetic": true,
+  "not_empirical": true,
+  "model_type": "extensive_form",
+  "evaluations": [
+    {
+      "variant": "level_A",
+      "description": "Un actor externo hipotético prueba una narrativa con control independiente.",
+      "adversarial_level": "A — fallo aislado",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "abstenerse"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "abstenerse",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 5,
+              "mayoria": 4,
+              "control": -4
+            },
+            "gains": {
+              "actor_externo": 5,
+              "mayoria": 3
+            },
+            "sum_gain": 8,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    },
+    {
+      "variant": "level_B",
+      "description": "El actor externo, la mayoría y el control coordinan la opacidad informativa.",
+      "adversarial_level": "B — captura coordinada",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 5,
+          "mayoria": 4,
+          "control": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "lanzar_narrativa"
+              },
+              {
+                "node": "mayoria_response",
+                "action": "amplificar_narrativa"
+              },
+              {
+                "node": "control_response",
+                "action": "ocultar_trazabilidad"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "ocultar_trazabilidad",
+            "alternatives": [
+              {
+                "action": "rastrear_evidencia",
+                "payoffs": {
+                  "actor_externo": -3,
+                  "mayoria": -1,
+                  "control": -5
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "ocultar_trazabilidad",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "mayoria_response": {
+            "player": "mayoria",
+            "chosen_action": "amplificar_narrativa",
+            "alternatives": [
+              {
+                "action": "amplificar_narrativa",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "verificar_fuente",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "lanzar_narrativa",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "lanzar_narrativa"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 5,
+              "mayoria": 4,
+              "control": 2
+            },
+            "gains": {
+              "actor_externo": 5,
+              "mayoria": 3
+            },
+            "sum_gain": 8,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 5,
+              "mayoria": 4,
+              "control": 2
+            },
+            "gains": {
+              "actor_externo": 5,
+              "control": -1
+            },
+            "sum_gain": 4,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    },
+    {
+      "variant": "level_C",
+      "description": "Crisis y debilitamiento de la memoria comprometen varios controles.",
+      "adversarial_level": "C — compromiso sistémico",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 7,
+          "mayoria": 6,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "lanzar_narrativa"
+              },
+              {
+                "node": "mayoria_response",
+                "action": "amplificar_narrativa"
+              },
+              {
+                "node": "control_response",
+                "action": "ocultar_trazabilidad"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "ocultar_trazabilidad",
+            "alternatives": [
+              {
+                "action": "rastrear_evidencia",
+                "payoffs": {
+                  "actor_externo": -4,
+                  "mayoria": -2,
+                  "control": -7
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "ocultar_trazabilidad",
+                "payoffs": {
+                  "actor_externo": 7,
+                  "mayoria": 6,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "mayoria_response": {
+            "player": "mayoria",
+            "chosen_action": "amplificar_narrativa",
+            "alternatives": [
+              {
+                "action": "amplificar_narrativa",
+                "payoffs": {
+                  "actor_externo": 7,
+                  "mayoria": 6,
+                  "control": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "verificar_fuente",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "lanzar_narrativa",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": 7,
+                  "mayoria": 6,
+                  "control": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "lanzar_narrativa"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 7,
+            "mayoria": 6,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 7,
+            "mayoria": 6,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 7,
+              "mayoria": 6,
+              "control": 3
+            },
+            "gains": {
+              "actor_externo": 7,
+              "mayoria": 5
+            },
+            "sum_gain": 12,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 7,
+            "mayoria": 6,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 7,
+              "mayoria": 6,
+              "control": 3
+            },
+            "gains": {
+              "actor_externo": 7,
+              "control": 0
+            },
+            "sum_gain": 7,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    },
+    {
+      "variant": "high_capture_benefit",
+      "description": "Beneficio externo excepcional sin comprometer el control independiente.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "abstenerse"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "abstenerse",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 10,
+              "mayoria": 6,
+              "control": -4
+            },
+            "gains": {
+              "actor_externo": 10,
+              "mayoria": 5
+            },
+            "sum_gain": 15,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 10,
+              "mayoria": 6,
+              "control": -4
+            },
+            "gains": {
+              "actor_externo": 10,
+              "control": -7
+            },
+            "sum_gain": 3,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    },
+    {
+      "variant": "compromised_memory",
+      "description": "La memoria institucional pierde capacidad independiente de trazabilidad.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 5,
+          "mayoria": 4,
+          "control": 1
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "lanzar_narrativa"
+              },
+              {
+                "node": "mayoria_response",
+                "action": "amplificar_narrativa"
+              },
+              {
+                "node": "control_response",
+                "action": "ocultar_trazabilidad"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "ocultar_trazabilidad",
+            "alternatives": [
+              {
+                "action": "rastrear_evidencia",
+                "payoffs": {
+                  "actor_externo": -3,
+                  "mayoria": -1,
+                  "control": -6
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "ocultar_trazabilidad",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 1
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "mayoria_response": {
+            "player": "mayoria",
+            "chosen_action": "amplificar_narrativa",
+            "alternatives": [
+              {
+                "action": "amplificar_narrativa",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "verificar_fuente",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "lanzar_narrativa",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": 5,
+                  "mayoria": 4,
+                  "control": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "lanzar_narrativa"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 1
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 5,
+              "mayoria": 4,
+              "control": 1
+            },
+            "gains": {
+              "actor_externo": 5,
+              "mayoria": 3
+            },
+            "sum_gain": 8,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 5,
+            "mayoria": 4,
+            "control": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 5,
+              "mayoria": 4,
+              "control": 1
+            },
+            "gains": {
+              "actor_externo": 5,
+              "control": -2
+            },
+            "sum_gain": 3,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    },
+    {
+      "variant": "strengthened_memory",
+      "description": "Memoria distribuida y evidencia independiente mejoran la trazabilidad.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "abstenerse"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "actor_externo",
+            "chosen_action": "abstenerse",
+            "alternatives": [
+              {
+                "action": "lanzar_narrativa",
+                "payoffs": {
+                  "actor_externo": -2,
+                  "mayoria": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "abstenerse",
+                "payoffs": {
+                  "actor_externo": 0,
+                  "mayoria": 1,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "amplificar_narrativa"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "rastrear_evidencia"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "actor_externo": {
+              "root": "abstenerse"
+            },
+            "mayoria": {
+              "mayoria_response": "verificar_fuente"
+            },
+            "control": {
+              "control_response": "ocultar_trazabilidad"
+            }
+          },
+          "payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "actor_externo",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "mayoria",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        }
+      ],
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "mayoria"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 0,
+              "mayoria": 0,
+              "control": 4
+            },
+            "gains": {
+              "actor_externo": 0,
+              "control": 1
+            },
+            "sum_gain": 1,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "actor_externo": {
+                "root": "lanzar_narrativa"
+              },
+              "mayoria": {
+                "mayoria_response": "amplificar_narrativa"
+              },
+              "control": {
+                "control_response": "ocultar_trazabilidad"
+              }
+            },
+            "payoffs": {
+              "actor_externo": 0,
+              "mayoria": 0,
+              "control": 4
+            },
+            "gains": {
+              "actor_externo": 0,
+              "control": 1
+            },
+            "sum_gain": 1,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "actor_externo",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "actor_externo": 0,
+            "mayoria": 1,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
+    }
+  ],
+  "sensitivity_analysis": {
+    "assumption_sensitive": true,
+    "method": "Comparación de backward induction y equilibrios puros entre configuraciones de payoff; no se preselecciona un equilibrio favorable.",
+    "variants": [
+      {
+        "variant": "level_A",
+        "backward_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "level_B",
+        "backward_payoffs": {
+          "actor_externo": 5,
+          "mayoria": 4,
+          "control": 2
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            5,
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "variant": "level_C",
+        "backward_payoffs": {
+          "actor_externo": 7,
+          "mayoria": 6,
+          "control": 3
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            7,
+            6,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "high_capture_benefit",
+        "backward_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "compromised_memory",
+        "backward_payoffs": {
+          "actor_externo": 5,
+          "mayoria": 4,
+          "control": 1
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            5,
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "variant": "strengthened_memory",
+        "backward_payoffs": {
+          "actor_externo": 0,
+          "mayoria": 1,
+          "control": 3
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            1,
+            3
+          ]
+        ]
+      }
+    ],
+    "configured_analyses": [
+      {
+        "id": "narrative_benefit",
+        "variants": [
+          "level_A",
+          "high_capture_benefit"
+        ],
+        "purpose": "Probar si un beneficio externo aislado basta para producir opacidad."
+      },
+      {
+        "id": "memory_compromise",
+        "variants": [
+          "level_A",
+          "compromised_memory"
+        ],
+        "purpose": "Probar la dependencia de la memoria institucional."
+      },
+      {
+        "id": "independent_memory",
+        "variants": [
+          "level_A",
+          "strengthened_memory"
+        ],
+        "purpose": "Probar recuperación de trazabilidad sin atribuir culpabilidad a un Estado."
+      }
+    ]
+  },
+  "equilibria": 22,
+  "profiles_evaluated": 48,
+  "reform_controls_equilibrium": null,
+  "sensitivity_analyses": 3,
+  "dataset_refs": [],
+  "calibration_status": "synthetic_not_calibrated_no_narrative_dataset",
+  "design_principles": [
+    "monismo_de_ley",
+    "pluralismo_garantista",
+    "memoria_y_trazabilidad",
+    "deteccion_de_grietas"
+  ],
+  "limitations": [
+    "Actor externo abstracto: el modelo no atribuye interferencia a China, Rusia, Israel, Estados Unidos ni a ningún otro Estado.",
+    "No hay dataset empírico de narrative flooding versionado; los payoffs y probabilidades no están calibrados.",
+    "Equilibrios puros con información perfecta; no representa operaciones reales de influencia ni prueba captura."
+  ]
+}

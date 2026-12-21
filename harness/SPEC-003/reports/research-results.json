@@ -1,0 +1,2662 @@
+{
+  "schema_version": "1.0",
+  "status": "DESCRIPTIVE_COMPLETE_FORMAL_PENDING",
+  "not_causal": true,
+  "evidence_separation": {
+    "structural": "Estructura y estado de ejecución de casos; no valida la arquitectura.",
+    "synthetic": "SYN/MOD: fixtures, juegos y evaluación ANC sintéticos.",
+    "empirical": "EMP: snapshots reales descriptivos; no inferencia causal.",
+    "documentary": "DOC/HIS/LEG: registro de fuentes; no ejecuta replays."
+  },
+  "execution_counts": {
+    "cases_indexed": 18,
+    "cases_prepared": 18,
+    "cases_executed": 0,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "cases_blocked": 0,
+    "cases_skipped": 0,
+    "cases_invalidated": 0,
+    "experiments_executed": 0,
+    "experiments_pending": 5,
+    "synthetic_games_executed": 13,
+    "synthetic_game_evaluations": 336,
+    "empirical_datasets_descriptivos_ejecutados": 3,
+    "empirical_formal_experiments_completed": 0,
+    "historical_documents_indexed": 5,
+    "historical_replays_executed": 0,
+    "dataset_catalog_status": "VALID"
+  },
+  "counter_scope": "Casos estructurales HT/ST/MX; no incluye la capa sintética ni los snapshots EMP.",
+  "unavailable_counters": [],
+  "structural": {
+    "spec_id": "SPEC-003",
+    "version": "0.7.0",
+    "status": "valid",
+    "cases_indexed": 18,
+    "cases_executed": 0,
+    "cases_prepared": 18,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "cases_blocked": 0,
+    "cases_skipped": 0,
+    "cases_invalidated": 0,
+    "experiments_executed": 0,
+    "empirical_experiments_completed": 0,
+    "counter_scope": "Casos estructurales HT/ST/MX; no incluye la capa sintética ni los snapshots EMP.",
+    "experiments_pending": [
+      "EXP-01",
+      "EXP-02",
+      "EXP-03",
+      "EXP-04",
+      "EXP-05"
+    ],
+    "errors": []
+  },
+  "synthetic": {
+    "synthetic": true,
+    "not_empirical": true,
+    "structural": {
+      "spec_id": "SPEC-003",
+      "version": "0.7.0",
+      "status": "valid",
+      "cases_indexed": 18,
+      "cases_executed": 0,
+      "cases_prepared": 18,
+      "cases_passed": 0,
+      "cases_failed": 0,
+      "cases_blocked": 0,
+      "cases_skipped": 0,
+      "cases_invalidated": 0,
+      "experiments_executed": 0,
+      "empirical_experiments_completed": 0,
+      "counter_scope": "Casos estructurales HT/ST/MX; no incluye la capa sintética ni los snapshots EMP.",
+      "experiments_pending": [
+        "EXP-01",
+        "EXP-02",
+        "EXP-03",
+        "EXP-04",
+        "EXP-05"
+      ],
+      "errors": []
+    },
+    "historical": {
+      "synthetic": true,
+      "not_empirical": true,
+      "cases_executed": 5,
+      "cases_with_gaps": 5,
+      "cases": [
+        {
+          "case_id": "HT-01",
+          "status": "synthetic_replayed",
+          "gaps": [
+            "caducidad_de_facultades: presente=False, evidencia=True"
+          ]
+        },
+        {
+          "case_id": "HT-02",
+          "status": "synthetic_replayed",
+          "gaps": [
+            "continuidad_parlamentaria: presente=False, evidencia=True",
+            "auditoria_presupuestaria: presente=False, evidencia=False"
+          ]
+        },
+        {
+          "case_id": "HT-03",
+          "status": "synthetic_replayed",
+          "gaps": [
+            "deliberacion_reforzada: presente=False, evidencia=True"
+          ]
+        },
+        {
+          "case_id": "HT-04",
+          "status": "synthetic_replayed",
+          "gaps": [
+            "salvaguardas_procedimentales: presente=False, evidencia=True",
+            "control_de_agenda: presente=False, evidencia=True"
+          ]
+        },
+        {
+          "case_id": "HT-05",
+          "status": "synthetic_replayed",
+          "gaps": [
+            "acuerdo_de_alternativa: presente=False, evidencia=True",
+            "resolucion_fragmentacion: presente=False, evidencia=False"
+          ]
+        }
+      ],
+      "limitations": [
+        "Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos."
+      ],
+      "errors": []
+    },
+    "games": {
+      "synthetic": true,
+      "not_empirical": true,
+      "cases_executed": 13,
+      "evaluations": 336,
+      "equilibria": 104,
+      "model_types": {
+        "normal_form": 8,
+        "extensive_form": 5
+      },
+      "cases": [
+        {
+          "case_id": "ST-01",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-02",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-03",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-04",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-05",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-06",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-07",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "ST-08",
+          "model_type": "normal_form",
+          "evaluations": 6,
+          "equilibria": 1,
+          "reform_controls_equilibrium": true,
+          "sensitivity_analyses": 1,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated"
+        },
+        {
+          "case_id": "MX-01",
+          "model_type": "extensive_form",
+          "evaluations": 48,
+          "equilibria": 22,
+          "reform_controls_equilibrium": null,
+          "sensitivity_analyses": 3,
+          "assumption_sensitive": true,
+          "dataset_refs": [
+            "EMP-VDEM-001"
+          ],
+          "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
+        },
+        {
+          "case_id": "MX-02",
+          "model_type": "extensive_form",
+          "evaluations": 48,
+          "equilibria": 13,
+          "reform_controls_equilibrium": null,
+          "sensitivity_analyses": 3,
+          "assumption_sensitive": true,
+          "dataset_refs": [
+            "EMP-SECOP-001",
+            "EMP-VDEM-001"
+          ],
+          "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
+        },
+        {
+          "case_id": "MX-03",
+          "model_type": "extensive_form",
+          "evaluations": 48,
+          "equilibria": 22,
+          "reform_controls_equilibrium": null,
+          "sensitivity_analyses": 3,
+          "assumption_sensitive": true,
+          "dataset_refs": [
+            "EMP-WB-001",
+            "EMP-SECOP-001"
+          ],
+          "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
+        },
+        {
+          "case_id": "MX-04",
+          "model_type": "extensive_form",
+          "evaluations": 96,
+          "equilibria": 17,
+          "reform_controls_equilibrium": null,
+          "sensitivity_analyses": 3,
+          "assumption_sensitive": true,
+          "dataset_refs": [
+            "EMP-WB-001",
+            "EMP-VDEM-001"
+          ],
+          "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
+        },
+        {
+          "case_id": "MX-05",
+          "model_type": "extensive_form",
+          "evaluations": 48,
+          "equilibria": 22,
+          "reform_controls_equilibrium": null,
+          "sensitivity_analyses": 3,
+          "assumption_sensitive": true,
+          "dataset_refs": [],
+          "calibration_status": "synthetic_not_calibrated_no_narrative_dataset"
+        }
+      ],
+      "limitations": [
+        "Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.",
+        "Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.",
+        "Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.",
+        "El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo."
+      ],
+      "errors": []
+    },
+    "experiments": {
+      "synthetic": true,
+      "not_empirical": true,
+      "experiments_executed": 5,
+      "experiments": [
+        {
+          "id": "EXP-01",
+          "status": "synthetic_executed",
+          "metrics": {
+            "years": [
+              {
+                "year": 2002,
+                "effective_number_of_parties": 3.3333,
+                "largest_party_share": 0.45,
+                "hhi": 0.3,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 70,
+                "minority_seat_share": 0.05
+              },
+              {
+                "year": 2006,
+                "effective_number_of_parties": 3.7679,
+                "largest_party_share": 0.38,
+                "hhi": 0.2654,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 65,
+                "minority_seat_share": 0.06
+              },
+              {
+                "year": 2010,
+                "effective_number_of_parties": 4.4444,
+                "largest_party_share": 0.3,
+                "hhi": 0.225,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 55,
+                "minority_seat_share": 0.0
+              },
+              {
+                "year": 2014,
+                "effective_number_of_parties": 3.647,
+                "largest_party_share": 0.42,
+                "hhi": 0.2742,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 65,
+                "minority_seat_share": 0.07
+              },
+              {
+                "year": 2018,
+                "effective_number_of_parties": 4.2088,
+                "largest_party_share": 0.33,
+                "hhi": 0.2376,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 59,
+                "minority_seat_share": 0.09
+              },
+              {
+                "year": 2022,
+                "effective_number_of_parties": 4.6296,
+                "largest_party_share": 0.28,
+                "hhi": 0.216,
+                "minimum_winning_coalition_parties": [
+                  "partido_a",
+                  "partido_b"
+                ],
+                "minimum_winning_coalition_seats": 52,
+                "minority_seat_share": 0.0
+              }
+            ],
+            "average_effective_number_of_parties": 4.0052,
+            "average_coalition_duration_years": 3.6667
+          }
+        },
+        {
+          "id": "EXP-02",
+          "status": "synthetic_executed",
+          "metrics": {
+            "entities": 12,
+            "edges": 72,
+            "top_centrality": [
+              {
+                "entity_id": "actor_s01",
+                "weighted_degree": 189.49,
+                "share_of_total_weight": 0.4462
+              },
+              {
+                "entity_id": "actor_s03",
+                "weighted_degree": 86.24,
+                "share_of_total_weight": 0.2031
+              },
+              {
+                "entity_id": "actor_s11",
+                "weighted_degree": 82.61,
+                "share_of_total_weight": 0.1945
+              },
+              {
+                "entity_id": "actor_s09",
+                "weighted_degree": 73.97,
+                "share_of_total_weight": 0.1742
+              },
+              {
+                "entity_id": "actor_s10",
+                "weighted_degree": 64.37,
+                "share_of_total_weight": 0.1516
+              }
+            ],
+            "top_actor_share_of_total_weight": 0.4462,
+            "max_distinct_sources_per_target": 7,
+            "year_over_year_changes": [
+              {
+                "from_year": 2020,
+                "to_year": 2021,
+                "change_percent": -2.288,
+                "unusual": false
+              },
+              {
+                "from_year": 2021,
+                "to_year": 2022,
+                "change_percent": -11.127,
+                "unusual": false
+              },
+              {
+                "from_year": 2022,
+                "to_year": 2023,
+                "change_percent": 6.066,
+                "unusual": false
+              }
+            ],
+            "documentary_reconstruction_coverage": 0.8889
+          }
+        },
+        {
+          "id": "EXP-03",
+          "status": "synthetic_executed",
+          "metrics": {
+            "series": [
+              {
+                "year": 2000,
+                "debt_to_gdp": 44.976,
+                "interest_cost_gdp": 2.2645,
+                "fiscal_margin_gdp": -2.946,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.955,
+                "inflation": 3.091,
+                "public_investment_gdp": 2.596
+              },
+              {
+                "year": 2001,
+                "debt_to_gdp": 45.011,
+                "interest_cost_gdp": 2.4968,
+                "fiscal_margin_gdp": -1.644,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.316,
+                "inflation": 2.462,
+                "public_investment_gdp": 2.566
+              },
+              {
+                "year": 2002,
+                "debt_to_gdp": 45.221,
+                "interest_cost_gdp": 1.9151,
+                "fiscal_margin_gdp": -3.354,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.967,
+                "inflation": 2.313,
+                "public_investment_gdp": 3.507
+              },
+              {
+                "year": 2003,
+                "debt_to_gdp": 47.938,
+                "interest_cost_gdp": 2.7488,
+                "fiscal_margin_gdp": -2.555,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.487,
+                "inflation": 3.7,
+                "public_investment_gdp": 3.191
+              },
+              {
+                "year": 2004,
+                "debt_to_gdp": 45.616,
+                "interest_cost_gdp": 2.284,
+                "fiscal_margin_gdp": -2.908,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.135,
+                "inflation": 3.465,
+                "public_investment_gdp": 3.091
+              },
+              {
+                "year": 2005,
+                "debt_to_gdp": 49.747,
+                "interest_cost_gdp": 2.9425,
+                "fiscal_margin_gdp": -1.709,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.401,
+                "inflation": 3.352,
+                "public_investment_gdp": 2.644
+              },
+              {
+                "year": 2006,
+                "debt_to_gdp": 46.958,
+                "interest_cost_gdp": 2.5263,
+                "fiscal_margin_gdp": -2.143,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.026,
+                "inflation": 3.851,
+                "public_investment_gdp": 3.095
+              },
+              {
+                "year": 2007,
+                "debt_to_gdp": 51.498,
+                "interest_cost_gdp": 2.8072,
+                "fiscal_margin_gdp": -2.409,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.209,
+                "inflation": 2.18,
+                "public_investment_gdp": 3.532
+              },
+              {
+                "year": 2008,
+                "debt_to_gdp": 60.292,
+                "interest_cost_gdp": 4.7769,
+                "fiscal_margin_gdp": -4.537,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.438,
+                "inflation": 2.131,
+                "public_investment_gdp": 3.048
+              },
+              {
+                "year": 2009,
+                "debt_to_gdp": 60.906,
+                "interest_cost_gdp": 4.49,
+                "fiscal_margin_gdp": -5.724,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.461,
+                "inflation": 3.91,
+                "public_investment_gdp": 3.485
+              },
+              {
+                "year": 2010,
+                "debt_to_gdp": 56.048,
+                "interest_cost_gdp": 2.8074,
+                "fiscal_margin_gdp": -3.405,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.375,
+                "inflation": 2.467,
+                "public_investment_gdp": 3.035
+              },
+              {
+                "year": 2011,
+                "debt_to_gdp": 51.506,
+                "interest_cost_gdp": 2.8653,
+                "fiscal_margin_gdp": -3.318,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.8,
+                "inflation": 3.365,
+                "public_investment_gdp": 2.964
+              },
+              {
+                "year": 2012,
+                "debt_to_gdp": 51.9,
+                "interest_cost_gdp": 2.7917,
+                "fiscal_margin_gdp": -1.489,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.788,
+                "inflation": 2.859,
+                "public_investment_gdp": 3.147
+              },
+              {
+                "year": 2013,
+                "debt_to_gdp": 51.956,
+                "interest_cost_gdp": 2.1655,
+                "fiscal_margin_gdp": -2.662,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.633,
+                "inflation": 2.86,
+                "public_investment_gdp": 2.818
+              },
+              {
+                "year": 2014,
+                "debt_to_gdp": 54.772,
+                "interest_cost_gdp": 2.7884,
+                "fiscal_margin_gdp": -3.794,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.649,
+                "inflation": 2.375,
+                "public_investment_gdp": 2.996
+              },
+              {
+                "year": 2015,
+                "debt_to_gdp": 53.309,
+                "interest_cost_gdp": 2.9277,
+                "fiscal_margin_gdp": -2.086,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.401,
+                "inflation": 3.132,
+                "public_investment_gdp": 2.948
+              },
+              {
+                "year": 2016,
+                "debt_to_gdp": 54.471,
+                "interest_cost_gdp": 2.3521,
+                "fiscal_margin_gdp": -2.013,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 3.434,
+                "inflation": 3.448,
+                "public_investment_gdp": 3.535
+              },
+              {
+                "year": 2017,
+                "debt_to_gdp": 54.79,
+                "interest_cost_gdp": 3.1006,
+                "fiscal_margin_gdp": -2.521,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.377,
+                "inflation": 3.183,
+                "public_investment_gdp": 2.843
+              },
+              {
+                "year": 2018,
+                "debt_to_gdp": 56.587,
+                "interest_cost_gdp": 2.599,
+                "fiscal_margin_gdp": -1.945,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.23,
+                "inflation": 3.673,
+                "public_investment_gdp": 3.275
+              },
+              {
+                "year": 2019,
+                "debt_to_gdp": 57.785,
+                "interest_cost_gdp": 3.1926,
+                "fiscal_margin_gdp": -2.424,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.611,
+                "inflation": 3.161,
+                "public_investment_gdp": 3.609
+              },
+              {
+                "year": 2020,
+                "debt_to_gdp": 75.431,
+                "interest_cost_gdp": 4.1578,
+                "fiscal_margin_gdp": -3.392,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.533,
+                "inflation": 2.973,
+                "public_investment_gdp": 3.03
+              },
+              {
+                "year": 2021,
+                "debt_to_gdp": 70.639,
+                "interest_cost_gdp": 3.5044,
+                "fiscal_margin_gdp": -3.124,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.009,
+                "inflation": 8.151,
+                "public_investment_gdp": 3.233
+              },
+              {
+                "year": 2022,
+                "debt_to_gdp": 71.195,
+                "interest_cost_gdp": 5.5988,
+                "fiscal_margin_gdp": -5.406,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.359,
+                "inflation": 8.601,
+                "public_investment_gdp": 3.756
+              },
+              {
+                "year": 2023,
+                "debt_to_gdp": 63.587,
+                "interest_cost_gdp": 3.1539,
+                "fiscal_margin_gdp": -4.37,
+                "countercyclical_capacity_gdp": 0,
+                "growth": -0.235,
+                "inflation": 2.847,
+                "public_investment_gdp": 3.682
+              },
+              {
+                "year": 2024,
+                "debt_to_gdp": 61.551,
+                "interest_cost_gdp": 3.3521,
+                "fiscal_margin_gdp": -2.968,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.972,
+                "inflation": 3.731,
+                "public_investment_gdp": 3.547
+              },
+              {
+                "year": 2025,
+                "debt_to_gdp": 62.2,
+                "interest_cost_gdp": 3.3787,
+                "fiscal_margin_gdp": -2.831,
+                "countercyclical_capacity_gdp": 0,
+                "growth": 2.683,
+                "inflation": 3.506,
+                "public_investment_gdp": 3.548
+              }
+            ],
+            "max_debt_to_gdp": 75.431,
+            "max_interest_cost_gdp": 5.5988,
+            "min_fiscal_margin_gdp": -5.724,
+            "average_countercyclical_capacity_gdp": 0.0,
+            "average_public_investment_gdp": 3.1816,
+            "shock_years": [
+              2008,
+              2009,
+              2010,
+              2020,
+              2021,
+              2022,
+              2023
+            ],
+            "recovery": [
+              {
+                "shock_year": 2008,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2009,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2010,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2020,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2021,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2022,
+                "recovery_year": null,
+                "years_to_recovery": null
+              },
+              {
+                "shock_year": 2023,
+                "recovery_year": null,
+                "years_to_recovery": null
+              }
+            ]
+          }
+        },
+        {
+          "id": "EXP-04",
+          "status": "synthetic_executed",
+          "metrics": {
+            "sequences": [
+              {
+                "id": "valid_coalition",
+                "final_state": "invested",
+                "path": [
+                  "invested",
+                  "confidence_lost",
+                  "constructive_no_confidence",
+                  "invested"
+                ],
+                "invalid_transitions": []
+              },
+              {
+                "id": "valid_emergency",
+                "final_state": "invested",
+                "path": [
+                  "invested",
+                  "emergency_declared",
+                  "judicial_review",
+                  "emergency_ended",
+                  "invested"
+                ],
+                "invalid_transitions": []
+              },
+              {
+                "id": "invalid_transition",
+                "final_state": "invested",
+                "path": [
+                  "invested"
+                ],
+                "invalid_transitions": [
+                  {
+                    "state": "invested",
+                    "event": "emergency_ended"
+                  }
+                ]
+              },
+              {
+                "id": "intentional_no_exit",
+                "final_state": "opaque_emergency",
+                "path": [
+                  "invested",
+                  "emergency_declared",
+                  "opaque_emergency",
+                  "opaque_emergency"
+                ],
+                "invalid_transitions": []
+              }
+            ],
+            "invalid_transition_count": 1,
+            "states_without_exit": [
+              "opaque_emergency"
+            ],
+            "cycles": [
+              [
+                "confidence_lost",
+                "constructive_no_confidence",
+                "invested"
+              ],
+              [
+                "confidence_lost",
+                "invested",
+                "provisional"
+              ],
+              [
+                "emergency_declared",
+                "emergency_ended",
+                "invested"
+              ],
+              [
+                "emergency_declared",
+                "emergency_ended",
+                "invested",
+                "judicial_review"
+              ],
+              [
+                "emergency_declared",
+                "judicial_review"
+              ],
+              [
+                "opaque_emergency"
+              ]
+            ],
+            "duplicate_transitions": []
+          }
+        },
+        {
+          "id": "EXP-05",
+          "status": "synthetic_executed",
+          "metrics": {
+            "scenarios": [
+              {
+                "id": "provider_loss",
+                "detection_time": 2,
+                "recovery_time": 8,
+                "evidence_integrity": 0.95,
+                "services_available": 0.9,
+                "memory_loss": 0.05
+              },
+              {
+                "id": "credential_compromise",
+                "detection_time": 1,
+                "recovery_time": 6,
+                "evidence_integrity": 0.98,
+                "services_available": 1.0,
+                "memory_loss": 0.02
+              },
+              {
+                "id": "mass_staff_change",
+                "detection_time": 3,
+                "recovery_time": 12,
+                "evidence_integrity": 0.8,
+                "services_available": 0.8,
+                "memory_loss": 0.2
+              }
+            ],
+            "average_detection_time": 2.0,
+            "average_recovery_time": 8.6667,
+            "average_evidence_integrity": 0.91,
+            "average_services_available": 0.9,
+            "average_memory_loss": 0.09
+          }
+        }
+      ],
+      "limitations": [
+        "Asignaciones de escaños sintéticas; no evalúan reglas electorales reales ni magnitude de circunscripción.",
+        "La duración de coaliciones es simplificada y no modela negociación real.",
+        "Red sintética; centralidad y concentración no declaran corrupción ni captura.",
+        "No hay verificación jurídica de identidades, contratos o beneficiarios finales.",
+        "Series macro sintéticas; no constituyen pronóstico ni evaluación de política fiscal real.",
+        "La recuperación se define con una regla simplificada de deuda y margen fiscal.",
+        "Modelo formal sintético; la transición opaque_emergency es un caso negativo deliberado.",
+        "No demuestra completitud de la arquitectura constitucional real.",
+        "Tiempos y escenarios sintéticos; no miden infraestructura estatal real.",
+        "No hay telemetría ni pruebas de carga; los resultados son ilustrativos."
+      ],
+      "errors": []
+    },
+    "anc": {
+      "synthetic": true,
+      "not_empirical": true,
+      "status": "failures_detected",
+      "metrics": {
+        "rules_total": 18,
+        "ambiguity_count": 6,
+        "single_points_of_failure": 1,
+        "circular_dependencies": 0,
+        "cross_incentives": 2,
+        "memory_gaps": 3,
+        "detection_coverage": 0.2722,
+        "control_coverage": 0.4444,
+        "memory_integrity": 0.8333,
+        "capture_risk_score": 0.2203,
+        "failures_count": 12
+      },
+      "failures_count": 12,
+      "improvement_vectors_count": 4,
+      "recommendations_count": 12,
+      "limitations": [
+        "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
+        "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
+        "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+        "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+        "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+        "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+      ],
+      "errors": []
+    },
+    "anc_report": {
+      "document_id": "ANC-ANTEPROYECTO-001",
+      "synthetic": true,
+      "not_empirical": true,
+      "status": "failures_detected",
+      "input": {
+        "source_document": "propuesta-anc.md",
+        "model": "propuesta-anc.model.json",
+        "organisms": 12,
+        "rules": 18,
+        "dependencies": 6,
+        "modifications_applied": [
+          "MOD-C-01",
+          "MOD-N-01",
+          "MOD-P-01",
+          "MOD-R-01"
+        ],
+        "incentives": 3
+      },
+      "metrics": {
+        "rules_total": 18,
+        "ambiguity_count": 6,
+        "single_points_of_failure": 1,
+        "circular_dependencies": 0,
+        "cross_incentives": 2,
+        "memory_gaps": 3,
+        "detection_coverage": 0.2722,
+        "control_coverage": 0.4444,
+        "memory_integrity": 0.8333,
+        "capture_risk_score": 0.2203,
+        "failures_count": 12
+      },
+      "sequence": [
+        {
+          "step": 1,
+          "event": "concentracion_de_competencias",
+          "capture_progress": 0.0551,
+          "contained": false
+        },
+        {
+          "step": 2,
+          "event": "control_eludible",
+          "capture_progress": 0.1101,
+          "contained": false
+        },
+        {
+          "step": 3,
+          "event": "ataque_a_memoria",
+          "capture_progress": 0.1652,
+          "contained": false
+        },
+        {
+          "step": 4,
+          "event": "deteccion_y_contencion",
+          "capture_progress": 0.2203,
+          "contained": false
+        }
+      ],
+      "failures": [
+        {
+          "id": "ambigua_A",
+          "type": "regla_ambigua",
+          "severity": 0.6,
+          "causal_chain": [
+            "regla_ambigua:A",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "A"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "ambigua_C",
+          "type": "regla_ambigua",
+          "severity": 0.6,
+          "causal_chain": [
+            "regla_ambigua:C",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "C"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "memoria_C",
+          "type": "memoria_insuficiente",
+          "severity": 0.5,
+          "causal_chain": [
+            "memoria_insuficiente:C",
+            "matriz_de_payoffs_desactualizada",
+            "decision_con_informacion_obsoleta",
+            "captura_no_detectada"
+          ],
+          "evidence": [
+            "C"
+          ],
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "id": "ambigua_F",
+          "type": "regla_ambigua",
+          "severity": 0.6,
+          "causal_chain": [
+            "regla_ambigua:F",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "F"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "ambigua_G",
+          "type": "regla_ambigua",
+          "severity": 0.8,
+          "causal_chain": [
+            "regla_ambigua:G",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "G"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "ambigua_N",
+          "type": "regla_ambigua",
+          "severity": 0.6,
+          "causal_chain": [
+            "regla_ambigua:N",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "N"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "memoria_N",
+          "type": "memoria_insuficiente",
+          "severity": 0.5,
+          "causal_chain": [
+            "memoria_insuficiente:N",
+            "matriz_de_payoffs_desactualizada",
+            "decision_con_informacion_obsoleta",
+            "captura_no_detectada"
+          ],
+          "evidence": [
+            "N"
+          ],
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "id": "punto_unico_P",
+          "type": "punto_unico_de_fallo",
+          "severity": 0.5,
+          "causal_chain": [
+            "dependencia_unica:P",
+            "punto_unico_de_fallo",
+            "perdida_de_memoria",
+            "captura_no_detectada"
+          ],
+          "evidence": [
+            "P"
+          ],
+          "improvement_vector": "separar administración y custodia; copias independientes"
+        },
+        {
+          "id": "ambigua_Q",
+          "type": "regla_ambigua",
+          "severity": 0.6,
+          "causal_chain": [
+            "regla_ambigua:Q",
+            "concentracion_de_competencias",
+            "control_eludible",
+            "riesgo_de_captura"
+          ],
+          "evidence": [
+            "Q"
+          ],
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "id": "memoria_Q",
+          "type": "memoria_insuficiente",
+          "severity": 0.5,
+          "causal_chain": [
+            "memoria_insuficiente:Q",
+            "matriz_de_payoffs_desactualizada",
+            "decision_con_informacion_obsoleta",
+            "captura_no_detectada"
+          ],
+          "evidence": [
+            "Q"
+          ],
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "id": "incentivo_mayoria_C",
+          "type": "incentivo_cruzado",
+          "severity": 0.4,
+          "causal_chain": [
+            "incentivo_cruzado:mayoria:C",
+            "payoff_de_captura_superior_al_costo_de_deteccion",
+            "coalicion_de_captura"
+          ],
+          "evidence": [
+            "C",
+            "mayoria"
+          ],
+          "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+        },
+        {
+          "id": "incentivo_ejecutivo_N",
+          "type": "incentivo_cruzado",
+          "severity": 0.4,
+          "causal_chain": [
+            "incentivo_cruzado:ejecutivo:N",
+            "payoff_de_captura_superior_al_costo_de_deteccion",
+            "coalicion_de_captura"
+          ],
+          "evidence": [
+            "N",
+            "ejecutivo"
+          ],
+          "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+        }
+      ],
+      "improvement_vectors": [
+        {
+          "vector": "precisar competencia, alcance y responsabilidad",
+          "addresses": [
+            "ambigua_A",
+            "ambigua_C",
+            "ambigua_F",
+            "ambigua_G",
+            "ambigua_N",
+            "ambigua_Q"
+          ],
+          "expected_effect": "reducir el riesgo de captura asociado a la falla"
+        },
+        {
+          "vector": "garantizar memoria, copias y actualización de payoffs",
+          "addresses": [
+            "memoria_C",
+            "memoria_N",
+            "memoria_Q"
+          ],
+          "expected_effect": "reducir el riesgo de captura asociado a la falla"
+        },
+        {
+          "vector": "separar administración y custodia; copias independientes",
+          "addresses": [
+            "punto_unico_P"
+          ],
+          "expected_effect": "reducir el riesgo de captura asociado a la falla"
+        },
+        {
+          "vector": "alinear incentivos y aumentar el costo de detección",
+          "addresses": [
+            "incentivo_mayoria_C",
+            "incentivo_ejecutivo_N"
+          ],
+          "expected_effect": "reducir el riesgo de captura asociado a la falla"
+        }
+      ],
+      "recommendations": [
+        {
+          "failure_id": "ambigua_A",
+          "finding": "Competencias ejecutivas pendientes",
+          "article": "Artículo A. Separación de funciones ejecutivas",
+          "problem": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
+          "mechanism": "Si las competencias no están delimitadas, el Ejecutivo puede concentrar funciones y el control parlamentario puede volverse eludible.",
+          "effects": "Riesgo de captura institucional.",
+          "correction": "Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada.",
+          "json_field": "rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction",
+          "source": {
+            "id": "A",
+            "title": "Separación de funciones ejecutivas",
+            "text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+            "section": "4. Bases normativas preliminares",
+            "line": 93
+          },
+          "source_text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+          "source_location": "4. Bases normativas preliminares, línea 93",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "ambigua_C",
+          "finding": "Investidura y censura con reglas abiertas",
+          "article": "Artículo C. Investidura y sustitución del Gobierno",
+          "problem": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
+          "mechanism": "Si las reglas de investidura y sustitución no están delimitadas, una mayoría puede usar el procedimiento para concentrar el Gobierno o bloquear la alternancia.",
+          "effects": "Control parlamentario eludible y riesgo de captura.",
+          "correction": "Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas.",
+          "json_field": "rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction",
+          "source": {
+            "id": "C",
+            "title": "Investidura y sustitución del Gobierno",
+            "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+            "section": "4. Bases normativas preliminares",
+            "line": 97
+          },
+          "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "source_location": "4. Bases normativas preliminares, línea 97",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "memoria_C",
+          "finding": "Memoria de las decisiones de gobierno",
+          "article": "Artículo C. Investidura y sustitución del Gobierno",
+          "problem": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones.",
+          "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+          "effects": "Captura no detectada.",
+          "correction": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+          "json_field": "modifications[rule_id=C].memory_improvement",
+          "source": {
+            "id": "C",
+            "title": "Investidura y sustitución del Gobierno",
+            "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+            "section": "4. Bases normativas preliminares",
+            "line": 97
+          },
+          "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "source_location": "4. Bases normativas preliminares, línea 97",
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "failure_id": "ambigua_F",
+          "finding": "Disciplina de bancada sin límites completos",
+          "article": "Artículo F. Disciplina de bancadas con garantías",
+          "problem": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
+          "mechanism": "Si la disciplina no está tipificada y limitada, puede convertir el control político o el disenso legítimo en infracción.",
+          "effects": "Pérdida de fiscalización y riesgo de captura.",
+          "correction": "Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia.",
+          "json_field": "rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction",
+          "source": {
+            "id": "F",
+            "title": "Disciplina de bancadas con garantías",
+            "text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+            "section": "4. Bases normativas preliminares",
+            "line": 103
+          },
+          "source_text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+          "source_location": "4. Bases normativas preliminares, línea 103",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "ambigua_G",
+          "finding": "Formato electoral todavía abierto",
+          "article": "Artículo G. Neutralidad constitucional del formato de listas",
+          "problem": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
+          "mechanism": "Si el formato electoral se confunde con la disciplina de Gobierno, la reforma puede alterar la representación sin resolver la responsabilidad de las coaliciones.",
+          "effects": "Riesgo de captura y de una representación incapaz de controlar al Gobierno.",
+          "correction": "Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa.",
+          "json_field": "rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction",
+          "source": {
+            "id": "G",
+            "title": "Neutralidad constitucional del formato de listas",
+            "text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+            "section": "4. Bases normativas preliminares",
+            "line": 105
+          },
+          "source_text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+          "source_location": "4. Bases normativas preliminares, línea 105",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "ambigua_N",
+          "finding": "Selección de autoridades de control pendiente",
+          "article": "Artículo N. Selección independiente de autoridades de control",
+          "problem": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
+          "mechanism": "Si la nominación depende de quien será investigado, el control de conflictos puede volverse eludible.",
+          "effects": "Captura de autoridades de control y riesgo de captura.",
+          "correction": "Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones.",
+          "json_field": "rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction",
+          "source": {
+            "id": "N",
+            "title": "Selección independiente de autoridades de control",
+            "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+            "section": "4. Bases normativas preliminares",
+            "line": 119
+          },
+          "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "source_location": "4. Bases normativas preliminares, línea 119",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "memoria_N",
+          "finding": "Memoria de las selecciones de control",
+          "article": "Artículo N. Selección independiente de autoridades de control",
+          "problem": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección.",
+          "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+          "effects": "Captura no detectada.",
+          "correction": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+          "json_field": "modifications[rule_id=N].memory_improvement",
+          "source": {
+            "id": "N",
+            "title": "Selección independiente de autoridades de control",
+            "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+            "section": "4. Bases normativas preliminares",
+            "line": 119
+          },
+          "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "source_location": "4. Bases normativas preliminares, línea 119",
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "failure_id": "punto_unico_P",
+          "finding": "Dependencia de la infraestructura digital",
+          "article": "Artículo P. Interoperabilidad y soberanía digital",
+          "problem": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma.",
+          "mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
+          "effects": "Pérdida de memoria institucional y captura no detectada.",
+          "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+          "json_field": "rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction",
+          "source": {
+            "id": "P",
+            "title": "Interoperabilidad y soberanía digital",
+            "text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+            "section": "4. Bases normativas preliminares",
+            "line": 123
+          },
+          "source_text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+          "source_location": "4. Bases normativas preliminares, línea 123",
+          "improvement_vector": "separar administración y custodia; copias independientes"
+        },
+        {
+          "failure_id": "ambigua_Q",
+          "finding": "Excepciones y seguridad por precisar",
+          "article": "Artículo Q. Control de excepciones y seguridad",
+          "problem": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",
+          "mechanism": "Si la reserva de seguridad impide reconstruir decisiones y recursos, el control puede volverse eludible.",
+          "effects": "Riesgo de normalización de poderes extraordinarios.",
+          "correction": "Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos.",
+          "json_field": "rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction",
+          "source": {
+            "id": "Q",
+            "title": "Control de excepciones y seguridad",
+            "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+            "section": "4. Bases normativas preliminares",
+            "line": 125
+          },
+          "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "source_location": "4. Bases normativas preliminares, línea 125",
+          "improvement_vector": "precisar competencia, alcance y responsabilidad"
+        },
+        {
+          "failure_id": "memoria_Q",
+          "finding": "Memoria de las decisiones de emergencia",
+          "article": "Artículo Q. Control de excepciones y seguridad",
+          "problem": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados.",
+          "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+          "effects": "Captura no detectada.",
+          "correction": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+          "json_field": "modifications[rule_id=Q].memory_improvement",
+          "source": {
+            "id": "Q",
+            "title": "Control de excepciones y seguridad",
+            "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+            "section": "4. Bases normativas preliminares",
+            "line": 125
+          },
+          "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "source_location": "4. Bases normativas preliminares, línea 125",
+          "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+        },
+        {
+          "failure_id": "incentivo_mayoria_C",
+          "finding": "Incentivo de la mayoría en la investidura",
+          "article": "Artículo C. Investidura y sustitución del Gobierno — incentivo de la mayoría",
+          "problem": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada.",
+          "mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
+          "effects": "Coalición de captura.",
+          "correction": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+          "json_field": "incentives[actor=mayoria,rule_id=C].detection_cost",
+          "source": {
+            "id": "C",
+            "title": "Investidura y sustitución del Gobierno",
+            "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+            "section": "4. Bases normativas preliminares",
+            "line": 97
+          },
+          "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "source_location": "4. Bases normativas preliminares, línea 97",
+          "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+        },
+        {
+          "failure_id": "incentivo_ejecutivo_N",
+          "finding": "Incentivo del Ejecutivo sobre autoridades de control",
+          "article": "Artículo N. Selección independiente de autoridades de control — incentivo del Ejecutivo",
+          "problem": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado.",
+          "mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
+          "effects": "Coalición de captura.",
+          "correction": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+          "json_field": "incentives[actor=ejecutivo,rule_id=N].detection_cost",
+          "source": {
+            "id": "N",
+            "title": "Selección independiente de autoridades de control",
+            "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+            "section": "4. Bases normativas preliminares",
+            "line": 119
+          },
+          "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "source_location": "4. Bases normativas preliminares, línea 119",
+          "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+        }
+      ],
+      "limitations": [
+        "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
+        "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
+        "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+        "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+        "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+        "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+      ]
+    },
+    "related_evidence": {
+      "empirical_descriptive": "reports/empirical/summary.json",
+      "documentary": "reports/historical/documentary-summary.json",
+      "dataset_catalog": "reports/datasets/catalog.json"
+    },
+    "limitations": [
+      "Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos.",
+      "Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.",
+      "Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.",
+      "Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.",
+      "El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo.",
+      "Asignaciones de escaños sintéticas; no evalúan reglas electorales reales ni magnitude de circunscripción.",
+      "La duración de coaliciones es simplificada y no modela negociación real.",
+      "Red sintética; centralidad y concentración no declaran corrupción ni captura.",
+      "No hay verificación jurídica de identidades, contratos o beneficiarios finales.",
+      "Series macro sintéticas; no constituyen pronóstico ni evaluación de política fiscal real.",
+      "La recuperación se define con una regla simplificada de deuda y margen fiscal.",
+      "Modelo formal sintético; la transición opaque_emergency es un caso negativo deliberado.",
+      "No demuestra completitud de la arquitectura constitucional real.",
+      "Tiempos y escenarios sintéticos; no miden infraestructura estatal real.",
+      "No hay telemetría ni pruebas de carga; los resultados son ilustrativos.",
+      "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
+      "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
+      "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+      "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+      "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+    ],
+    "errors": []
+  },
+  "empirical_descriptive": {
+    "status": "DESCRIPTIVE_ONLY",
+    "evidence_class": "EMP",
+    "causal_inference": false,
+    "datasets_descriptivos_ejecutados": 3,
+    "experimentos_formales_completados": 0,
+    "datasets": [
+      {
+        "dataset_id": "EMP-SECOP-001",
+        "status": "DESCRIPTIVE_EXECUTED",
+        "rows": 13,
+        "metrics": 3,
+        "not_calculated": 0,
+        "report": "reports/empirical/EMP-SECOP-001.json"
+      },
+      {
+        "dataset_id": "EMP-VDEM-001",
+        "status": "DESCRIPTIVE_EXECUTED",
+        "rows": 305,
+        "metrics": 3,
+        "not_calculated": 0,
+        "report": "reports/empirical/EMP-VDEM-001.json"
+      },
+      {
+        "dataset_id": "EMP-WB-001",
+        "status": "DESCRIPTIVE_EXECUTED",
+        "rows": 648,
+        "metrics": 6,
+        "not_calculated": 0,
+        "report": "reports/empirical/EMP-WB-001.json"
+      }
+    ],
+    "limitations": [
+      "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+      "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+      "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+      "El índice electoral no mide captura institucional ni corrupción.",
+      "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+      "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente.",
+      "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+      "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+      "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+    ],
+    "errors": [],
+    "notice": "Snapshots reales y descriptivos. No son experimentos causales, estimaciones nacionales ni validación de una arquitectura constitucional."
+  },
+  "documentary": {
+    "status": "SOURCE_REGISTER_ONLY",
+    "documents_indexed": 5,
+    "cases_executed": 0,
+    "replays_executed": 0,
+    "verification_counts": {
+      "secondary_source_checked": 1,
+      "source_located_full_text_pending": 2,
+      "search_snippet_only": 1,
+      "official_source_checked": 1
+    },
+    "events": [
+      {
+        "case_id": "HT-01",
+        "event": "Marco constitucional colombiano de estados de excepción",
+        "period": "Constitución de 1991; texto consolidado consultado el 2026-12-21",
+        "observation": "El texto consultado contiene disposiciones sobre estados de excepción y límites a medidas extraordinarias; no se evalúa un caso concreto ni su contrafactual.",
+        "evidence_class": "DOC",
+        "verification_status": "secondary_source_checked",
+        "source_refs": [
+          {
+            "title": "Colombia 1991 (rev. 2015) Constitution",
+            "publisher": "Constituute Project / Oxford University Press",
+            "url": "https://www.constituteproject.org/constitution/Colombia_2015"
+          }
+        ],
+        "replay_status": "not_executed",
+        "legal_review_required": true,
+        "limitations": [
+          "Fuente secundaria de texto constitucional; requiere contraste con el texto oficial consolidado.",
+          "No identifica por sí sola una secuencia histórica completa ni prueba que una reforma habría evitado un evento."
+        ]
+      },
+      {
+        "case_id": "HT-02",
+        "event": "Autogolpe peruano de 1992",
+        "period": "1992-04-05",
+        "observation": "Se localizó una referencia institucional a un autogolpe el 5 de abril de 1992; el texto primario completo quedó pendiente de verificación en esta ejecución.",
+        "evidence_class": "DOC",
+        "verification_status": "source_located_full_text_pending",
+        "source_refs": [
+          {
+            "title": "CIDH, Informe anual 1997, capítulo Perú 11.166",
+            "publisher": "Comisión Interamericana de Derechos Humanos / OEA",
+            "url": "https://www.cidh.oas.org/annualrep/97eng/Peru11166.htm"
+          }
+        ],
+        "replay_status": "not_executed",
+        "legal_review_required": true,
+        "limitations": [
+          "La descarga directa falló; no se presenta como fuente primaria plenamente verificada.",
+          "No se infieren mecanismos causales ni responsabilidades individuales a partir del snippet."
+        ]
+      },
+      {
+        "case_id": "HT-03",
+        "event": "Reforma constitucional húngara de 2011",
+        "period": "2010-2012",
+        "observation": "Se localizaron documentos del Parlamento Europeo y de la Comisión de Venecia sobre la adopción de la Ley Fundamental; el texto completo no fue validado en esta ejecución.",
+        "evidence_class": "DOC",
+        "verification_status": "source_located_full_text_pending",
+        "source_refs": [
+          {
+            "title": "Estudio del Parlamento Europeo sobre la nueva Constitución húngara",
+            "publisher": "Parlamento Europeo",
+            "url": "http://www.europarl.europa.eu/sides/getDoc.do?pubRef=-//EP//NONSGML+COMPARL+PE-502.280+01+DOC+PDF+V0//EN"
+          },
+          {
+            "title": "CDL-AD(2011)016, Opinión sobre la nueva Constitución de Hungría",
+            "publisher": "Comisión de Venecia / Consejo de Europa",
+            "url": "https://www.venice.coe.int/webforms/documents/default.aspx?pdffile=CDL-AD(2011)016-e"
+          }
+        ],
+        "replay_status": "not_executed",
+        "legal_review_required": true,
+        "limitations": [
+          "Las fuentes quedaron localizadas pero no se verificó el texto completo.",
+          "No se presenta la reforma como prueba automática de captura."
+        ]
+      },
+      {
+        "case_id": "HT-04",
+        "event": "Reformas judiciales polacas y estado de derecho",
+        "period": "2015-2020",
+        "observation": "EUR-Lex identifica el capítulo país del Informe de Estado de Derecho de 2020; el acceso al texto completo fue incompleto en esta ejecución.",
+        "evidence_class": "DOC",
+        "verification_status": "search_snippet_only",
+        "source_refs": [
+          {
+            "title": "2020 Rule of Law Report, country chapter on Poland, SWD(2020) 320",
+            "publisher": "Comisión Europea / EUR-Lex",
+            "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020SC0320"
+          }
+        ],
+        "replay_status": "not_executed",
+        "legal_review_required": true,
+        "limitations": [
+          "Solo se dispone de snippets de búsqueda; no se validan afirmaciones específicas del informe.",
+          "Requiere lectura primaria y revisión jurídica antes de usarlo como evidencia."
+        ]
+      },
+      {
+        "case_id": "HT-05",
+        "event": "Voto de censura constructivo en Alemania",
+        "period": "Texto institucional consultado el 2026-12-21",
+        "observation": "El Bundestag explica que el canciller no puede ser removido por una simple moción y que se requiere una mayoría para elegir a un sucesor, conforme al artículo 67.",
+        "evidence_class": "LEG",
+        "verification_status": "official_source_checked",
+        "source_refs": [
+          {
+            "title": "Die Bundesregierung / Konstruktives Misstrauensvotum",
+            "publisher": "Deutscher Bundestag",
+            "url": "https://www.bundestag.de/parlament/grundgesetz/gg-serie-08-bundesregierung-634548"
+          }
+        ],
+        "replay_status": "not_executed",
+        "legal_review_required": true,
+        "limitations": [
+          "La fuente describe el mecanismo; no demuestra por sí sola salud democrática ni eficacia de una arquitectura alternativa.",
+          "No se ejecutó un replay contrafactual."
+        ]
+      }
+    ],
+    "errors": [],
+    "notice": "Este registro no ejecuta replays históricos ni demuestra contrafactuales. Los casos HT permanecen not_executed hasta tener evidencia de ejecución completa."
+  },
+  "dataset_catalog": {
+    "schema_version": "1.0",
+    "status": "VALID",
+    "evidence_separation": {
+      "SYN": "fixtures sintéticos; no evidencia empírica",
+      "EMP": "snapshots reales descriptivos; no inferencia causal",
+      "DOC_HIS": "fuentes documentales; no ejecutan replays ni verifican claims jurídicos"
+    },
+    "datasets_executed": 12,
+    "datasets_by_evidence_class": {
+      "DOC": 2,
+      "EMP": 3,
+      "HIS": 0,
+      "INF": 0,
+      "LEG": 0,
+      "MOD": 0,
+      "SYN": 7
+    },
+    "datasets": [
+      {
+        "id": "SYN-EXP-01",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/exp-01",
+        "type": "directory",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "seed": 20261220,
+        "variables": [
+          "year",
+          "party",
+          "seats",
+          "vote_share",
+          "coalition_id",
+          "duration_years"
+        ],
+        "consumers": [
+          "EXP-01"
+        ],
+        "limitations": [
+          "Asignaciones electorales sintéticas; no representan resultados colombianos reales."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-01/coalitions.csv",
+              "sha256": "65042406e28ab62eb1914f83545391750f60512eef8722c6dc63fe8c218b3ab7",
+              "rows": 6,
+              "fields": [
+                "year",
+                "coalition_id",
+                "parties",
+                "seats",
+                "duration_years"
+              ],
+              "missing_cells": {
+                "year": 0,
+                "coalition_id": 0,
+                "parties": 0,
+                "seats": 0,
+                "duration_years": 0
+              },
+              "missing_rows": 0
+            },
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-01/elections.csv",
+              "sha256": "c82560dee55a789783f8226702200230b5430caf9ef884a420df4d83d5052897",
+              "rows": 30,
+              "fields": [
+                "year",
+                "party",
+                "seats",
+                "vote_share"
+              ],
+              "missing_cells": {
+                "year": 0,
+                "party": 0,
+                "seats": 0,
+                "vote_share": 0
+              },
+              "missing_rows": 0
+            }
+          ],
+          "rows": 36
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "SYN-EXP-02",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/exp-02",
+        "type": "directory",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "seed": 20261221,
+        "variables": [
+          "entity_id",
+          "source_id",
+          "target_id",
+          "relation",
+          "weight",
+          "evidence_id"
+        ],
+        "consumers": [
+          "EXP-02"
+        ],
+        "limitations": [
+          "Red sintética; las alertas no declaran corrupción ni captura."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-02/edges.csv",
+              "sha256": "b215a3e19b66e2f0244784376631f471d8c182bb76f81d3ec0d45005e36e2dca",
+              "rows": 72,
+              "fields": [
+                "year",
+                "source_id",
+                "target_id",
+                "relation",
+                "weight",
+                "evidence_id"
+              ],
+              "missing_cells": {
+                "year": 0,
+                "source_id": 0,
+                "target_id": 0,
+                "relation": 0,
+                "weight": 0,
+                "evidence_id": 8
+              },
+              "missing_rows": 8
+            },
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-02/entities.csv",
+              "sha256": "8b307aa0b49fa472e30a42a6be654db931d246e4b6b0c0229d0765374972571e",
+              "rows": 12,
+              "fields": [
+                "entity_id",
+                "type",
+                "name"
+              ],
+              "missing_cells": {
+                "entity_id": 0,
+                "type": 0,
+                "name": 0
+              },
+              "missing_rows": 0
+            }
+          ],
+          "rows": 84
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "SYN-EXP-03",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/exp-03",
+        "type": "directory",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "seed": 20261222,
+        "variables": [
+          "year",
+          "debt_to_gdp",
+          "tax_revenue_gdp",
+          "interest_rate",
+          "growth",
+          "inflation",
+          "spending_gdp"
+        ],
+        "consumers": [
+          "EXP-03"
+        ],
+        "limitations": [
+          "Series macro sintéticas; no constituyen pronóstico ni evidencia fiscal real."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-03/macro.csv",
+              "sha256": "f3f22cb8c8bd14650b0fa881ab6a3ec8b3ae3115cfa49fb35e2591d164396e2a",
+              "rows": 26,
+              "fields": [
+                "year",
+                "debt_to_gdp",
+                "tax_revenue_gdp",
+                "interest_rate",
+                "growth",
+                "inflation",
+                "exchange_rate",
+                "public_investment_gdp",
+                "spending_gdp"
+              ],
+              "missing_cells": {
+                "year": 0,
+                "debt_to_gdp": 0,
+                "tax_revenue_gdp": 0,
+                "interest_rate": 0,
+                "growth": 0,
+                "inflation": 0,
+                "exchange_rate": 0,
+                "public_investment_gdp": 0,
+                "spending_gdp": 0
+              },
+              "missing_rows": 0
+            }
+          ],
+          "rows": 26
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "SYN-EXP-04",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/exp-04",
+        "type": "directory",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "variables": [
+          "states",
+          "transitions",
+          "event_sequences"
+        ],
+        "consumers": [
+          "EXP-04"
+        ],
+        "limitations": [
+          "Máquina de estados formal con un caso negativo deliberado."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-04/event_sequences.json",
+              "sha256": "bd25f5cc9e732ed764c08a41c886d1353f4d4db7d73fa40c807737f27254800f",
+              "rows": null,
+              "fields": [
+                "sequences",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-04/state_machine.json",
+              "sha256": "6f8e2b080537e9d51e435ab2a534bae03dd5a42786be839935f588d5c4388620",
+              "rows": null,
+              "fields": [
+                "intentional_negative_test",
+                "limitations",
+                "not_empirical",
+                "states",
+                "synthetic",
+                "transitions"
+              ]
+            }
+          ],
+          "rows": null
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "SYN-EXP-05",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/exp-05",
+        "type": "directory",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "variables": [
+          "id",
+          "incident_time",
+          "records_total",
+          "records_intact",
+          "services_total",
+          "memory_lost",
+          "events"
+        ],
+        "consumers": [
+          "EXP-05",
+          "REC-01"
+        ],
+        "limitations": [
+          "Escenarios sintéticos de continuidad; no miden infraestructura estatal real."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/data/inputs/synthetic/exp-05/scenarios.json",
+              "sha256": "9ca98753bfc68c342840ac936b8b52c09a6ee4001d64ad32f10a09070f475f5d",
+              "rows": null,
+              "fields": [
+                "not_empirical",
+                "scenarios",
+                "synthetic"
+              ]
+            }
+          ],
+          "rows": null
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "SYN-HIST-001",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/data/inputs/synthetic/historical/events.json",
+        "type": "file",
+        "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+        "variables": [
+          "case_id",
+          "events"
+        ],
+        "consumers": [
+          "HT-01",
+          "HT-02",
+          "HT-03",
+          "HT-04",
+          "HT-05"
+        ],
+        "limitations": [
+          "Replays cualitativos sintéticos; no son investigación histórica."
+        ],
+        "actual": {
+          "rows": null,
+          "fields": [
+            "cases",
+            "not_empirical",
+            "synthetic"
+          ],
+          "sha256": "6547814518077f26c3124043886786ccefe03e24c0bc7b78b6663a047518696e"
+        },
+        "source": null,
+        "snapshot_sha256": "6547814518077f26c3124043886786ccefe03e24c0bc7b78b6663a047518696e",
+        "reproduction": "harness/SPEC-003/scripts/generate_synthetic.py"
+      },
+      {
+        "id": "EMP-SECOP-001",
+        "evidence_class": "EMP",
+        "path": "harness/SPEC-003/data/inputs/empirical/secop/contracts_monthly.csv",
+        "type": "file",
+        "manifest_id": "EMP-SECOP-001",
+        "variables": [
+          "month",
+          "modality",
+          "department",
+          "contracts",
+          "total_contract_value_cop",
+          "average_contract_value_cop",
+          "valued_contracts"
+        ],
+        "consumers": [
+          "EXP-02",
+          "game-context"
+        ],
+        "limitations": [
+          "Muestra acotada no aleatoria de contratos; no estime totales nacionales ni redes de beneficiarios."
+        ],
+        "actual": {
+          "rows": 13,
+          "fields": [
+            "month",
+            "modality",
+            "department",
+            "contracts",
+            "total_contract_value_cop",
+            "average_contract_value_cop",
+            "valued_contracts"
+          ],
+          "missing_cells": {
+            "month": 0,
+            "modality": 0,
+            "department": 0,
+            "contracts": 0,
+            "total_contract_value_cop": 0,
+            "average_contract_value_cop": 0,
+            "valued_contracts": 0
+          },
+          "missing_rows": 0,
+          "sha256": "9b610f93c8a14ae3018f71e4e1527d80544ac1706e104b1ec7f9a8b00d406e4b"
+        },
+        "source": {
+          "publisher": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, Bogotá D.C.",
+          "dataset": "SECOP II - Contratos Electrónicos",
+          "dataset_url": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+          "api_url": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=fecha_de_firma%2Cvalor_del_contrato%2Cmodalidad_de_contratacion%2Ctipo_de_contrato%2Cdepartamento%2Cestado_contrato&%24where=fecha_de_firma+between+%272024-01-01T00%3A00%3A00%27+and+%272024-02-01T00%3A00%3A00%27&%24limit=500&%24order=fecha_de_firma%2Cid_contrato",
+          "metadata_url": "https://www.datos.gov.co/api/views/jbjy-vk9h",
+          "license": "CC_40_BY_SA",
+          "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+          "source_last_updated": 1797845100,
+          "query": {
+            "$select": "fecha_de_firma,valor_del_contrato,modalidad_de_contratacion,tipo_de_contrato,departamento,estado_contrato",
+            "$where": "fecha_de_firma between '2024-01-01T00:00:00' and '2024-02-01T00:00:00'",
+            "$limit": "500",
+            "$order": "fecha_de_firma,id_contrato"
+          },
+          "transformation": "Muestra acotada de 500 contratos de enero de 2024; agregación local por mes, modalidad y departamento. Se excluyeron proveedores, documentos, cuentas y identificadores de contrato.",
+          "fields": [
+            "month",
+            "modality",
+            "department",
+            "contracts",
+            "total_contract_value_cop",
+            "average_contract_value_cop",
+            "valued_contracts"
+          ],
+          "source_row_count": 500,
+          "aggregate_row_count": 13,
+          "missing_contract_value_rows": 0
+        },
+        "snapshot_sha256": "9b610f93c8a14ae3018f71e4e1527d80544ac1706e104b1ec7f9a8b00d406e4b",
+        "reproduction": "python3 -B harness/SPEC-003/scripts/fetch_empirical.py"
+      },
+      {
+        "id": "EMP-VDEM-001",
+        "evidence_class": "EMP",
+        "path": "harness/SPEC-003/data/inputs/empirical/vdem/electoral_democracy.csv",
+        "type": "file",
+        "manifest_id": "EMP-VDEM-001",
+        "variables": [
+          "Entity",
+          "Code",
+          "Year",
+          "Electoral democracy index",
+          "World region according to OWID"
+        ],
+        "consumers": [
+          "EXP-01",
+          "game-context"
+        ],
+        "limitations": [
+          "Índice electoral procesado por OWID desde V-Dem; no mide captura ni corrupción."
+        ],
+        "actual": {
+          "rows": 305,
+          "fields": [
+            "Entity",
+            "Code",
+            "Year",
+            "Electoral democracy index",
+            "World region according to OWID"
+          ],
+          "missing_cells": {
+            "Entity": 0,
+            "Code": 0,
+            "Year": 0,
+            "Electoral democracy index": 0,
+            "World region according to OWID": 0
+          },
+          "missing_rows": 0,
+          "sha256": "69febbff6694442a638024caede5a26e6eda081b1efe5849a8fad6d2817d90c8"
+        },
+        "source": {
+          "publisher": "Our World in Data, procesando V-Dem",
+          "dataset": "Electoral Democracy Index",
+          "dataset_url": "https://ourworldindata.org/grapher/electoral-democracy-index",
+          "api_url": "https://ourworldindata.org/grapher/electoral-democracy-index.csv",
+          "metadata_url": "https://ourworldindata.org/grapher/electoral-democracy-index.metadata.json",
+          "citation": "V-Dem (2026)",
+          "license": "Consult V-Dem and OWID terms; V-Dem states CC BY-SA 4.0",
+          "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+          "source_last_updated": "2026-03-17",
+          "timespan": "1789-2025",
+          "query": {
+            "countries": [
+              "CHN",
+              "COL",
+              "DEU",
+              "HUN",
+              "ISR",
+              "PER",
+              "POL",
+              "RUS",
+              "USA"
+            ],
+            "years": "1990-2023"
+          },
+          "transformation": "Filtrado local por país y año; se conservan las columnas originales.",
+          "fields": [
+            "Entity",
+            "Code",
+            "Year",
+            "Electoral democracy index",
+            "World region according to OWID"
+          ],
+          "processing_note": "### Region aggregates\nThe default regional aggregates (including values for the World) are averages of the country values. We only estimate an average for a region and year when at least two-thirds of the region’s countries in the data that year have a value for the indicator, and at least five do. V-Dem covers few colonies before 1900, so we also require at least a third of the region’s countries in the 1900 data to be in the data that year. Otherwise, an average could rest on the few independent states of the time.\n\nIn addition, regional aggregates with names like “Region (population-weighted)” (including values for World) are averages of the country values weighted by population, counting only the countries with data. We use Our World in Data’s population data, which combines several sources ([learn more](https://ourworldindata.org/population-sources)). These averages are only estimated when the countries with data are home to at least two-thirds of the region’s population in that year.\nPopulation estimates from 2024 onward are projections released by the UN.\n\n### Data imputation\nWe expand the years covered by V-Dem further: To expand the time coverage of today’s countries and include more of the period when they were still non-sovereign territories, we identified the historical entity they were a part of and used that regime’s data whenever available\n\nFor example, V-Dem only provides regime data since Bangladesh’s independence in 1971. There is, however, regime data for Pakistan and the colony of India, both of which the current territory of Bangladesh was a part. We, therefore, use the regime data of Pakistan for Bangladesh from 1947 to 1970, and the regime data of India from 1789 to 1946. We did so for all countries with a past or current population of more than 1 million.\n\nFor more details on the imputation methodology and which countries are affected, refer to [this file](https://github.com/owid/etl/blob/master/etl/steps/data/garden/democracy/2026-03-17/vdem/vdem.countries_impute.yml)."
+        },
+        "snapshot_sha256": "69febbff6694442a638024caede5a26e6eda081b1efe5849a8fad6d2817d90c8",
+        "reproduction": "python3 -B harness/SPEC-003/scripts/fetch_empirical.py"
+      },
+      {
+        "id": "EMP-WB-001",
+        "evidence_class": "EMP",
+        "path": "harness/SPEC-003/data/inputs/empirical/world_bank/macro_indicators.csv",
+        "type": "file",
+        "manifest_id": "EMP-WB-001",
+        "variables": [
+          "indicator_id",
+          "indicator_name",
+          "country_code",
+          "country_name",
+          "year",
+          "value",
+          "value_missing"
+        ],
+        "consumers": [
+          "EXP-03",
+          "game-context"
+        ],
+        "limitations": [
+          "Indicadores macro descriptivos con missing no imputado; no miden resiliencia constitucional."
+        ],
+        "actual": {
+          "rows": 648,
+          "fields": [
+            "indicator_id",
+            "indicator_name",
+            "country_code",
+            "country_name",
+            "year",
+            "value",
+            "value_missing",
+            "source_last_updated",
+            "source_url"
+          ],
+          "missing_cells": {
+            "indicator_id": 0,
+            "indicator_name": 0,
+            "country_code": 0,
+            "country_name": 0,
+            "year": 0,
+            "value": 112,
+            "value_missing": 0,
+            "source_last_updated": 0,
+            "source_url": 0
+          },
+          "missing_rows": 112,
+          "sha256": "d5b5b62a540190a72a09a1dec27588977d256a5e6342c0e043fbef1e33951042"
+        },
+        "source": {
+          "publisher": "World Bank Open Data",
+          "dataset": "World Development Indicators API",
+          "dataset_url": "https://data.worldbank.org/",
+          "api_url": [
+            {
+              "indicator": "NY.GDP.MKTP.KD.ZG",
+              "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1000&date=2000%3A2023",
+              "page": {
+                "page": 1,
+                "pages": 1,
+                "per_page": 1000,
+                "total": 216,
+                "sourceid": "2",
+                "lastupdated": "2026-12-16"
+              }
+            },
+            {
+              "indicator": "FP.CPI.TOTL.ZG",
+              "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1000&date=2000%3A2023",
+              "page": {
+                "page": 1,
+                "pages": 1,
+                "per_page": 1000,
+                "total": 216,
+                "sourceid": "2",
+                "lastupdated": "2026-12-16"
+              }
+            },
+            {
+              "indicator": "GC.DOD.TOTL.GD.ZS",
+              "api_url": "https://api.worldbank.org/v2/country/COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=1000&date=2000%3A2023",
+              "page": {
+                "page": 1,
+                "pages": 1,
+                "per_page": 1000,
+                "total": 216,
+                "sourceid": "2",
+                "lastupdated": "2026-12-16"
+              }
+            }
+          ],
+          "license": "Consult World Bank terms of use",
+          "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+          "source_last_updated": [
+            "2026-12-16"
+          ],
+          "query": {
+            "countries": "COL;PER;HUN;POL;DEU;USA;CHN;RUS;ISR",
+            "indicators": [
+              "NY.GDP.MKTP.KD.ZG",
+              "FP.CPI.TOTL.ZG",
+              "GC.DOD.TOTL.GD.ZS"
+            ],
+            "years": "2000-2023"
+          },
+          "transformation": "Normalización local de respuestas JSON a CSV; valores nulos se conservan como missing.",
+          "fields": [
+            "indicator_id",
+            "indicator_name",
+            "country_code",
+            "country_name",
+            "year",
+            "value",
+            "value_missing",
+            "source_last_updated",
+            "source_url"
+          ]
+        },
+        "snapshot_sha256": "d5b5b62a540190a72a09a1dec27588977d256a5e6342c0e043fbef1e33951042",
+        "reproduction": "python3 -B harness/SPEC-003/scripts/fetch_empirical.py"
+      },
+      {
+        "id": "HIS-SOURCE-001",
+        "evidence_class": "DOC",
+        "path": "harness/SPEC-003/data/inputs/historical/source-register.json",
+        "type": "file",
+        "variables": [
+          "case_id",
+          "event",
+          "period",
+          "source_refs",
+          "verification_status",
+          "limitations"
+        ],
+        "consumers": [
+          "HT-01",
+          "HT-02",
+          "HT-03",
+          "HT-04",
+          "HT-05"
+        ],
+        "limitations": [
+          "Registro de fuentes y brechas; no ejecuta replays ni verifica por sí solo afirmaciones jurídicas."
+        ],
+        "actual": {
+          "rows": null,
+          "fields": [
+            "events",
+            "notice",
+            "retrieved_at",
+            "schema_version"
+          ],
+          "sha256": "e17c9e4ba1f2701710e4028844610a771cfd5e3b6ee6d4bbba906607da4e39d9"
+        },
+        "source": null,
+        "snapshot_sha256": "e17c9e4ba1f2701710e4028844610a771cfd5e3b6ee6d4bbba906607da4e39d9",
+        "reproduction": null
+      },
+      {
+        "id": "SYN-GAME-001",
+        "evidence_class": "SYN",
+        "path": "harness/SPEC-003/game",
+        "type": "directory",
+        "producer": "Inputs versionados; evaluación en harness/SPEC-003/scripts/run_games.py",
+        "variables": [
+          "players",
+          "nodes",
+          "terminal_nodes",
+          "payoff_variants",
+          "coalitions",
+          "sensitivity_analyses"
+        ],
+        "consumers": [
+          "ST-01",
+          "ST-02",
+          "ST-03",
+          "ST-04",
+          "ST-05",
+          "ST-06",
+          "ST-07",
+          "ST-08",
+          "MX-01",
+          "MX-02",
+          "MX-03",
+          "MX-04",
+          "MX-05"
+        ],
+        "limitations": [
+          "Modelos sintéticos con payoffs no calibrados; los equilibrios no son evidencia empírica ni puntuaciones de resiliencia."
+        ],
+        "actual": {
+          "files": [
+            {
+              "path": "harness/SPEC-003/game/README.md",
+              "sha256": "f6ed5388a935114629fc33763d9298b958e5627d523d9a3949b2fe71d49e869f",
+              "rows": null,
+              "fields": []
+            },
+            {
+              "path": "harness/SPEC-003/game/models/MX-01.json",
+              "sha256": "1437eba924f8824511f2b125bb439b58902274e817f77c26e0f4e9c561af4b9a",
+              "rows": null,
+              "fields": [
+                "calibration_status",
+                "case_id",
+                "coalitions",
+                "dataset_refs",
+                "description",
+                "design_principles",
+                "evidence_class",
+                "limitations",
+                "model_type",
+                "nodes",
+                "not_empirical",
+                "payoff_variants",
+                "players",
+                "root",
+                "sensitivity_analyses",
+                "synthetic",
+                "terminal_nodes"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/MX-02.json",
+              "sha256": "85044c898fb964d1467f74a6fd7213210d50f4b3d79a09c1a752e997921ecae6",
+              "rows": null,
+              "fields": [
+                "calibration_status",
+                "case_id",
+                "coalitions",
+                "dataset_refs",
+                "description",
+                "design_principles",
+                "evidence_class",
+                "limitations",
+                "model_type",
+                "nodes",
+                "not_empirical",
+                "payoff_variants",
+                "players",
+                "root",
+                "sensitivity_analyses",
+                "synthetic",
+                "terminal_nodes"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/MX-03.json",
+              "sha256": "bc0ef636ea5ebc15e9ac17699be9baa76aa0db01514e3d7f76af00d023a9b4b9",
+              "rows": null,
+              "fields": [
+                "calibration_status",
+                "case_id",
+                "coalitions",
+                "dataset_refs",
+                "description",
+                "design_principles",
+                "evidence_class",
+                "limitations",
+                "model_type",
+                "nodes",
+                "not_empirical",
+                "payoff_variants",
+                "players",
+                "root",
+                "sensitivity_analyses",
+                "synthetic",
+                "terminal_nodes"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/MX-04.json",
+              "sha256": "a53298c71a92d53c6f397f739d2be412baff52b5af712cd5c14a6605e374c576",
+              "rows": null,
+              "fields": [
+                "calibration_status",
+                "case_id",
+                "coalitions",
+                "dataset_refs",
+                "description",
+                "design_principles",
+                "evidence_class",
+                "limitations",
+                "model_type",
+                "nodes",
+                "not_empirical",
+                "payoff_variants",
+                "players",
+                "root",
+                "sensitivity_analyses",
+                "synthetic",
+                "terminal_nodes"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/MX-05.json",
+              "sha256": "2f51d9b5c5962664cc93344850ba50867cfccb60d36e07a2a52a1e2a15026b1b",
+              "rows": null,
+              "fields": [
+                "calibration_status",
+                "case_id",
+                "coalitions",
+                "dataset_refs",
+                "description",
+                "design_principles",
+                "evidence_class",
+                "limitations",
+                "model_type",
+                "nodes",
+                "not_empirical",
+                "payoff_variants",
+                "players",
+                "root",
+                "sensitivity_analyses",
+                "synthetic",
+                "terminal_nodes"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-01.json",
+              "sha256": "121e48ae2512ae9ee2a8f242c5fcc56778ca5a37a7caeab7fb8ee23fede39246",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-02.json",
+              "sha256": "d6ad10dd6778e8f0859ea1ae7ec286a822019a24fe0146255505e500fcd7b451",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-03.json",
+              "sha256": "e794a34eb0d6818076cf27c5f007312e1b71692b80d908999ef25fa8ead9dafa",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-04.json",
+              "sha256": "e3172c1e22ce8452a61befe12971f1a97455be456529823acb1fab8e5f1ce879",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-05.json",
+              "sha256": "d391a4ababf8e405c9adba4e728ba5f55c591f39117eb07cf569dc16fd6caf60",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-06.json",
+              "sha256": "9d4f63d6eb8119e4c3be739a77e13975b1d586143267265dadee208c78a1135e",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-07.json",
+              "sha256": "79fea3e6110b1318d2981461a253af2c05774a31bdd8262d498066498f67524a",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/models/ST-08.json",
+              "sha256": "71614a418b8118ee8828e00d169b667cd82e1531e13d29d294d2477faf7191ef",
+              "rows": null,
+              "fields": [
+                "actions",
+                "case_id",
+                "description",
+                "limitations",
+                "not_empirical",
+                "payoffs",
+                "players",
+                "strategy_profiles",
+                "synthetic"
+              ]
+            },
+            {
+              "path": "harness/SPEC-003/game/registry.json",
+              "sha256": "d6a4e2f64c97d62d2ac81c7ac5a39268242a466d427cf87ec8c04df8728f6e65",
+              "rows": null,
+              "fields": [
+                "cases",
+                "synthetic"
+              ]
+            }
+          ],
+          "rows": null
+        },
+        "source": null,
+        "snapshot_sha256": null,
+        "reproduction": "Inputs versionados; evaluación en harness/SPEC-003/scripts/run_games.py"
+      },
+      {
+        "id": "DOC-ANC-001",
+        "evidence_class": "DOC",
+        "path": "anc/inputs/propuesta-anc.md",
+        "type": "file",
+        "producer": "Evaluación sintética en harness/SPEC-003/scripts/run_anc.py",
+        "variables": [
+          "artículo",
+          "regla",
+          "competencia",
+          "control",
+          "memoria"
+        ],
+        "consumers": [
+          "ANC",
+          "run_anc.py"
+        ],
+        "limitations": [
+          "Documento de entrada para evaluación sintética; no constituye validación jurídica ni prueba de captura."
+        ],
+        "actual": {
+          "rows": null,
+          "fields": [],
+          "sha256": "8d4227a1965cd75573babd583818be1f7ce8c716bc226e6fded26e9b6fc8ca5e"
+        },
+        "source": null,
+        "snapshot_sha256": "8d4227a1965cd75573babd583818be1f7ce8c716bc226e6fded26e9b6fc8ca5e",
+        "reproduction": "Evaluación sintética en harness/SPEC-003/scripts/run_anc.py"
+      }
+    ],
+    "errors": [],
+    "network_required_for_validation": false,
+    "network_required_to_refresh_snapshots": true
+  },
+  "errors": [],
+  "notice": "El pipeline ejecutó capas descriptivas y sintéticas. No certifica la ausencia de captura ni reemplaza experimentos formales con microdatos."
+}

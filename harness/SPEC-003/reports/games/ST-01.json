@@ -2,6 +2,7 @@
   "case_id": "ST-01",
   "synthetic": true,
   "not_empirical": true,
+  "model_type": "normal_form",
   "evaluations": [
     {
       "variant": "baseline",
@@ -177,6 +178,43 @@
       ]
     }
   ],
+  "sensitivity_analysis": {
+    "assumption_sensitive": true,
+    "method": "Comparación de equilibria de perfiles proporcionados entre variantes de payoff; no calcula todos los equilibrios mixtos.",
+    "profiles": [
+      {
+        "profile": "capture",
+        "equilibrium_by_variant": {
+          "baseline": false,
+          "reform": false
+        },
+        "assumption_sensitive": false
+      },
+      {
+        "profile": "controls",
+        "equilibrium_by_variant": {
+          "baseline": false,
+          "reform": true
+        },
+        "assumption_sensitive": true
+      },
+      {
+        "profile": "mixed",
+        "equilibrium_by_variant": {
+          "baseline": false,
+          "reform": false
+        },
+        "assumption_sensitive": false
+      }
+    ]
+  },
+  "equilibria": 1,
+  "profiles_evaluated": 6,
+  "reform_controls_equilibrium": true,
+  "sensitivity_analyses": 1,
+  "dataset_refs": [],
+  "calibration_status": "synthetic_not_calibrated",
+  "design_principles": [],
   "limitations": [
     "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
     "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
