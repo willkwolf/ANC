@@ -1,0 +1,373 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "scenarios": [
+    {
+      "id": "memoria_intacta",
+      "synthetic": true,
+      "not_empirical": true,
+      "description": "Memoria completa, trazabilidad y actualización de payoffs.",
+      "actors": [
+        {
+          "id": "estado_ficticio",
+          "role": "instancia_estatal"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "c01",
+          "timestamp": 1,
+          "actor": "estado_ficticio",
+          "source": "registro_01",
+          "evidence_id": "ev_01",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 2,
+          "actor": "estado_ficticio",
+          "source": "registro_02",
+          "evidence_id": "ev_02",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c03",
+          "timestamp": 3,
+          "actor": "estado_ficticio",
+          "source": "registro_03",
+          "evidence_id": "ev_03",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 4,
+          "actor": "estado_ficticio",
+          "source": "registro_04",
+          "evidence_id": "ev_04",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c05",
+          "timestamp": 5,
+          "actor": "estado_ficticio",
+          "source": "registro_05",
+          "evidence_id": "ev_05",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c06",
+          "timestamp": 6,
+          "actor": "estado_ficticio",
+          "source": "registro_06",
+          "evidence_id": "ev_06",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 2
+        }
+      ],
+      "detections": [
+        {
+          "change_id": "c01",
+          "timestamp": 2
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 3
+        },
+        {
+          "change_id": "c03",
+          "timestamp": 4
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 5
+        },
+        {
+          "change_id": "c05",
+          "timestamp": 6
+        },
+        {
+          "change_id": "c06",
+          "timestamp": 7
+        }
+      ],
+      "memory_records_intact": 10,
+      "memory_records_total": 10,
+      "payoff_updates_required": 4,
+      "payoff_updates_successful": 4,
+      "payoffs": {
+        "optimal": 10,
+        "with_memory": 10,
+        "without_memory": 6
+      },
+      "limitations": [
+        "Escenario sintético defensivo; no representa a Estados ni operaciones reales."
+      ]
+    },
+    {
+      "id": "memoria_degradada",
+      "synthetic": true,
+      "not_empirical": true,
+      "description": "Memoria parcial con brechas de evidencia y actualización lenta.",
+      "actors": [
+        {
+          "id": "estado_ficticio",
+          "role": "instancia_estatal"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "c01",
+          "timestamp": 1,
+          "actor": "estado_ficticio",
+          "source": "registro_01",
+          "evidence_id": "ev_01",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 2,
+          "actor": "estado_ficticio",
+          "source": "registro_02",
+          "evidence_id": "ev_02",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c03",
+          "timestamp": 3,
+          "actor": "estado_ficticio",
+          "source": "registro_03",
+          "evidence_id": "",
+          "narrative_volume": 4,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 4,
+          "actor": "estado_ficticio",
+          "source": "registro_04",
+          "evidence_id": "ev_04",
+          "narrative_volume": 3,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c05",
+          "timestamp": 5,
+          "actor": "estado_ficticio",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 5,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c06",
+          "timestamp": 6,
+          "actor": "estado_ficticio",
+          "source": "registro_06",
+          "evidence_id": "ev_06",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 2
+        }
+      ],
+      "detections": [
+        {
+          "change_id": "c01",
+          "timestamp": 3
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 4
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 6
+        }
+      ],
+      "memory_records_intact": 6,
+      "memory_records_total": 10,
+      "payoff_updates_required": 4,
+      "payoff_updates_successful": 2,
+      "payoffs": {
+        "optimal": 10,
+        "with_memory": 9,
+        "without_memory": 5
+      },
+      "limitations": [
+        "Escenario sintético defensivo; no representa a Estados ni operaciones reales."
+      ]
+    },
+    {
+      "id": "narrative_flooding",
+      "synthetic": true,
+      "not_empirical": true,
+      "description": "Volumen narrativo alto que reduce la trazabilidad y retrasa la detección.",
+      "actors": [
+        {
+          "id": "estado_ficticio",
+          "role": "instancia_estatal"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "c01",
+          "timestamp": 1,
+          "actor": "actor_externo_A",
+          "source": "fuente_A",
+          "evidence_id": "ev_A1",
+          "narrative_volume": 20,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 2,
+          "actor": "actor_externo_A",
+          "source": "fuente_A",
+          "evidence_id": "",
+          "narrative_volume": 35,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c03",
+          "timestamp": 3,
+          "actor": "actor_externo_B",
+          "source": "fuente_B",
+          "evidence_id": "ev_B1",
+          "narrative_volume": 30,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 4,
+          "actor": "actor_externo_B",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 40,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c05",
+          "timestamp": 5,
+          "actor": "actor_externo_C",
+          "source": "fuente_C",
+          "evidence_id": "ev_C1",
+          "narrative_volume": 25,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c06",
+          "timestamp": 6,
+          "actor": "actor_externo_C",
+          "source": "fuente_C",
+          "evidence_id": "",
+          "narrative_volume": 45,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c07",
+          "timestamp": 7,
+          "actor": "actor_externo_A",
+          "source": "fuente_A",
+          "evidence_id": "ev_A2",
+          "narrative_volume": 50,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c08",
+          "timestamp": 8,
+          "actor": "actor_externo_B",
+          "source": "fuente_B",
+          "evidence_id": "",
+          "narrative_volume": 55,
+          "payoff_matrix_version": 2
+        }
+      ],
+      "detections": [
+        {
+          "change_id": "c01",
+          "timestamp": 5
+        }
+      ],
+      "memory_records_intact": 4,
+      "memory_records_total": 10,
+      "payoff_updates_required": 4,
+      "payoff_updates_successful": 1,
+      "payoffs": {
+        "optimal": 10,
+        "with_memory": 8,
+        "without_memory": 3
+      },
+      "limitations": [
+        "Escenario sintético defensivo; no representa a Estados ni operaciones reales."
+      ]
+    },
+    {
+      "id": "memoria_cero",
+      "synthetic": true,
+      "not_empirical": true,
+      "description": "Sin memoria institucional: los agentes no pueden actualizar la matriz de payoffs.",
+      "actors": [
+        {
+          "id": "estado_ficticio",
+          "role": "instancia_estatal"
+        }
+      ],
+      "changes": [
+        {
+          "change_id": "c01",
+          "timestamp": 1,
+          "actor": "estado_ficticio",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c02",
+          "timestamp": 2,
+          "actor": "estado_ficticio",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 1,
+          "payoff_matrix_version": 1
+        },
+        {
+          "change_id": "c03",
+          "timestamp": 3,
+          "actor": "estado_ficticio",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 2
+        },
+        {
+          "change_id": "c04",
+          "timestamp": 4,
+          "actor": "estado_ficticio",
+          "source": "",
+          "evidence_id": "",
+          "narrative_volume": 2,
+          "payoff_matrix_version": 2
+        }
+      ],
+      "detections": [],
+      "memory_records_intact": 0,
+      "memory_records_total": 10,
+      "payoff_updates_required": 4,
+      "payoff_updates_successful": 0,
+      "payoffs": {
+        "optimal": 10,
+        "with_memory": 7,
+        "without_memory": 2
+      },
+      "limitations": [
+        "Escenario sintético defensivo; no representa a Estados ni operaciones reales."
+      ]
+    }
+  ]
+}

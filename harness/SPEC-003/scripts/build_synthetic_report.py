@@ -41,6 +41,7 @@ def main():
         historical = load_json(REPORTS_ROOT / "historical" / "summary.json")
         games = load_json(REPORTS_ROOT / "games" / "summary.json")
         experiments = load_json(REPORTS_ROOT / "experiments" / "summary.json")
+        memory = load_json(REPORTS_ROOT / "memory" / "summary.json")
     except (OSError, json.JSONDecodeError) as error:
         print(f"Error de lectura: {error}", file=sys.stderr)
         return 1
@@ -51,11 +52,13 @@ def main():
         historical.get("limitations", [])
         + games.get("limitations", [])
         + experiments.get("limitations", [])
+        + memory.get("limitations", [])
     )
     errors = unique(
         historical.get("errors", [])
         + games.get("errors", [])
         + experiments.get("errors", [])
+        + memory.get("errors", [])
         + pipeline_errors
     )
 
@@ -103,6 +106,27 @@ def main():
     for experiment in experiments.get("experiments", []):
         lines.append(f"| {experiment['id']} | {experiment['status']} | {experiment_summary(experiment['id'], experiment['metrics'])} |")
 
+    lines.extend([
+        "",
+        "## Memoria y trazabilidad sintética",
+        "",
+        f"- Escenarios ejecutados: {memory.get('scenarios_executed')}.",
+        f"- Eventos históricos sintéticos: nacionales={memory.get('history', {}).get('national_events')}, internacionales={memory.get('history', {}).get('international_events')}.",
+        f"- Actores ficticios: {memory.get('fictional_actors', {}).get('fictional_actor_count')}.",
+        "",
+        "| Escenario | Cobertura de traza | Integridad de memoria | Actualización de payoffs | Detección prom. | Pérdida de payoff |",
+        "|---|---:|---:|---:|---:|---:|",
+    ])
+    for scenario in memory.get("scenarios", []):
+        metrics = scenario["metrics"]
+        detection_time = metrics.get("average_detection_time")
+        if detection_time is None:
+            detection_time = "s/d"
+        lines.append(
+            f"| {scenario['id']} | {metrics.get('trace_coverage')} | {metrics.get('memory_integrity')} | "
+            f"{metrics.get('payoff_update_success')} | {detection_time} | {metrics.get('payoff_loss')} |"
+        )
+
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)
     lines.extend(["", "## Errores de ejecución", ""])
@@ -131,6 +155,7 @@ def main():
         "historical": historical,
         "games": games,
         "experiments": experiments,
+        "memory": memory,
         "limitations": limitations,
         "errors": errors,
     }

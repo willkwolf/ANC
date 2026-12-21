@@ -1,7 +1,7 @@
 {
   "spec_id": "SPEC-003",
   "title": "Programa de pruebas adversariales de la arquitectura constitucional",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "status": "design",
   "input_data": {
     "historical": [
@@ -26,7 +26,8 @@
     "Las autoridades adversariales conocen la Constitución y exploitan sus ambigüedades mediante actos formalmente legales.",
     "Ninguna alerta o correlación declara automáticamente corrupción, culpabilidad o captura.",
     "La información reservada puede proteger operaciones legítimas sin volver incuestionable el uso de recursos públicos.",
-    "Los experimentos empíricos con microdatos no se han ejecutado; las ejecuciones sintéticas están separadas, etiquetadas y no constituyen evidencia empírica."
+    "Los experimentos empíricos con microdatos no se han ejecutado; las ejecuciones sintéticas están separadas, etiquetadas y no constituyen evidencia empírica.",
+    "La capa de memoria y trazabilidad usa actores ficticios y historia abstracta sintética; no modela operaciones de Estados reales."
   ],
   "experiments": [
     {
@@ -241,6 +242,18 @@
       "Datos sintéticos deterministas; no representan casos reales.",
       "Modelos de juego de dos jugadores con payoffs ilustrativos.",
       "La transición opaque_emergency es un caso negativo deliberado para pruebas del detector."
+    ]
+  },
+  "memory": {
+    "status": "executed",
+    "notice": "Modelos defensivos sintéticos con actores ficticios; no modelan Estados reales ni operaciones de influencia.",
+    "data_root": "data/inputs/synthetic/memory",
+    "report": "reports/memory/summary.json",
+    "report_markdown": "reports/synthetic-report.md",
+    "limitations": [
+      "Actores ficticios abstractos; no representan Estados reales.",
+      "Historia nacional e internacional sintética y abstracta.",
+      "Umbrales de memoria y payoff definidos como reglas sintéticas."
     ]
   }
 }

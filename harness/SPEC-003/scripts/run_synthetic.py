@@ -10,9 +10,11 @@ REPO_ROOT = HARNESS_ROOT.parent.parent
 ERRORS_PATH = HARNESS_ROOT / "reports" / "synthetic" / "pipeline-errors.json"
 PIPELINE_SCRIPTS = [
     "generate_synthetic.py",
+    "generate_memory.py",
     "run_historical.py",
     "run_games.py",
     "run_experiments.py",
+    "run_memory.py",
 ]
 
 

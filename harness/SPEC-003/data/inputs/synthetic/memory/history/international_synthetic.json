@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "events": [
+    {
+      "event_id": "int_01",
+      "context": "internacional_sintetico",
+      "event_type": "shock_externo",
+      "memory_impact": "media",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    },
+    {
+      "event_id": "int_02",
+      "context": "internacional_sintetico",
+      "event_type": "presion_narrativa",
+      "memory_impact": "alta",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    },
+    {
+      "event_id": "int_03",
+      "context": "internacional_sintetico",
+      "event_type": "interrupcion_proveedor",
+      "memory_impact": "alta",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "memoria_intacta",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "changes_total": 6,
+    "trace_coverage": 1.0,
+    "attribution_coverage": 1.0,
+    "memory_integrity": 1.0,
+    "payoff_update_success": 1.0,
+    "average_detection_time": 1.0,
+    "undetected_changes": 0,
+    "narrative_volume_total": 7,
+    "trace_dilution": 0.0,
+    "actual_payoff": 10,
+    "payoff_loss": 0
+  },
+  "limitations": [
+    "Escenario sintético defensivo; no representa a Estados ni operaciones reales.",
+    "El umbral de memoria y actualización de payoffs es una regla sintética, no una ley institucional."
+  ]
+}
