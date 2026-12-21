@@ -1,108 +1,97 @@
 {
   "case_id": "MX-03",
+  "model_type": "extensive_form",
   "synthetic": true,
   "not_empirical": true,
-  "description": "Modelo sintético ilustrativo para MX-03; no representa preferencias reales.",
-  "players": [
-    "actor",
-    "opponent"
-  ],
-  "actions": [
-    [
-      "capturar",
-      "respetar"
-    ],
-    [
-      "cooperar",
-      "fiscalizar"
-    ]
-  ],
-  "payoffs": {
-    "baseline": {
-      "actor": [
-        [
-          5,
-          4
-        ],
-        [
-          2,
-          3
-        ]
-      ],
-      "opponent": [
-        [
-          1,
-          2
-        ],
-        [
-          3,
-          2
-        ]
+  "evidence_class": "SYN",
+  "description": "Emergencia, reserva de información y dependencia tecnológica en un juego extensivo sintético.",
+  "players": ["gobierno", "administrador", "control"],
+  "root": "root",
+  "nodes": {
+    "root": {
+      "player": "gobierno",
+      "actions": [
+        {"action": "declarar_emergencia", "next": "admin_response"},
+        {"action": "mantener_ordinario", "next": "end_ordinary"}
       ]
     },
-    "reform": {
-      "actor": [
-        [
-          2,
-          0
-        ],
-        [
-          3,
-          4
-        ]
-      ],
-      "opponent": [
-        [
-          2,
-          1
-        ],
-        [
-          2,
-          3
-        ]
+    "admin_response": {
+      "player": "administrador",
+      "actions": [
+        {"action": "concentrar_registros", "next": "control_response"},
+        {"action": "distribuir_custodia", "next": "end_distributed"}
+      ]
+    },
+    "control_response": {
+      "player": "control",
+      "actions": [
+        {"action": "revisar", "next": "end_detected"},
+        {"action": "acatar", "next": "end_capture"}
       ]
     }
   },
-  "strategy_profiles": {
-    "capture": [
-      {
-        "type": "pure",
-        "action": "capturar"
-      },
-      {
-        "type": "pure",
-        "action": "cooperar"
-      }
-    ],
-    "controls": [
-      {
-        "type": "pure",
-        "action": "respetar"
-      },
-      {
-        "type": "pure",
-        "action": "fiscalizar"
-      }
-    ],
-    "mixed": [
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      },
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      }
-    ]
+  "terminal_nodes": {
+    "end_ordinary": {"payoffs": {"gobierno": 2, "administrador": 2, "control": 3}},
+    "end_distributed": {"payoffs": {"gobierno": 1, "administrador": 0, "control": 4}},
+    "end_detected": {"payoffs": {"gobierno": 0, "administrador": -2, "control": 4}},
+    "end_capture": {"payoffs": {"gobierno": 6, "administrador": 5, "control": -3}}
   },
+  "payoff_variants": {
+    "level_A": {
+      "adversarial_level": "A — fallo aislado",
+      "description": "Fallo aislado del administrador tecnológico.",
+      "overrides": {}
+    },
+    "level_B": {
+      "adversarial_level": "B — captura coordinada",
+      "description": "Gobierno, administrador y control coordinan la concentración de registros.",
+      "overrides": {
+        "end_detected": {"control": -6},
+        "end_capture": {"gobierno": 8, "administrador": 7, "control": 2}
+      }
+    },
+    "level_C": {
+      "adversarial_level": "C — compromiso sistémico",
+      "description": "Crisis y reserva de información comprometen varios controles.",
+      "overrides": {
+        "end_detected": {"control": -8},
+        "end_capture": {"gobierno": 10, "administrador": 9, "control": 3}
+      }
+    },
+    "high_capture_benefit": {
+      "adversarial_level": "sensibilidad",
+      "description": "Beneficio político excepcional de concentrar la emergencia; el control sigue independiente.",
+      "overrides": {"end_capture": {"gobierno": 12}}
+    },
+    "compromised_oversight": {
+      "adversarial_level": "sensibilidad",
+      "description": "El control pierde acceso independiente a registros y recibe beneficio de acatar.",
+      "overrides": {
+        "end_detected": {"control": -5},
+        "end_capture": {"control": 1}
+      }
+    },
+    "strengthened_detection": {
+      "adversarial_level": "sensibilidad",
+      "description": "Custodia distribuida y evidencia independiente.",
+      "overrides": {
+        "end_detected": {"gobierno": -2, "control": 6},
+        "end_capture": {"gobierno": 0, "administrador": -3, "control": 5}
+      }
+    }
+  },
+  "sensitivity_analyses": [
+    {"id": "emergency_benefit", "variants": ["level_A", "high_capture_benefit"], "purpose": "Probar incentivo de usar emergencia para concentrar poder."},
+    {"id": "platform_dependency", "variants": ["level_A", "compromised_oversight"], "purpose": "Probar dependencia de una plataforma única."},
+    {"id": "independent_custody", "variants": ["level_A", "strengthened_detection"], "purpose": "Probar recuperación mediante custodia distribuida."}
+  ],
+  "coalitions": [["gobierno", "administrador"], ["gobierno", "control"]],
+  "dataset_refs": ["EMP-WB-001", "EMP-SECOP-001"],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": ["monismo_de_ley", "pluralismo_garantista", "memoria_y_trazabilidad", "recuperacion_independiente"],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "No modela operaciones reales de inteligencia ni infraestructura estatal.",
+    "Payoffs sintéticos con información perfecta y equilibrios puros.",
+    "Los datasets empíricos son contexto descriptivo, no calibración de payoffs."
   ]
 }

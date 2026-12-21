@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "notice": "El catálogo separa evidencia sintética, snapshots empíricos descriptivos y fuentes documentales. Ninguna entrada por sí sola ejecuta un replay histórico o demuestra captura.",
+  "datasets": [
+    {
+      "id": "SYN-EXP-01",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/exp-01",
+      "type": "directory",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "seed": 20261220,
+      "variables": ["year", "party", "seats", "vote_share", "coalition_id", "duration_years"],
+      "consumers": ["EXP-01"],
+      "limitations": ["Asignaciones electorales sintéticas; no representan resultados colombianos reales."]
+    },
+    {
+      "id": "SYN-EXP-02",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/exp-02",
+      "type": "directory",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "seed": 20261221,
+      "variables": ["entity_id", "source_id", "target_id", "relation", "weight", "evidence_id"],
+      "consumers": ["EXP-02"],
+      "limitations": ["Red sintética; las alertas no declaran corrupción ni captura."]
+    },
+    {
+      "id": "SYN-EXP-03",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/exp-03",
+      "type": "directory",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "seed": 20261222,
+      "variables": ["year", "debt_to_gdp", "tax_revenue_gdp", "interest_rate", "growth", "inflation", "spending_gdp"],
+      "consumers": ["EXP-03"],
+      "limitations": ["Series macro sintéticas; no constituyen pronóstico ni evidencia fiscal real."]
+    },
+    {
+      "id": "SYN-EXP-04",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/exp-04",
+      "type": "directory",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "variables": ["states", "transitions", "event_sequences"],
+      "consumers": ["EXP-04"],
+      "limitations": ["Máquina de estados formal con un caso negativo deliberado."]
+    },
+    {
+      "id": "SYN-EXP-05",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/exp-05",
+      "type": "directory",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "variables": ["id", "incident_time", "records_total", "records_intact", "services_total", "memory_lost", "events"],
+      "consumers": ["EXP-05", "REC-01"],
+      "limitations": ["Escenarios sintéticos de continuidad; no miden infraestructura estatal real."]
+    },
+    {
+      "id": "SYN-HIST-001",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/data/inputs/synthetic/historical/events.json",
+      "type": "file",
+      "producer": "harness/SPEC-003/scripts/generate_synthetic.py",
+      "variables": ["case_id", "events"],
+      "consumers": ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05"],
+      "limitations": ["Replays cualitativos sintéticos; no son investigación histórica."]
+    },
+    {
+      "id": "EMP-SECOP-001",
+      "evidence_class": "EMP",
+      "path": "harness/SPEC-003/data/inputs/empirical/secop/contracts_monthly.csv",
+      "type": "file",
+      "manifest_id": "EMP-SECOP-001",
+      "variables": ["month", "modality", "department", "contracts", "total_contract_value_cop", "average_contract_value_cop", "valued_contracts"],
+      "consumers": ["EXP-02", "game-context"],
+      "limitations": ["Muestra acotada no aleatoria de contratos; no estime totales nacionales ni redes de beneficiarios."]
+    },
+    {
+      "id": "EMP-VDEM-001",
+      "evidence_class": "EMP",
+      "path": "harness/SPEC-003/data/inputs/empirical/vdem/electoral_democracy.csv",
+      "type": "file",
+      "manifest_id": "EMP-VDEM-001",
+      "variables": ["Entity", "Code", "Year", "Electoral democracy index", "World region according to OWID"],
+      "consumers": ["EXP-01", "game-context"],
+      "limitations": ["Índice electoral procesado por OWID desde V-Dem; no mide captura ni corrupción."]
+    },
+    {
+      "id": "EMP-WB-001",
+      "evidence_class": "EMP",
+      "path": "harness/SPEC-003/data/inputs/empirical/world_bank/macro_indicators.csv",
+      "type": "file",
+      "manifest_id": "EMP-WB-001",
+      "variables": ["indicator_id", "indicator_name", "country_code", "country_name", "year", "value", "value_missing"],
+      "consumers": ["EXP-03", "game-context"],
+      "limitations": ["Indicadores macro descriptivos con missing no imputado; no miden resiliencia constitucional."]
+    },
+    {
+      "id": "HIS-SOURCE-001",
+      "evidence_class": "DOC",
+      "path": "harness/SPEC-003/data/inputs/historical/source-register.json",
+      "type": "file",
+      "variables": ["case_id", "event", "period", "source_refs", "verification_status", "limitations"],
+      "consumers": ["HT-01", "HT-02", "HT-03", "HT-04", "HT-05"],
+      "limitations": ["Registro de fuentes y brechas; no ejecuta replays ni verifica por sí solo afirmaciones jurídicas."]
+    },
+    {
+      "id": "SYN-GAME-001",
+      "evidence_class": "SYN",
+      "path": "harness/SPEC-003/game",
+      "type": "directory",
+      "producer": "Inputs versionados; evaluación en harness/SPEC-003/scripts/run_games.py",
+      "variables": ["players", "nodes", "terminal_nodes", "payoff_variants", "coalitions", "sensitivity_analyses"],
+      "consumers": ["ST-01", "ST-02", "ST-03", "ST-04", "ST-05", "ST-06", "ST-07", "ST-08", "MX-01", "MX-02", "MX-03", "MX-04", "MX-05"],
+      "limitations": ["Modelos sintéticos con payoffs no calibrados; los equilibrios no son evidencia empírica ni puntuaciones de resiliencia."]
+    },
+    {
+      "id": "DOC-ANC-001",
+      "evidence_class": "DOC",
+      "path": "anc/inputs/propuesta-anc.md",
+      "type": "file",
+      "producer": "Evaluación sintética en harness/SPEC-003/scripts/run_anc.py",
+      "variables": ["artículo", "regla", "competencia", "control", "memoria"],
+      "consumers": ["ANC", "run_anc.py"],
+      "limitations": ["Documento de entrada para evaluación sintética; no constituye validación jurídica ni prueba de captura."]
+    }
+  ]
+}

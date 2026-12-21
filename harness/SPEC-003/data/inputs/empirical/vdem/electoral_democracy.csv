@@ -1,0 +1,306 @@
+Entity,Code,Year,Electoral democracy index,World region according to OWID
+China,CHN,1990,0.093,Asia
+China,CHN,1991,0.094,Asia
+China,CHN,1992,0.096,Asia
+China,CHN,1993,0.101,Asia
+China,CHN,1994,0.102,Asia
+China,CHN,1995,0.102,Asia
+China,CHN,1996,0.102,Asia
+China,CHN,1997,0.102,Asia
+China,CHN,1998,0.102,Asia
+China,CHN,1999,0.102,Asia
+China,CHN,2000,0.1,Asia
+China,CHN,2001,0.102,Asia
+China,CHN,2002,0.102,Asia
+China,CHN,2003,0.103,Asia
+China,CHN,2004,0.102,Asia
+China,CHN,2005,0.094,Asia
+China,CHN,2006,0.094,Asia
+China,CHN,2007,0.095,Asia
+China,CHN,2008,0.095,Asia
+China,CHN,2009,0.094,Asia
+China,CHN,2010,0.094,Asia
+China,CHN,2011,0.094,Asia
+China,CHN,2012,0.094,Asia
+China,CHN,2013,0.086,Asia
+China,CHN,2014,0.084,Asia
+China,CHN,2015,0.082,Asia
+China,CHN,2016,0.08,Asia
+China,CHN,2017,0.078,Asia
+China,CHN,2018,0.076,Asia
+China,CHN,2019,0.075,Asia
+China,CHN,2020,0.075,Asia
+China,CHN,2021,0.077,Asia
+China,CHN,2022,0.075,Asia
+China,CHN,2023,0.074,Asia
+Colombia,COL,1990,0.473,South America
+Colombia,COL,1991,0.516,South America
+Colombia,COL,1992,0.558,South America
+Colombia,COL,1993,0.558,South America
+Colombia,COL,1994,0.558,South America
+Colombia,COL,1995,0.56,South America
+Colombia,COL,1996,0.554,South America
+Colombia,COL,1997,0.554,South America
+Colombia,COL,1998,0.546,South America
+Colombia,COL,1999,0.538,South America
+Colombia,COL,2000,0.55,South America
+Colombia,COL,2001,0.542,South America
+Colombia,COL,2002,0.534,South America
+Colombia,COL,2003,0.535,South America
+Colombia,COL,2004,0.537,South America
+Colombia,COL,2005,0.542,South America
+Colombia,COL,2006,0.571,South America
+Colombia,COL,2007,0.583,South America
+Colombia,COL,2008,0.585,South America
+Colombia,COL,2009,0.587,South America
+Colombia,COL,2010,0.624,South America
+Colombia,COL,2011,0.66,South America
+Colombia,COL,2012,0.661,South America
+Colombia,COL,2013,0.669,South America
+Colombia,COL,2014,0.677,South America
+Colombia,COL,2015,0.681,South America
+Colombia,COL,2016,0.682,South America
+Colombia,COL,2017,0.68,South America
+Colombia,COL,2018,0.666,South America
+Colombia,COL,2019,0.651,South America
+Colombia,COL,2020,0.643,South America
+Colombia,COL,2021,0.654,South America
+Colombia,COL,2022,0.696,South America
+Colombia,COL,2023,0.711,South America
+Germany,DEU,1991,0.893,Europe
+Germany,DEU,1992,0.893,Europe
+Germany,DEU,1993,0.893,Europe
+Germany,DEU,1994,0.893,Europe
+Germany,DEU,1995,0.893,Europe
+Germany,DEU,1996,0.893,Europe
+Germany,DEU,1997,0.893,Europe
+Germany,DEU,1998,0.894,Europe
+Germany,DEU,1999,0.899,Europe
+Germany,DEU,2000,0.899,Europe
+Germany,DEU,2001,0.899,Europe
+Germany,DEU,2002,0.898,Europe
+Germany,DEU,2003,0.896,Europe
+Germany,DEU,2004,0.896,Europe
+Germany,DEU,2005,0.896,Europe
+Germany,DEU,2006,0.902,Europe
+Germany,DEU,2007,0.902,Europe
+Germany,DEU,2008,0.902,Europe
+Germany,DEU,2009,0.9,Europe
+Germany,DEU,2010,0.898,Europe
+Germany,DEU,2011,0.9,Europe
+Germany,DEU,2012,0.899,Europe
+Germany,DEU,2013,0.892,Europe
+Germany,DEU,2014,0.885,Europe
+Germany,DEU,2015,0.883,Europe
+Germany,DEU,2016,0.888,Europe
+Germany,DEU,2017,0.889,Europe
+Germany,DEU,2018,0.881,Europe
+Germany,DEU,2019,0.878,Europe
+Germany,DEU,2020,0.87,Europe
+Germany,DEU,2021,0.863,Europe
+Germany,DEU,2022,0.855,Europe
+Germany,DEU,2023,0.855,Europe
+Hungary,HUN,1990,0.799,Europe
+Hungary,HUN,1991,0.843,Europe
+Hungary,HUN,1992,0.843,Europe
+Hungary,HUN,1993,0.843,Europe
+Hungary,HUN,1994,0.842,Europe
+Hungary,HUN,1995,0.844,Europe
+Hungary,HUN,1996,0.844,Europe
+Hungary,HUN,1997,0.844,Europe
+Hungary,HUN,1998,0.84,Europe
+Hungary,HUN,1999,0.839,Europe
+Hungary,HUN,2000,0.839,Europe
+Hungary,HUN,2001,0.839,Europe
+Hungary,HUN,2002,0.842,Europe
+Hungary,HUN,2003,0.843,Europe
+Hungary,HUN,2004,0.843,Europe
+Hungary,HUN,2005,0.843,Europe
+Hungary,HUN,2006,0.831,Europe
+Hungary,HUN,2007,0.85,Europe
+Hungary,HUN,2008,0.85,Europe
+Hungary,HUN,2009,0.85,Europe
+Hungary,HUN,2010,0.808,Europe
+Hungary,HUN,2011,0.778,Europe
+Hungary,HUN,2012,0.773,Europe
+Hungary,HUN,2013,0.738,Europe
+Hungary,HUN,2014,0.669,Europe
+Hungary,HUN,2015,0.617,Europe
+Hungary,HUN,2016,0.613,Europe
+Hungary,HUN,2017,0.555,Europe
+Hungary,HUN,2018,0.481,Europe
+Hungary,HUN,2019,0.466,Europe
+Hungary,HUN,2020,0.46,Europe
+Hungary,HUN,2021,0.45,Europe
+Hungary,HUN,2022,0.447,Europe
+Hungary,HUN,2023,0.434,Europe
+Israel,ISR,1990,0.767,Asia
+Israel,ISR,1991,0.768,Asia
+Israel,ISR,1992,0.762,Asia
+Israel,ISR,1993,0.762,Asia
+Israel,ISR,1994,0.772,Asia
+Israel,ISR,1995,0.772,Asia
+Israel,ISR,1996,0.773,Asia
+Israel,ISR,1997,0.774,Asia
+Israel,ISR,1998,0.774,Asia
+Israel,ISR,1999,0.773,Asia
+Israel,ISR,2000,0.768,Asia
+Israel,ISR,2001,0.764,Asia
+Israel,ISR,2002,0.764,Asia
+Israel,ISR,2003,0.76,Asia
+Israel,ISR,2004,0.759,Asia
+Israel,ISR,2005,0.759,Asia
+Israel,ISR,2006,0.764,Asia
+Israel,ISR,2007,0.758,Asia
+Israel,ISR,2008,0.758,Asia
+Israel,ISR,2009,0.756,Asia
+Israel,ISR,2010,0.752,Asia
+Israel,ISR,2011,0.752,Asia
+Israel,ISR,2012,0.751,Asia
+Israel,ISR,2013,0.734,Asia
+Israel,ISR,2014,0.733,Asia
+Israel,ISR,2015,0.733,Asia
+Israel,ISR,2016,0.729,Asia
+Israel,ISR,2017,0.714,Asia
+Israel,ISR,2018,0.705,Asia
+Israel,ISR,2019,0.708,Asia
+Israel,ISR,2020,0.723,Asia
+Israel,ISR,2021,0.722,Asia
+Israel,ISR,2022,0.714,Asia
+Israel,ISR,2023,0.704,Asia
+Peru,PER,1990,0.612,South America
+Peru,PER,1991,0.59,South America
+Peru,PER,1992,0.249,South America
+Peru,PER,1993,0.252,South America
+Peru,PER,1994,0.246,South America
+Peru,PER,1995,0.285,South America
+Peru,PER,1996,0.362,South America
+Peru,PER,1997,0.362,South America
+Peru,PER,1998,0.349,South America
+Peru,PER,1999,0.349,South America
+Peru,PER,2000,0.413,South America
+Peru,PER,2001,0.723,South America
+Peru,PER,2002,0.792,South America
+Peru,PER,2003,0.792,South America
+Peru,PER,2004,0.792,South America
+Peru,PER,2005,0.792,South America
+Peru,PER,2006,0.792,South America
+Peru,PER,2007,0.796,South America
+Peru,PER,2008,0.801,South America
+Peru,PER,2009,0.8,South America
+Peru,PER,2010,0.804,South America
+Peru,PER,2011,0.812,South America
+Peru,PER,2012,0.827,South America
+Peru,PER,2013,0.821,South America
+Peru,PER,2014,0.822,South America
+Peru,PER,2015,0.817,South America
+Peru,PER,2016,0.788,South America
+Peru,PER,2017,0.789,South America
+Peru,PER,2018,0.81,South America
+Peru,PER,2019,0.801,South America
+Peru,PER,2020,0.818,South America
+Peru,PER,2021,0.771,South America
+Peru,PER,2022,0.733,South America
+Peru,PER,2023,0.7,South America
+Poland,POL,1990,0.74,Europe
+Poland,POL,1991,0.866,Europe
+Poland,POL,1992,0.888,Europe
+Poland,POL,1993,0.887,Europe
+Poland,POL,1994,0.89,Europe
+Poland,POL,1995,0.889,Europe
+Poland,POL,1996,0.882,Europe
+Poland,POL,1997,0.871,Europe
+Poland,POL,1998,0.876,Europe
+Poland,POL,1999,0.876,Europe
+Poland,POL,2000,0.878,Europe
+Poland,POL,2001,0.882,Europe
+Poland,POL,2002,0.882,Europe
+Poland,POL,2003,0.882,Europe
+Poland,POL,2004,0.882,Europe
+Poland,POL,2005,0.884,Europe
+Poland,POL,2006,0.877,Europe
+Poland,POL,2007,0.874,Europe
+Poland,POL,2008,0.891,Europe
+Poland,POL,2009,0.891,Europe
+Poland,POL,2010,0.892,Europe
+Poland,POL,2011,0.893,Europe
+Poland,POL,2012,0.893,Europe
+Poland,POL,2013,0.89,Europe
+Poland,POL,2014,0.882,Europe
+Poland,POL,2015,0.876,Europe
+Poland,POL,2016,0.731,Europe
+Poland,POL,2017,0.698,Europe
+Poland,POL,2018,0.694,Europe
+Poland,POL,2019,0.682,Europe
+Poland,POL,2020,0.616,Europe
+Poland,POL,2021,0.587,Europe
+Poland,POL,2022,0.578,Europe
+Poland,POL,2023,0.598,Europe
+Russia,RUS,1990,0.234,Europe
+Russia,RUS,1991,0.255,Europe
+Russia,RUS,1992,0.498,Europe
+Russia,RUS,1993,0.48,Europe
+Russia,RUS,1994,0.477,Europe
+Russia,RUS,1995,0.477,Europe
+Russia,RUS,1996,0.461,Europe
+Russia,RUS,1997,0.456,Europe
+Russia,RUS,1998,0.456,Europe
+Russia,RUS,1999,0.461,Europe
+Russia,RUS,2000,0.403,Europe
+Russia,RUS,2001,0.374,Europe
+Russia,RUS,2002,0.354,Europe
+Russia,RUS,2003,0.339,Europe
+Russia,RUS,2004,0.321,Europe
+Russia,RUS,2005,0.32,Europe
+Russia,RUS,2006,0.322,Europe
+Russia,RUS,2007,0.316,Europe
+Russia,RUS,2008,0.302,Europe
+Russia,RUS,2009,0.309,Europe
+Russia,RUS,2010,0.306,Europe
+Russia,RUS,2011,0.299,Europe
+Russia,RUS,2012,0.278,Europe
+Russia,RUS,2013,0.276,Europe
+Russia,RUS,2014,0.264,Europe
+Russia,RUS,2015,0.265,Europe
+Russia,RUS,2016,0.263,Europe
+Russia,RUS,2017,0.261,Europe
+Russia,RUS,2018,0.264,Europe
+Russia,RUS,2019,0.259,Europe
+Russia,RUS,2020,0.255,Europe
+Russia,RUS,2021,0.245,Europe
+Russia,RUS,2022,0.206,Europe
+Russia,RUS,2023,0.19,Europe
+United States,USA,1990,0.863,North America
+United States,USA,1991,0.867,North America
+United States,USA,1992,0.872,North America
+United States,USA,1993,0.867,North America
+United States,USA,1994,0.867,North America
+United States,USA,1995,0.868,North America
+United States,USA,1996,0.869,North America
+United States,USA,1997,0.871,North America
+United States,USA,1998,0.871,North America
+United States,USA,1999,0.868,North America
+United States,USA,2000,0.867,North America
+United States,USA,2001,0.828,North America
+United States,USA,2002,0.829,North America
+United States,USA,2003,0.86,North America
+United States,USA,2004,0.862,North America
+United States,USA,2005,0.856,North America
+United States,USA,2006,0.862,North America
+United States,USA,2007,0.897,North America
+United States,USA,2008,0.9,North America
+United States,USA,2009,0.9,North America
+United States,USA,2010,0.9,North America
+United States,USA,2011,0.896,North America
+United States,USA,2012,0.896,North America
+United States,USA,2013,0.905,North America
+United States,USA,2014,0.901,North America
+United States,USA,2015,0.9,North America
+United States,USA,2016,0.885,North America
+United States,USA,2017,0.834,North America
+United States,USA,2018,0.824,North America
+United States,USA,2019,0.818,North America
+United States,USA,2020,0.815,North America
+United States,USA,2021,0.821,North America
+United States,USA,2022,0.833,North America
+United States,USA,2023,0.857,North America

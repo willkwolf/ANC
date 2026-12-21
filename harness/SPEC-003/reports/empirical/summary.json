@@ -1,0 +1,46 @@
+{
+  "status": "DESCRIPTIVE_ONLY",
+  "evidence_class": "EMP",
+  "causal_inference": false,
+  "datasets_descriptivos_ejecutados": 3,
+  "experimentos_formales_completados": 0,
+  "datasets": [
+    {
+      "dataset_id": "EMP-SECOP-001",
+      "status": "DESCRIPTIVE_EXECUTED",
+      "rows": 13,
+      "metrics": 3,
+      "not_calculated": 0,
+      "report": "reports/empirical/EMP-SECOP-001.json"
+    },
+    {
+      "dataset_id": "EMP-VDEM-001",
+      "status": "DESCRIPTIVE_EXECUTED",
+      "rows": 305,
+      "metrics": 3,
+      "not_calculated": 0,
+      "report": "reports/empirical/EMP-VDEM-001.json"
+    },
+    {
+      "dataset_id": "EMP-WB-001",
+      "status": "DESCRIPTIVE_EXECUTED",
+      "rows": 648,
+      "metrics": 6,
+      "not_calculated": 0,
+      "report": "reports/empirical/EMP-WB-001.json"
+    }
+  ],
+  "limitations": [
+    "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+    "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+    "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+    "El índice electoral no mide captura institucional ni corrupción.",
+    "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+    "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente.",
+    "Las series no representan por sí solas capacidad fiscal o continuidad institucional.",
+    "Los valores faltantes no se imputan; la cobertura debe revisarse por indicador y país.",
+    "Las definiciones de los indicadores pertenecen al Banco Mundial y no a esta arquitectura."
+  ],
+  "errors": [],
+  "notice": "Snapshots reales y descriptivos. No son experimentos causales, estimaciones nacionales ni validación de una arquitectura constitucional."
+}

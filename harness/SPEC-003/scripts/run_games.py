@@ -3,6 +3,8 @@ import json
 import sys
 from pathlib import Path
 
+from extensive_engine import evaluate_extensive_model
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 HARNESS_ROOT = SCRIPT_DIR.parent
 GAME_ROOT = HARNESS_ROOT / "game"
@@ -24,7 +26,11 @@ def probabilities(strategy, actions):
         return [1.0 if candidate == action else 0.0 for candidate in actions]
     if strategy.get("type") == "mixed":
         probs = strategy.get("probs", [])
-        if len(probs) != len(actions) or abs(sum(probs) - 1.0) > EPSILON:
+        if (
+            len(probs) != len(actions)
+            or any(not isinstance(value, (int, float)) or value < 0 or value > 1 for value in probs)
+            or abs(sum(probs) - 1.0) > EPSILON
+        ):
             raise ValueError("Distribución mixta inválida")
         return [float(value) for value in probs]
     raise ValueError(f"Tipo de estrategia inválido: {strategy.get('type')}")
@@ -88,6 +94,72 @@ def evaluate_profile(model, variant, profile_name):
     }
 
 
+def normal_form_sensitivity(model, evaluations):
+    by_profile = {}
+    for evaluation in evaluations:
+        by_profile.setdefault(evaluation["profile"], []).append(evaluation)
+    analyses = []
+    for profile, items in by_profile.items():
+        equilibrium_by_variant = {item["variant"]: item["equilibrium"] for item in items}
+        analyses.append({
+            "profile": profile,
+            "equilibrium_by_variant": equilibrium_by_variant,
+            "assumption_sensitive": len(set(equilibrium_by_variant.values())) > 1,
+        })
+    return {
+        "assumption_sensitive": any(item["assumption_sensitive"] for item in analyses),
+        "method": "Comparación de equilibria de perfiles proporcionados entre variantes de payoff; no calcula todos los equilibrios mixtos.",
+        "profiles": analyses,
+    }
+
+
+def evaluate_model(model):
+    model_type = model.get("model_type", "normal_form")
+    if model_type == "extensive_form":
+        result = evaluate_extensive_model(model)
+        evaluations = result["evaluations"]
+        sensitivity = result["sensitivity_analysis"]
+        return {
+            "model_type": model_type,
+            "evaluations": evaluations,
+            "sensitivity_analysis": sensitivity,
+            "equilibria": sum(len(evaluation["pure_equilibria"]) for evaluation in evaluations),
+            "profiles_evaluated": sum(evaluation["profiles_evaluated"] for evaluation in evaluations),
+            "reform_controls_equilibrium": None,
+            "sensitivity_analyses": len(model.get("sensitivity_analyses", [])),
+            "dataset_refs": model.get("dataset_refs", []),
+            "calibration_status": model.get("calibration_status", "synthetic_not_calibrated"),
+            "design_principles": model.get("design_principles", []),
+        }
+    if model_type != "normal_form":
+        raise ValueError(f"Tipo de modelo inválido: {model_type}")
+    evaluations = [
+        evaluate_profile(model, variant, profile)
+        for variant in model["payoffs"]
+        for profile in model["strategy_profiles"]
+    ]
+    sensitivity = normal_form_sensitivity(model, evaluations)
+    return {
+        "model_type": model_type,
+        "evaluations": evaluations,
+        "sensitivity_analysis": sensitivity,
+        "equilibria": sum(evaluation["equilibrium"] for evaluation in evaluations),
+        "profiles_evaluated": len(evaluations),
+        "reform_controls_equilibrium": next(
+            (
+                evaluation["equilibrium"]
+                for evaluation in evaluations
+                if evaluation["variant"] == "reform" and evaluation["profile"] == "controls"
+            ),
+            None,
+        ),
+        "sensitivity_analyses": len(model.get("sensitivity_analyses", [])) or 1,
+        "dataset_refs": model.get("dataset_refs", []),
+        "calibration_status": model.get("calibration_status", "synthetic_not_calibrated"),
+        "design_principles": model.get("design_principles", []),
+    }
+
+
 def main():
     try:
         registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
@@ -99,16 +171,13 @@ def main():
     summaries = []
     total_evaluations = 0
     total_equilibria = 0
+    model_types = {}
     for entry in registry.get("cases", []):
         case_id = entry.get("case_id", "sin_id")
         try:
             model = json.loads((GAME_ROOT / entry["path"]).read_text(encoding="utf-8"))
-            evaluations = [
-                evaluate_profile(model, variant, profile)
-                for variant in model["payoffs"]
-                for profile in model["strategy_profiles"]
-            ]
-        except (OSError, json.JSONDecodeError, KeyError, ValueError, IndexError) as error:
+            result = evaluate_model(model)
+        except (OSError, json.JSONDecodeError, KeyError, ValueError, IndexError, TypeError) as error:
             errors.append(f"{case_id}: {error}")
             continue
 
@@ -116,21 +185,23 @@ def main():
             "case_id": case_id,
             "synthetic": True,
             "not_empirical": True,
-            "evaluations": evaluations,
+            **result,
             "limitations": model.get("limitations", []),
         }
         write_json(REPORTS_DIR / f"{case_id}.json", report)
-        total_evaluations += len(evaluations)
-        total_equilibria += sum(evaluation["equilibrium"] for evaluation in evaluations)
+        total_evaluations += result["profiles_evaluated"]
+        total_equilibria += result["equilibria"]
+        model_types[result["model_type"]] = model_types.get(result["model_type"], 0) + 1
         summaries.append({
             "case_id": case_id,
-            "evaluations": len(evaluations),
-            "equilibria": sum(evaluation["equilibrium"] for evaluation in evaluations),
-            "reform_controls_equilibrium": next(
-                evaluation["equilibrium"]
-                for evaluation in evaluations
-                if evaluation["variant"] == "reform" and evaluation["profile"] == "controls"
-            ),
+            "model_type": result["model_type"],
+            "evaluations": result["profiles_evaluated"],
+            "equilibria": result["equilibria"],
+            "reform_controls_equilibrium": result["reform_controls_equilibrium"],
+            "sensitivity_analyses": result["sensitivity_analyses"],
+            "assumption_sensitive": result["sensitivity_analysis"]["assumption_sensitive"],
+            "dataset_refs": result["dataset_refs"],
+            "calibration_status": result["calibration_status"],
         })
 
     summary = {
@@ -139,8 +210,14 @@ def main():
         "cases_executed": len(summaries),
         "evaluations": total_evaluations,
         "equilibria": total_equilibria,
+        "model_types": model_types,
         "cases": summaries,
-        "limitations": ["Resultados de modelos sintéticos de dos jugadores; no son evidencia empírica ni prueba de legitimidad constitucional."],
+        "limitations": [
+            "Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.",
+            "Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.",
+            "Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.",
+            "El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo.",
+        ],
         "errors": errors,
     }
     write_json(REPORTS_DIR / "summary.json", summary)

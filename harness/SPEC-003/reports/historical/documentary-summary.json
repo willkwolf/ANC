@@ -1,0 +1,126 @@
+{
+  "status": "SOURCE_REGISTER_ONLY",
+  "documents_indexed": 5,
+  "cases_executed": 0,
+  "replays_executed": 0,
+  "verification_counts": {
+    "secondary_source_checked": 1,
+    "source_located_full_text_pending": 2,
+    "search_snippet_only": 1,
+    "official_source_checked": 1
+  },
+  "events": [
+    {
+      "case_id": "HT-01",
+      "event": "Marco constitucional colombiano de estados de excepción",
+      "period": "Constitución de 1991; texto consolidado consultado el 2026-12-21",
+      "observation": "El texto consultado contiene disposiciones sobre estados de excepción y límites a medidas extraordinarias; no se evalúa un caso concreto ni su contrafactual.",
+      "evidence_class": "DOC",
+      "verification_status": "secondary_source_checked",
+      "source_refs": [
+        {
+          "title": "Colombia 1991 (rev. 2015) Constitution",
+          "publisher": "Constituute Project / Oxford University Press",
+          "url": "https://www.constituteproject.org/constitution/Colombia_2015"
+        }
+      ],
+      "replay_status": "not_executed",
+      "legal_review_required": true,
+      "limitations": [
+        "Fuente secundaria de texto constitucional; requiere contraste con el texto oficial consolidado.",
+        "No identifica por sí sola una secuencia histórica completa ni prueba que una reforma habría evitado un evento."
+      ]
+    },
+    {
+      "case_id": "HT-02",
+      "event": "Autogolpe peruano de 1992",
+      "period": "1992-04-05",
+      "observation": "Se localizó una referencia institucional a un autogolpe el 5 de abril de 1992; el texto primario completo quedó pendiente de verificación en esta ejecución.",
+      "evidence_class": "DOC",
+      "verification_status": "source_located_full_text_pending",
+      "source_refs": [
+        {
+          "title": "CIDH, Informe anual 1997, capítulo Perú 11.166",
+          "publisher": "Comisión Interamericana de Derechos Humanos / OEA",
+          "url": "https://www.cidh.oas.org/annualrep/97eng/Peru11166.htm"
+        }
+      ],
+      "replay_status": "not_executed",
+      "legal_review_required": true,
+      "limitations": [
+        "La descarga directa falló; no se presenta como fuente primaria plenamente verificada.",
+        "No se infieren mecanismos causales ni responsabilidades individuales a partir del snippet."
+      ]
+    },
+    {
+      "case_id": "HT-03",
+      "event": "Reforma constitucional húngara de 2011",
+      "period": "2010-2012",
+      "observation": "Se localizaron documentos del Parlamento Europeo y de la Comisión de Venecia sobre la adopción de la Ley Fundamental; el texto completo no fue validado en esta ejecución.",
+      "evidence_class": "DOC",
+      "verification_status": "source_located_full_text_pending",
+      "source_refs": [
+        {
+          "title": "Estudio del Parlamento Europeo sobre la nueva Constitución húngara",
+          "publisher": "Parlamento Europeo",
+          "url": "http://www.europarl.europa.eu/sides/getDoc.do?pubRef=-//EP//NONSGML+COMPARL+PE-502.280+01+DOC+PDF+V0//EN"
+        },
+        {
+          "title": "CDL-AD(2011)016, Opinión sobre la nueva Constitución de Hungría",
+          "publisher": "Comisión de Venecia / Consejo de Europa",
+          "url": "https://www.venice.coe.int/webforms/documents/default.aspx?pdffile=CDL-AD(2011)016-e"
+        }
+      ],
+      "replay_status": "not_executed",
+      "legal_review_required": true,
+      "limitations": [
+        "Las fuentes quedaron localizadas pero no se verificó el texto completo.",
+        "No se presenta la reforma como prueba automática de captura."
+      ]
+    },
+    {
+      "case_id": "HT-04",
+      "event": "Reformas judiciales polacas y estado de derecho",
+      "period": "2015-2020",
+      "observation": "EUR-Lex identifica el capítulo país del Informe de Estado de Derecho de 2020; el acceso al texto completo fue incompleto en esta ejecución.",
+      "evidence_class": "DOC",
+      "verification_status": "search_snippet_only",
+      "source_refs": [
+        {
+          "title": "2020 Rule of Law Report, country chapter on Poland, SWD(2020) 320",
+          "publisher": "Comisión Europea / EUR-Lex",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52020SC0320"
+        }
+      ],
+      "replay_status": "not_executed",
+      "legal_review_required": true,
+      "limitations": [
+        "Solo se dispone de snippets de búsqueda; no se validan afirmaciones específicas del informe.",
+        "Requiere lectura primaria y revisión jurídica antes de usarlo como evidencia."
+      ]
+    },
+    {
+      "case_id": "HT-05",
+      "event": "Voto de censura constructivo en Alemania",
+      "period": "Texto institucional consultado el 2026-12-21",
+      "observation": "El Bundestag explica que el canciller no puede ser removido por una simple moción y que se requiere una mayoría para elegir a un sucesor, conforme al artículo 67.",
+      "evidence_class": "LEG",
+      "verification_status": "official_source_checked",
+      "source_refs": [
+        {
+          "title": "Die Bundesregierung / Konstruktives Misstrauensvotum",
+          "publisher": "Deutscher Bundestag",
+          "url": "https://www.bundestag.de/parlament/grundgesetz/gg-serie-08-bundesregierung-634548"
+        }
+      ],
+      "replay_status": "not_executed",
+      "legal_review_required": true,
+      "limitations": [
+        "La fuente describe el mecanismo; no demuestra por sí sola salud democrática ni eficacia de una arquitectura alternativa.",
+        "No se ejecutó un replay contrafactual."
+      ]
+    }
+  ],
+  "errors": [],
+  "notice": "Este registro no ejecuta replays históricos ni demuestra contrafactuales. Los casos HT permanecen not_executed hasta tener evidencia de ejecución completa."
+}

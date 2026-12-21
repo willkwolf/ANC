@@ -1,0 +1,139 @@
+{
+  "dataset_id": "EMP-VDEM-001",
+  "evidence_class": "EMP",
+  "status": "DESCRIPTIVE_EXECUTED",
+  "causal_inference": false,
+  "representativeness": "LIMITED_SAMPLE_OR_FILTERED_SNAPSHOT",
+  "sha256": "69febbff6694442a638024caede5a26e6eda081b1efe5849a8fad6d2817d90c8",
+  "source": {
+    "publisher": "Our World in Data, procesando V-Dem",
+    "dataset": "Electoral Democracy Index",
+    "dataset_url": "https://ourworldindata.org/grapher/electoral-democracy-index",
+    "api_url": "https://ourworldindata.org/grapher/electoral-democracy-index.csv",
+    "metadata_url": "https://ourworldindata.org/grapher/electoral-democracy-index.metadata.json",
+    "citation": "V-Dem (2026)",
+    "license": "Consult V-Dem and OWID terms; V-Dem states CC BY-SA 4.0",
+    "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+    "source_last_updated": "2026-03-17",
+    "timespan": "1789-2025",
+    "query": {
+      "countries": [
+        "CHN",
+        "COL",
+        "DEU",
+        "HUN",
+        "ISR",
+        "PER",
+        "POL",
+        "RUS",
+        "USA"
+      ],
+      "years": "1990-2023"
+    },
+    "transformation": "Filtrado local por país y año; se conservan las columnas originales.",
+    "fields": [
+      "Entity",
+      "Code",
+      "Year",
+      "Electoral democracy index",
+      "World region according to OWID"
+    ],
+    "processing_note": "### Region aggregates\nThe default regional aggregates (including values for the World) are averages of the country values. We only estimate an average for a region and year when at least two-thirds of the region’s countries in the data that year have a value for the indicator, and at least five do. V-Dem covers few colonies before 1900, so we also require at least a third of the region’s countries in the 1900 data to be in the data that year. Otherwise, an average could rest on the few independent states of the time.\n\nIn addition, regional aggregates with names like “Region (population-weighted)” (including values for World) are averages of the country values weighted by population, counting only the countries with data. We use Our World in Data’s population data, which combines several sources ([learn more](https://ourworldindata.org/population-sources)). These averages are only estimated when the countries with data are home to at least two-thirds of the region’s population in that year.\nPopulation estimates from 2024 onward are projections released by the UN.\n\n### Data imputation\nWe expand the years covered by V-Dem further: To expand the time coverage of today’s countries and include more of the period when they were still non-sovereign territories, we identified the historical entity they were a part of and used that regime’s data whenever available\n\nFor example, V-Dem only provides regime data since Bangladesh’s independence in 1971. There is, however, regime data for Pakistan and the colony of India, both of which the current territory of Bangladesh was a part. We, therefore, use the regime data of Pakistan for Bangladesh from 1947 to 1970, and the regime data of India from 1789 to 1946. We did so for all countries with a past or current population of more than 1 million.\n\nFor more details on the imputation methodology and which countries are affected, refer to [this file](https://github.com/owid/etl/blob/master/etl/steps/data/garden/democracy/2026-03-17/vdem/vdem.countries_impute.yml)."
+  },
+  "rows": 305,
+  "metrics": [
+    {
+      "name": "index_coverage",
+      "formula": "305 / 305",
+      "numerator": 305,
+      "denominator": 305,
+      "population": "Celdas país-año del snapshot filtrado por OWID/V-Dem.",
+      "sample_size": 305,
+      "data_provenance": "EMP-VDEM-001 — https://ourworldindata.org/grapher/electoral-democracy-index",
+      "time_period": "1990-2023; países: CHN, COL, DEU, HUN, ISR, PER, POL, RUS, USA",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "El índice electoral no mide captura institucional ni corrupción.",
+        "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+        "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente."
+      ],
+      "value": 1.0
+    },
+    {
+      "name": "expected_country_year_cell_coverage",
+      "formula": "305 / 306",
+      "numerator": 305,
+      "denominator": 306,
+      "population": "Celdas país-año del snapshot filtrado por OWID/V-Dem.",
+      "sample_size": 306,
+      "data_provenance": "EMP-VDEM-001 — https://ourworldindata.org/grapher/electoral-democracy-index",
+      "time_period": "1990-2023; países: CHN, COL, DEU, HUN, ISR, PER, POL, RUS, USA",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "El índice electoral no mide captura institucional ni corrupción.",
+        "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+        "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente.",
+        "El denominador esperado se calcula como países × años entre el mínimo y máximo observado."
+      ],
+      "value": 0.9967320261437909
+    },
+    {
+      "name": "mean_electoral_democracy_index",
+      "formula": "sum(Electoral democracy index) / nonmissing_rows",
+      "numerator": 194.343,
+      "denominator": 305,
+      "population": "Celdas país-año del snapshot filtrado por OWID/V-Dem.",
+      "sample_size": 305,
+      "data_provenance": "EMP-VDEM-001 — https://ourworldindata.org/grapher/electoral-democracy-index",
+      "time_period": "1990-2023; países: CHN, COL, DEU, HUN, ISR, PER, POL, RUS, USA",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "El índice electoral no mide captura institucional ni corrupción.",
+        "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+        "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente."
+      ],
+      "value": 0.6371901639344262
+    }
+  ],
+  "not_calculated": [],
+  "observations": {
+    "countries": [
+      "CHN",
+      "COL",
+      "DEU",
+      "HUN",
+      "ISR",
+      "PER",
+      "POL",
+      "RUS",
+      "USA"
+    ],
+    "year_min": 1990,
+    "year_max": 2023,
+    "expected_cells": 306,
+    "missing_index_rows": 0,
+    "colombia_first": {
+      "Entity": "Colombia",
+      "Code": "COL",
+      "Year": "1990",
+      "Electoral democracy index": "0.473",
+      "World region according to OWID": "South America"
+    },
+    "colombia_last": {
+      "Entity": "Colombia",
+      "Code": "COL",
+      "Year": "2023",
+      "Electoral democracy index": "0.711",
+      "World region according to OWID": "South America"
+    },
+    "processing_note": "### Region aggregates\nThe default regional aggregates (including values for the World) are averages of the country values. We only estimate an average for a region and year when at least two-thirds of the region’s countries in the data that year have a value for the indicator, and at least five do. V-Dem covers few colonies before 1900, so we also require at least a third of the region’s countries in the 1900 data to be in the data that year. Otherwise, an average could rest on the few independent states of the time.\n\nIn addition, regional aggregates with names like “Region (population-weighted)” (including values for World) are averages of the country values weighted by population, counting only the countries with data. We use Our World in Data’s population data, which combines several sources ([learn more](https://ourworldindata.org/population-sources)). These averages are only estimated when the countries with data are home to at least two-thirds of the region’s population in that year.\nPopulation estimates from 2024 onward are projections released by the UN.\n\n### Data imputation\nWe expand the years covered by V-Dem further: To expand the time coverage of today’s countries and include more of the period when they were still non-sovereign territories, we identified the historical entity they were a part of and used that regime’s data whenever available\n\nFor example, V-Dem only provides regime data since Bangladesh’s independence in 1971. There is, however, regime data for Pakistan and the colony of India, both of which the current territory of Bangladesh was a part. We, therefore, use the regime data of Pakistan for Bangladesh from 1947 to 1970, and the regime data of India from 1789 to 1946. We did so for all countries with a past or current population of more than 1 million.\n\nFor more details on the imputation methodology and which countries are affected, refer to [this file](https://github.com/owid/etl/blob/master/etl/steps/data/garden/democracy/2026-03-17/vdem/vdem.countries_impute.yml)."
+  },
+  "limitations": [
+    "El índice electoral no mide captura institucional ni corrupción.",
+    "OWID documenta imputaciones y agregaciones; no equivale a una descarga cruda de V-Dem.",
+    "No comparar valores absolutos entre versiones sin revisar la nota metodológica de la fuente."
+  ]
+}

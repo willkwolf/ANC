@@ -1,108 +1,111 @@
 {
   "case_id": "MX-04",
+  "model_type": "extensive_form",
   "synthetic": true,
   "not_empirical": true,
-  "description": "Modelo sintético ilustrativo para MX-04; no representa preferencias reales.",
-  "players": [
-    "actor",
-    "opponent"
-  ],
-  "actions": [
-    [
-      "capturar",
-      "respetar"
-    ],
-    [
-      "cooperar",
-      "fiscalizar"
-    ]
-  ],
-  "payoffs": {
-    "baseline": {
-      "actor": [
-        [
-          5,
-          4
-        ],
-        [
-          2,
-          3
-        ]
-      ],
-      "opponent": [
-        [
-          1,
-          2
-        ],
-        [
-          3,
-          2
-        ]
+  "evidence_class": "SYN",
+  "description": "Captura judicial, debilitamiento administrativo y recuperación con nodo de azar y actores independientes.",
+  "players": ["mayoria", "control", "recuperacion"],
+  "root": "root",
+  "nodes": {
+    "root": {
+      "player": "mayoria",
+      "actions": [
+        {"action": "comprometer_control", "next": "crisis_chance"},
+        {"action": "respetar_independencia", "next": "end_ordinary"}
       ]
     },
-    "reform": {
-      "actor": [
-        [
-          2,
-          0
-        ],
-        [
-          3,
-          4
-        ]
-      ],
-      "opponent": [
-        [
-          2,
-          1
-        ],
-        [
-          2,
-          3
-        ]
+    "crisis_chance": {
+      "chance": [
+        {"action": "crisis_alta", "next": "control_crisis", "probability": 0.5},
+        {"action": "crisis_baja", "next": "control_bajo", "probability": 0.5}
+      ]
+    },
+    "control_crisis": {
+      "player": "control",
+      "actions": [
+        {"action": "revisar", "next": "recovery_response"},
+        {"action": "suspender", "next": "end_exceptional"}
+      ]
+    },
+    "control_bajo": {
+      "player": "control",
+      "actions": [
+        {"action": "revisar", "next": "recovery_response"},
+        {"action": "suspender", "next": "end_exceptional"}
+      ]
+    },
+    "recovery_response": {
+      "player": "recuperacion",
+      "actions": [
+        {"action": "restaurar", "next": "end_recovered"},
+        {"action": "permanecer", "next": "end_permanent"}
       ]
     }
   },
-  "strategy_profiles": {
-    "capture": [
-      {
-        "type": "pure",
-        "action": "capturar"
-      },
-      {
-        "type": "pure",
-        "action": "cooperar"
-      }
-    ],
-    "controls": [
-      {
-        "type": "pure",
-        "action": "respetar"
-      },
-      {
-        "type": "pure",
-        "action": "fiscalizar"
-      }
-    ],
-    "mixed": [
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      },
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      }
-    ]
+  "terminal_nodes": {
+    "end_ordinary": {"payoffs": {"mayoria": 2, "control": 3, "recuperacion": 2}},
+    "end_exceptional": {"payoffs": {"mayoria": 5, "control": -3, "recuperacion": -4}},
+    "end_recovered": {"payoffs": {"mayoria": 0, "control": 4, "recuperacion": 4}},
+    "end_permanent": {"payoffs": {"mayoria": 7, "control": -5, "recuperacion": -5}}
   },
+  "payoff_variants": {
+    "level_A": {
+      "adversarial_level": "A — fallo aislado",
+      "description": "Compromiso aislado de un organismo de control.",
+      "overrides": {}
+    },
+    "level_B": {
+      "adversarial_level": "B — captura coordinada",
+      "description": "La mayoría, el control y la recuperación coordinan la captura permanente.",
+      "overrides": {
+        "end_recovered": {"control": -6, "recuperacion": -6},
+        "end_permanent": {"mayoria": 9, "control": 1, "recuperacion": 2}
+      }
+    },
+    "level_C": {
+      "adversarial_level": "C — compromiso sistémico",
+      "description": "Crisis simultánea con controles, registros y recuperación comprometida.",
+      "overrides": {
+        "end_exceptional": {"mayoria": 7, "control": -5, "recuperacion": -5},
+        "end_recovered": {"control": -7, "recuperacion": -7},
+        "end_permanent": {"mayoria": 12, "control": 2, "recuperacion": 3}
+      }
+    },
+    "high_capture_benefit": {
+      "adversarial_level": "sensibilidad",
+      "description": "Beneficio excepcional de poderes permanentes; la recuperación sigue independiente.",
+      "overrides": {"end_permanent": {"mayoria": 14}}
+    },
+    "compromised_oversight": {
+      "adversarial_level": "sensibilidad",
+      "description": "La autoridad de recuperación depende de la autoridad investigada.",
+      "overrides": {
+        "end_recovered": {"recuperacion": -4, "control": -3},
+        "end_permanent": {"control": 1, "recuperacion": 1}
+      }
+    },
+    "strengthened_detection": {
+      "adversarial_level": "sensibilidad",
+      "description": "Recuperación independiente y memoria institucional restaurada.",
+      "overrides": {
+        "end_recovered": {"mayoria": -2, "control": 6, "recuperacion": 6},
+        "end_permanent": {"mayoria": 0, "control": 5, "recuperacion": 5}
+      }
+    }
+  },
+  "sensitivity_analyses": [
+    {"id": "recovery_dependency", "variants": ["level_A", "compromised_oversight"], "purpose": "Probar recuperación dependiente de la autoridad comprometida."},
+    {"id": "crisis_severity", "variants": ["level_A", "level_C"], "purpose": "Probar sensibilidad a compromiso sistémico."},
+    {"id": "independent_recovery", "variants": ["level_A", "strengthened_detection"], "purpose": "Probar recuperación sin nuevas excepciones permanentes."}
+  ],
+  "coalitions": [["mayoria", "control"], ["mayoria", "recuperacion"]],
+  "dataset_refs": ["EMP-WB-001", "EMP-VDEM-001"],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": ["monismo_de_ley", "pluralismo_garantista", "memoria_y_trazabilidad", "recuperacion_independiente"],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "El nodo de azar representa una crisis hipotética, no una probabilidad empírica.",
+    "No demuestra recuperación real ni independencia material de autoridades.",
+    "Equilibrios puros con información perfecta; payoffs sintéticos no calibrados."
   ]
 }

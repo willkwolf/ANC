@@ -3,10 +3,19 @@
   "not_empirical": true,
   "structural": {
     "spec_id": "SPEC-003",
-    "version": "0.6.0",
+    "version": "0.7.0",
     "status": "valid",
-    "cases_indexed": 17,
+    "cases_indexed": 18,
     "cases_executed": 0,
+    "cases_prepared": 18,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "cases_blocked": 0,
+    "cases_skipped": 0,
+    "cases_invalidated": 0,
+    "experiments_executed": 0,
+    "empirical_experiments_completed": 0,
+    "counter_scope": "Casos estructurales HT/ST/MX; no incluye la capa sintética ni los snapshots EMP.",
     "experiments_pending": [
       "EXP-01",
       "EXP-02",
@@ -69,85 +78,174 @@
   "games": {
     "synthetic": true,
     "not_empirical": true,
-    "cases_executed": 12,
-    "evaluations": 72,
-    "equilibria": 12,
+    "cases_executed": 13,
+    "evaluations": 336,
+    "equilibria": 104,
+    "model_types": {
+      "normal_form": 8,
+      "extensive_form": 5
+    },
     "cases": [
       {
         "case_id": "ST-01",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-02",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-03",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-04",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-05",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-06",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-07",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "ST-08",
+        "model_type": "normal_form",
         "evaluations": 6,
         "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "reform_controls_equilibrium": true,
+        "sensitivity_analyses": 1,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated"
       },
       {
         "case_id": "MX-01",
-        "evaluations": 6,
-        "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "model_type": "extensive_form",
+        "evaluations": 48,
+        "equilibria": 22,
+        "reform_controls_equilibrium": null,
+        "sensitivity_analyses": 3,
+        "assumption_sensitive": true,
+        "dataset_refs": [
+          "EMP-VDEM-001"
+        ],
+        "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
       },
       {
         "case_id": "MX-02",
-        "evaluations": 6,
-        "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "model_type": "extensive_form",
+        "evaluations": 48,
+        "equilibria": 13,
+        "reform_controls_equilibrium": null,
+        "sensitivity_analyses": 3,
+        "assumption_sensitive": true,
+        "dataset_refs": [
+          "EMP-SECOP-001",
+          "EMP-VDEM-001"
+        ],
+        "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
       },
       {
         "case_id": "MX-03",
-        "evaluations": 6,
-        "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "model_type": "extensive_form",
+        "evaluations": 48,
+        "equilibria": 22,
+        "reform_controls_equilibrium": null,
+        "sensitivity_analyses": 3,
+        "assumption_sensitive": true,
+        "dataset_refs": [
+          "EMP-WB-001",
+          "EMP-SECOP-001"
+        ],
+        "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
       },
       {
         "case_id": "MX-04",
-        "evaluations": 6,
-        "equilibria": 1,
-        "reform_controls_equilibrium": true
+        "model_type": "extensive_form",
+        "evaluations": 96,
+        "equilibria": 17,
+        "reform_controls_equilibrium": null,
+        "sensitivity_analyses": 3,
+        "assumption_sensitive": true,
+        "dataset_refs": [
+          "EMP-WB-001",
+          "EMP-VDEM-001"
+        ],
+        "calibration_status": "context_only_not_calibrated_synthetic_payoffs"
+      },
+      {
+        "case_id": "MX-05",
+        "model_type": "extensive_form",
+        "evaluations": 48,
+        "equilibria": 22,
+        "reform_controls_equilibrium": null,
+        "sensitivity_analyses": 3,
+        "assumption_sensitive": true,
+        "dataset_refs": [],
+        "calibration_status": "synthetic_not_calibrated_no_narrative_dataset"
       }
     ],
     "limitations": [
-      "Resultados de modelos sintéticos de dos jugadores; no son evidencia empírica ni prueba de legitimidad constitucional."
+      "Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.",
+      "Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.",
+      "Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.",
+      "El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo."
     ],
     "errors": []
   },
@@ -1316,9 +1414,17 @@
       "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
     ]
   },
+  "related_evidence": {
+    "empirical_descriptive": "reports/empirical/summary.json",
+    "documentary": "reports/historical/documentary-summary.json",
+    "dataset_catalog": "reports/datasets/catalog.json"
+  },
   "limitations": [
     "Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos.",
-    "Resultados de modelos sintéticos de dos jugadores; no son evidencia empírica ni prueba de legitimidad constitucional.",
+    "Resultados de modelos sintéticos; no son evidencia empírica ni prueba de legitimidad constitucional.",
+    "Los modelos normales evalúan perfiles proporcionados; los extensivos calculan equilibrios puros y backward induction con información perfecta.",
+    "Los datasets empíricos referenciados por los modelos son contexto descriptivo y no calibran payoffs.",
+    "El número de equilibrios no es una puntuación de resiliencia ni es comparable entre tipos de modelo.",
     "Asignaciones de escaños sintéticas; no evalúan reglas electorales reales ni magnitude de circunscripción.",
     "La duración de coaliciones es simplificada y no modela negociación real.",
     "Red sintética; centralidad y concentración no declaran corrupción ni captura.",

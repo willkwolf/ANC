@@ -1,7 +1,7 @@
 {
   "spec_id": "SPEC-003",
   "title": "Programa de pruebas adversariales de la arquitectura constitucional",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "status": "design",
   "input_data": {
     "historical": [
@@ -26,7 +26,10 @@
     "Las autoridades adversariales conocen la Constitución y exploitan sus ambigüedades mediante actos formalmente legales.",
     "Ninguna alerta o correlación declara automáticamente corrupción, culpabilidad o captura.",
     "La información reservada puede proteger operaciones legítimas sin volver incuestionable el uso de recursos públicos.",
-    "Los experimentos empíricos con microdatos no se han ejecutado; las ejecuciones sintéticas están separadas, etiquetadas y no constituyen evidencia empírica."
+    "Los experimentos empíricos con microdatos no se han ejecutado; las ejecuciones sintéticas están separadas, etiquetadas y no constituyen evidencia empírica.",
+    "Los snapshots EMP son descriptivos y no calibran los payoffs de los juegos.",
+    "Los casos de interferencia externa usan actores abstractos y no atribuyen conducta a Estados, ideologías o religiones.",
+    "La memoria y la trazabilidad se evalúan como capacidades institucionales sintéticas, no como pruebas de seguridad real."
   ],
   "experiments": [
     {
@@ -221,12 +224,24 @@
       "path": "cases/composite/MX-04.json",
       "category": "composite_stress",
       "status": "not_executed"
+    },
+    {
+      "id": "MX-05",
+      "path": "cases/composite/MX-05.json",
+      "category": "composite_stress",
+      "status": "not_executed"
     }
   ],
   "scripts": {
     "validate": "scripts/validate_harness.py",
     "run_case": "scripts/run_case.py",
-    "run_anc": "scripts/run_anc.py"
+    "run_anc": "scripts/run_anc.py",
+    "run_research": "scripts/run_research.py",
+    "run_synthetic": "scripts/run_synthetic.py",
+    "fetch_empirical": "scripts/fetch_empirical.py",
+    "build_dataset_catalog": "scripts/build_dataset_catalog.py",
+    "run_empirical": "scripts/run_empirical.py",
+    "run_historical_documents": "scripts/run_historical_documents.py"
   },
   "synthetic": {
     "status": "executed",
@@ -240,10 +255,27 @@
     "experiments_report": "reports/experiments/summary.json",
     "limitations": [
       "Datos sintéticos deterministas; no representan casos reales.",
-      "Modelos de juego de dos jugadores con payoffs ilustrativos.",
+      "Modelos normales de dos jugadores y modelos extensivos con payoffs ilustrativos; ninguno está calibrado empíricamente.",
       "La transición opaque_emergency es un caso negativo deliberado para pruebas del detector.",
       "La evaluación ANC es secuencial y sintética; sus cadenas causales son hipotéticas."
     ]
+  },
+  "empirical": {
+    "status": "descriptive_executed",
+    "manifest": "data/inputs/empirical/manifest.json",
+    "catalog": "data/inputs/catalog.json",
+    "report": "reports/empirical/report.md",
+    "results": "reports/empirical/summary.json",
+    "formal_experiments_completed": 0,
+    "notice": "Snapshots reales descriptivos; no son experimentos causales ni calibran los juegos."
+  },
+  "documentary": {
+    "status": "source_register_only",
+    "source_register": "data/inputs/historical/source-register.json",
+    "report": "reports/historical/documentary-report.md",
+    "results": "reports/historical/documentary-summary.json",
+    "replays_executed": 0,
+    "notice": "Registro de fuentes; los replays HT permanecen not_executed."
   },
   "anc": {
     "status": "executed_synthetic",

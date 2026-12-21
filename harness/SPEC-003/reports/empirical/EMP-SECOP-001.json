@@ -1,0 +1,113 @@
+{
+  "dataset_id": "EMP-SECOP-001",
+  "evidence_class": "EMP",
+  "status": "DESCRIPTIVE_EXECUTED",
+  "causal_inference": false,
+  "representativeness": "LIMITED_SAMPLE_OR_FILTERED_SNAPSHOT",
+  "sha256": "9b610f93c8a14ae3018f71e4e1527d80544ac1706e104b1ec7f9a8b00d406e4b",
+  "source": {
+    "publisher": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente, Bogotá D.C.",
+    "dataset": "SECOP II - Contratos Electrónicos",
+    "dataset_url": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+    "api_url": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=fecha_de_firma%2Cvalor_del_contrato%2Cmodalidad_de_contratacion%2Ctipo_de_contrato%2Cdepartamento%2Cestado_contrato&%24where=fecha_de_firma+between+%272024-01-01T00%3A00%3A00%27+and+%272024-02-01T00%3A00%3A00%27&%24limit=500&%24order=fecha_de_firma%2Cid_contrato",
+    "metadata_url": "https://www.datos.gov.co/api/views/jbjy-vk9h",
+    "license": "CC_40_BY_SA",
+    "retrieved_at": "2026-12-21T17:58:15.267099+00:00",
+    "source_last_updated": 1797845100,
+    "query": {
+      "$select": "fecha_de_firma,valor_del_contrato,modalidad_de_contratacion,tipo_de_contrato,departamento,estado_contrato",
+      "$where": "fecha_de_firma between '2024-01-01T00:00:00' and '2024-02-01T00:00:00'",
+      "$limit": "500",
+      "$order": "fecha_de_firma,id_contrato"
+    },
+    "transformation": "Muestra acotada de 500 contratos de enero de 2024; agregación local por mes, modalidad y departamento. Se excluyeron proveedores, documentos, cuentas y identificadores de contrato.",
+    "fields": [
+      "month",
+      "modality",
+      "department",
+      "contracts",
+      "total_contract_value_cop",
+      "average_contract_value_cop",
+      "valued_contracts"
+    ],
+    "source_row_count": 500,
+    "aggregate_row_count": 13,
+    "missing_contract_value_rows": 0
+  },
+  "rows": 13,
+  "metrics": [
+    {
+      "name": "contract_value_coverage",
+      "formula": "500 / 500",
+      "numerator": 500,
+      "denominator": 500,
+      "population": "Contratos de la muestra acotada, agregados por mes, modalidad y departamento; no población nacional.",
+      "sample_size": 500,
+      "data_provenance": "EMP-SECOP-001 — https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+      "time_period": "2024-01; muestra acotada de 500 registros fuente",
+      "missing_data_treatment": "Los contratos sin valor se cuentan como missing y no se imputan.",
+      "confidence_interval": null,
+      "limitations": [
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado."
+      ],
+      "value": 1.0
+    },
+    {
+      "name": "direct_award_share_in_sample",
+      "formula": "67 / 500",
+      "numerator": 67,
+      "denominator": 500,
+      "population": "Contratos de la muestra acotada, agregados por mes, modalidad y departamento; no población nacional.",
+      "sample_size": 500,
+      "data_provenance": "EMP-SECOP-001 — https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+      "time_period": "2024-01; muestra acotada de 500 registros fuente",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+        "La categoría se clasifica por la cadena 'directa' en la modalidad publicada."
+      ],
+      "value": 0.134
+    },
+    {
+      "name": "average_contract_value_cop_per_valued_contract",
+      "formula": "sum(total_contract_value_cop) / sum(valued_contracts)",
+      "numerator": 79261699294.0,
+      "denominator": 500,
+      "population": "Contratos de la muestra acotada, agregados por mes, modalidad y departamento; no población nacional.",
+      "sample_size": 500,
+      "data_provenance": "EMP-SECOP-001 — https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+      "time_period": "2024-01; muestra acotada de 500 registros fuente",
+      "missing_data_treatment": "No se imputan datos faltantes.",
+      "confidence_interval": null,
+      "limitations": [
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado."
+      ],
+      "value": 158523398.588
+    }
+  ],
+  "not_calculated": [],
+  "observations": {
+    "source_rows": 500,
+    "aggregate_rows": 13,
+    "contracts": 500,
+    "total_contract_value_cop": 79261699294.0,
+    "missing_contract_value_rows": 0,
+    "modalities": [
+      "Contratación Directa (con ofertas)",
+      "Contratación directa",
+      "Contratación régimen especial"
+    ]
+  },
+  "limitations": [
+    "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+    "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+    "Los valores faltantes se excluyen del promedio y se contabilizan por separado."
+  ]
+}

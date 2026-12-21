@@ -254,43 +254,6 @@ def generate_historical():
     write_json(SYNTHETIC_ROOT / "historical" / "events.json", {"synthetic": True, "not_empirical": True, "cases": cases})
 
 
-def generate_games():
-    case_ids = [f"ST-{index:02d}" for index in range(1, 9)] + [f"MX-{index:02d}" for index in range(1, 5)]
-    registry_cases = []
-    for case_id in case_ids:
-        model = {
-            "case_id": case_id,
-            "synthetic": True,
-            "not_empirical": True,
-            "description": f"Modelo sintético ilustrativo para {case_id}; no representa preferencias reales.",
-            "players": ["actor", "opponent"],
-            "actions": [["capturar", "respetar"], ["cooperar", "fiscalizar"]],
-            "payoffs": {
-                "baseline": {
-                    "actor": [[5, 4], [2, 3]],
-                    "opponent": [[1, 2], [3, 2]],
-                },
-                "reform": {
-                    "actor": [[2, 0], [3, 4]],
-                    "opponent": [[2, 1], [2, 3]],
-                },
-            },
-            "strategy_profiles": {
-                "capture": [{"type": "pure", "action": "capturar"}, {"type": "pure", "action": "cooperar"}],
-                "controls": [{"type": "pure", "action": "respetar"}, {"type": "pure", "action": "fiscalizar"}],
-                "mixed": [{"type": "mixed", "probs": [0.5, 0.5]}, {"type": "mixed", "probs": [0.5, 0.5]}],
-            },
-            "limitations": [
-                "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-                "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional.",
-            ],
-        }
-        relative = f"models/{case_id}.json"
-        write_json(GAME_ROOT / relative, model)
-        registry_cases.append({"case_id": case_id, "path": relative})
-    write_json(GAME_ROOT / "registry.json", {"synthetic": True, "cases": registry_cases})
-
-
 def main():
     generate_elections()
     generate_network()
@@ -298,9 +261,8 @@ def main():
     generate_state_machine()
     generate_continuity()
     generate_historical()
-    generate_games()
     print(f"Datos sintéticos generados en {SYNTHETIC_ROOT}")
-    print(f"Modelos de juego generados en {GAME_ROOT / 'models'}")
+    print(f"Los modelos de juego son inputs versionados en {GAME_ROOT / 'models'}")
     return 0
 
 

@@ -39,7 +39,10 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   └── composite/
 │       ├── data/
 │       │   ├── inputs/
-│       │   │   └── synthetic/
+│       │   │   ├── catalog.json
+│       │   │   ├── synthetic/
+│       │   │   ├── empirical/
+│       │   │   └── historical/
 │       │   └── evidence/
 │       ├── game/
 │       │   ├── registry.json
@@ -55,6 +58,12 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   ├── run_experiments.py
 │       │   ├── run_anc.py
 │       │   ├── run_synthetic.py
+│       │   ├── run_research.py
+│       │   ├── fetch_empirical.py
+│       │   ├── build_dataset_catalog.py
+│       │   ├── run_empirical.py
+│       │   ├── run_historical_documents.py
+│       │   ├── extensive_engine.py
 │       │   └── build_synthetic_report.py
 │       └── reports/
 │           └── anc/
@@ -72,7 +81,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
-- `harness/`: indexa y contiene los casos, datos, scripts y reportes.
+- `harness/`: indexa y contiene los casos, datos, scripts, modelos y reportes; `data/inputs/catalog.json` es el catálogo canónico de evidencia.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
@@ -84,9 +93,12 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 3. Cada caso contiene entrada, supuestos, eventos, resultados esperados, evidencia y criterios.
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
-6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. `run_anc.py` lee la propuesta y su modelo lateral de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora, recomendaciones por artículo, texto exacto de la fuente y una secuencia de estrés en `reports/anc/`.
-8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+6. `run_synthetic.py` ejecuta fixtures, replays sintéticos, modelos normales/extensivos y experimentos sintéticos; sus resultados se consolidan en `reports/synthetic-report.md`.
+7. `build_dataset_catalog.py` valida el catálogo, hashes, filas, variables y campos sensibles; `run_empirical.py` calcula solo métricas descriptivas EMP con denominadores explícitos.
+8. `run_historical_documents.py` indexa fuentes DOC/HIS/LEG y mantiene los replays HT en cero.
+9. `run_anc.py` lee la propuesta y su modelo lateral de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora, recomendaciones por artículo, texto exacto de la fuente y una secuencia de estrés en `reports/anc/`.
+10. `run_research.py` orquesta todas las capas y genera `research-report.md` y `research-results.json` sin mezclar evidencia EMP con SYN.
+11. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
 
@@ -123,14 +135,16 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 4. Identificar la fuente canónica de la tarea.
 5. Ejecutar el validador antes de cambiar.
 6. Hacer el cambio mínimo y actualizar índice, documentación o evidencia cuando corresponda.
-7. Ejecutar el pipeline (`run_all.py` y `build_report.py`) y los tests.
+7. Ejecutar `run_research.py` y los tests; si se necesita diagnosticar una capa, usar sus runners individuales.
 8. Revisar diff y entregar según la sesión.
 
 ## Brechas conocidas
 
 - SPEC-002 sin línea base versionada.
-- Sin motor empírico de simulación constitucional; el motor sintético está disponible.
-- EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
-- Sin evidencia empírica de ejecución de casos HT, ST o MX.
+- Sin calibración empírica de payoffs ni motor empírico de simulación constitucional; los modelos sintéticos normales y extensivos están disponibles.
+- EXP-01 a EXP-05 como experimentos formales con microdatos pendientes; sus versiones sintéticas están ejecutadas.
+- Tres snapshots EMP descriptivos están versionados; no constituyen experimentos causales ni estimaciones nacionales.
+- Cinco fuentes documentales indexadas; los replays HT permanecen sin ejecutar.
+- MX-05 es abstracto y no atribuye interferencia a Estados ni sustituye un dataset de narrative flooding.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.

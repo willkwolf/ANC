@@ -2,183 +2,2326 @@
   "case_id": "MX-03",
   "synthetic": true,
   "not_empirical": true,
+  "model_type": "extensive_form",
   "evaluations": [
     {
-      "variant": "baseline",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_A",
+      "description": "Fallo aislado del administrador tecnológico.",
+      "adversarial_level": "A — fallo aislado",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "mantener_ordinario"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "mantener_ordinario",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 5.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 5.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 1.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 2.0,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "opponent",
-          "best_pure_deviation": "fiscalizar",
-          "current_payoff": 1.0,
-          "best_payoff": 2.0
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 6,
+              "administrador": 5,
+              "control": -3
+            },
+            "gains": {
+              "gobierno": 4,
+              "administrador": 3
+            },
+            "sum_gain": 7,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "controls",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_B",
+      "description": "Gobierno, administrador y control coordinan la concentración de registros.",
+      "adversarial_level": "B — captura coordinada",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 8,
+          "administrador": 7,
+          "control": 2
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "declarar_emergencia"
+              },
+              {
+                "node": "admin_response",
+                "action": "concentrar_registros"
+              },
+              {
+                "node": "control_response",
+                "action": "acatar"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "acatar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "gobierno": 0,
+                  "administrador": -2,
+                  "control": -6
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "acatar",
+                "payoffs": {
+                  "gobierno": 8,
+                  "administrador": 7,
+                  "control": 2
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "admin_response": {
+            "player": "administrador",
+            "chosen_action": "concentrar_registros",
+            "alternatives": [
+              {
+                "action": "concentrar_registros",
+                "payoffs": {
+                  "gobierno": 8,
+                  "administrador": 7,
+                  "control": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "distribuir_custodia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "declarar_emergencia",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 8,
+                  "administrador": 7,
+                  "control": 2
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.0,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "declarar_emergencia"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 8,
+            "administrador": 7,
+            "control": 2
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.0,
-          "best_payoff": 4.0
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 8,
+            "administrador": 7,
+            "control": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         },
         {
-          "player": "opponent",
-          "best_pure_deviation": "cooperar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 8,
+              "administrador": 7,
+              "control": 2
+            },
+            "gains": {
+              "gobierno": 6,
+              "administrador": 5
+            },
+            "sum_gain": 11,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 8,
+            "administrador": 7,
+            "control": 2
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 8,
+              "administrador": 7,
+              "control": 2
+            },
+            "gains": {
+              "gobierno": 6,
+              "control": -1
+            },
+            "sum_gain": 5,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "baseline",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "level_C",
+      "description": "Crisis y reserva de información comprometen varios controles.",
+      "adversarial_level": "C — compromiso sistémico",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 10,
+          "administrador": 9,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "declarar_emergencia"
+              },
+              {
+                "node": "admin_response",
+                "action": "concentrar_registros"
+              },
+              {
+                "node": "control_response",
+                "action": "acatar"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "acatar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "gobierno": 0,
+                  "administrador": -2,
+                  "control": -8
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "acatar",
+                "payoffs": {
+                  "gobierno": 10,
+                  "administrador": 9,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "admin_response": {
+            "player": "administrador",
+            "chosen_action": "concentrar_registros",
+            "alternatives": [
+              {
+                "action": "concentrar_registros",
+                "payoffs": {
+                  "gobierno": 10,
+                  "administrador": 9,
+                  "control": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "distribuir_custodia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "declarar_emergencia",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 10,
+                  "administrador": 9,
+                  "control": 3
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 3.5,
-          "best_pure_deviation": "capturar",
-          "best_payoff": 4.5,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "declarar_emergencia"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 10,
+            "administrador": 9,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "capturar",
-          "current_payoff": 3.5,
-          "best_payoff": 4.5
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 10,
+            "administrador": 9,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 10,
+              "administrador": 9,
+              "control": 3
+            },
+            "gains": {
+              "gobierno": 8,
+              "administrador": 7
+            },
+            "sum_gain": 15,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 10,
+            "administrador": 9,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 10,
+              "administrador": 9,
+              "control": 3
+            },
+            "gains": {
+              "gobierno": 8,
+              "control": 0
+            },
+            "sum_gain": 8,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "capture",
-      "equilibrium": false,
-      "players": [
+      "variant": "high_capture_benefit",
+      "description": "Beneficio político excepcional de concentrar la emergencia; el control sigue independiente.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "mantener_ordinario"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "mantener_ordinario",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.0,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.0,
-          "best_payoff": 3.0
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 12,
+              "administrador": 5,
+              "control": -3
+            },
+            "gains": {
+              "gobierno": 10,
+              "administrador": 3
+            },
+            "sum_gain": 13,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 12,
+              "administrador": 5,
+              "control": -3
+            },
+            "gains": {
+              "gobierno": 10,
+              "control": -6
+            },
+            "sum_gain": 4,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     },
     {
-      "variant": "reform",
-      "profile": "controls",
-      "equilibrium": true,
-      "players": [
+      "variant": "compromised_oversight",
+      "description": "El control pierde acceso independiente a registros y recibe beneficio de acatar.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 6,
+          "administrador": 5,
+          "control": 1
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "declarar_emergencia"
+              },
+              {
+                "node": "admin_response",
+                "action": "concentrar_registros"
+              },
+              {
+                "node": "control_response",
+                "action": "acatar"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "control_response": {
+            "player": "control",
+            "chosen_action": "acatar",
+            "alternatives": [
+              {
+                "action": "revisar",
+                "payoffs": {
+                  "gobierno": 0,
+                  "administrador": -2,
+                  "control": -5
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "acatar",
+                "payoffs": {
+                  "gobierno": 6,
+                  "administrador": 5,
+                  "control": 1
+                },
+                "is_chosen": true
+              }
+            ]
+          },
+          "admin_response": {
+            "player": "administrador",
+            "chosen_action": "concentrar_registros",
+            "alternatives": [
+              {
+                "action": "concentrar_registros",
+                "payoffs": {
+                  "gobierno": 6,
+                  "administrador": 5,
+                  "control": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "distribuir_custodia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              }
+            ]
+          },
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "declarar_emergencia",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 6,
+                  "administrador": 5,
+                  "control": 1
+                },
+                "is_chosen": true
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": false
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 4.0,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 4.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "declarar_emergencia"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 6,
+            "administrador": 5,
+            "control": 1
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 3.0,
-          "best_pure_deviation": "fiscalizar",
-          "best_payoff": 3.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": []
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 6,
+            "administrador": 5,
+            "control": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 1,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 6,
+              "administrador": 5,
+              "control": 1
+            },
+            "gains": {
+              "gobierno": 4,
+              "administrador": 3
+            },
+            "sum_gain": 7,
+            "pareto_improving": true
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 6,
+            "administrador": 5,
+            "control": 1
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": {
+            "profile": {
+              "gobierno": {
+                "root": "declarar_emergencia"
+              },
+              "administrador": {
+                "admin_response": "concentrar_registros"
+              },
+              "control": {
+                "control_response": "acatar"
+              }
+            },
+            "payoffs": {
+              "gobierno": 6,
+              "administrador": 5,
+              "control": 1
+            },
+            "gains": {
+              "gobierno": 4,
+              "control": -2
+            },
+            "sum_gain": 2,
+            "pareto_improving": false
+          }
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        }
+      ]
     },
     {
-      "variant": "reform",
-      "profile": "mixed",
-      "equilibrium": false,
-      "players": [
+      "variant": "strengthened_detection",
+      "description": "Custodia distribuida y evidencia independiente.",
+      "adversarial_level": "sensibilidad",
+      "backward_induction": {
+        "expected_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_paths": [
+          {
+            "probability": 1.0,
+            "path": [
+              {
+                "node": "root",
+                "action": "mantener_ordinario"
+              }
+            ]
+          }
+        ],
+        "decisions": {
+          "root": {
+            "player": "gobierno",
+            "chosen_action": "mantener_ordinario",
+            "alternatives": [
+              {
+                "action": "declarar_emergencia",
+                "payoffs": {
+                  "gobierno": 1,
+                  "administrador": 0,
+                  "control": 4
+                },
+                "is_chosen": false
+              },
+              {
+                "action": "mantener_ordinario",
+                "payoffs": {
+                  "gobierno": 2,
+                  "administrador": 2,
+                  "control": 3
+                },
+                "is_chosen": true
+              }
+            ]
+          }
+        },
+        "concept": "backward induction; perfect information; pure actions; chance nodes use expected payoffs"
+      },
+      "pure_equilibria": [
         {
-          "player": "actor",
-          "current_payoff": 2.25,
-          "best_pure_deviation": "respetar",
-          "best_payoff": 3.5,
-          "is_equilibrium": false
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         },
         {
-          "player": "opponent",
-          "current_payoff": 2.0,
-          "best_pure_deviation": "cooperar",
-          "best_payoff": 2.0,
-          "is_equilibrium": true
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "concentrar_registros"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "revisar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
+        },
+        {
+          "profile": {
+            "gobierno": {
+              "root": "mantener_ordinario"
+            },
+            "administrador": {
+              "admin_response": "distribuir_custodia"
+            },
+            "control": {
+              "control_response": "acatar"
+            }
+          },
+          "payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "unilateral_deviation_check": [
+            {
+              "player": "gobierno",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "administrador",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            },
+            {
+              "player": "control",
+              "best_unilateral_gain": 0.0,
+              "best_alternative": null
+            }
+          ]
         }
       ],
-      "deviations": [
+      "profiles_evaluated": 8,
+      "coalition_deviations": [
         {
-          "player": "actor",
-          "best_pure_deviation": "respetar",
-          "current_payoff": 2.25,
-          "best_payoff": 3.5
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "administrador"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
+        },
+        {
+          "coalition": [
+            "gobierno",
+            "control"
+          ],
+          "baseline_payoffs": {
+            "gobierno": 2,
+            "administrador": 2,
+            "control": 3
+          },
+          "profiles_evaluated": 3,
+          "pareto_improving_deviation_count": 0,
+          "best_deviation": null
         }
       ]
     }
   ],
+  "sensitivity_analysis": {
+    "assumption_sensitive": true,
+    "method": "Comparación de backward induction y equilibrios puros entre configuraciones de payoff; no se preselecciona un equilibrio favorable.",
+    "variants": [
+      {
+        "variant": "level_A",
+        "backward_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "level_B",
+        "backward_payoffs": {
+          "gobierno": 8,
+          "administrador": 7,
+          "control": 2
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            8,
+            7,
+            2
+          ]
+        ]
+      },
+      {
+        "variant": "level_C",
+        "backward_payoffs": {
+          "gobierno": 10,
+          "administrador": 9,
+          "control": 3
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            10,
+            9,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "high_capture_benefit",
+        "backward_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_count": 3,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "variant": "compromised_oversight",
+        "backward_payoffs": {
+          "gobierno": 6,
+          "administrador": 5,
+          "control": 1
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            6,
+            5,
+            1
+          ]
+        ]
+      },
+      {
+        "variant": "strengthened_detection",
+        "backward_payoffs": {
+          "gobierno": 2,
+          "administrador": 2,
+          "control": 3
+        },
+        "equilibrium_count": 4,
+        "equilibrium_payoffs": [
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ],
+          [
+            2,
+            2,
+            3
+          ]
+        ]
+      }
+    ],
+    "configured_analyses": [
+      {
+        "id": "emergency_benefit",
+        "variants": [
+          "level_A",
+          "high_capture_benefit"
+        ],
+        "purpose": "Probar incentivo de usar emergencia para concentrar poder."
+      },
+      {
+        "id": "platform_dependency",
+        "variants": [
+          "level_A",
+          "compromised_oversight"
+        ],
+        "purpose": "Probar dependencia de una plataforma única."
+      },
+      {
+        "id": "independent_custody",
+        "variants": [
+          "level_A",
+          "strengthened_detection"
+        ],
+        "purpose": "Probar recuperación mediante custodia distribuida."
+      }
+    ]
+  },
+  "equilibria": 22,
+  "profiles_evaluated": 48,
+  "reform_controls_equilibrium": null,
+  "sensitivity_analyses": 3,
+  "dataset_refs": [
+    "EMP-WB-001",
+    "EMP-SECOP-001"
+  ],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": [
+    "monismo_de_ley",
+    "pluralismo_garantista",
+    "memoria_y_trazabilidad",
+    "recuperacion_independiente"
+  ],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "No modela operaciones reales de inteligencia ni infraestructura estatal.",
+    "Payoffs sintéticos con información perfecta y equilibrios puros.",
+    "Los datasets empíricos son contexto descriptivo, no calibración de payoffs."
   ]
 }

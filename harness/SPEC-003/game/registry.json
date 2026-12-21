@@ -48,6 +48,10 @@
     {
       "case_id": "MX-04",
       "path": "models/MX-04.json"
+    },
+    {
+      "case_id": "MX-05",
+      "path": "models/MX-05.json"
     }
   ]
 }

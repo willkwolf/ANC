@@ -1,108 +1,97 @@
 {
   "case_id": "MX-02",
+  "model_type": "extensive_form",
   "synthetic": true,
   "not_empirical": true,
-  "description": "Modelo sintético ilustrativo para MX-02; no representa preferencias reales.",
-  "players": [
-    "actor",
-    "opponent"
-  ],
-  "actions": [
-    [
-      "capturar",
-      "respetar"
-    ],
-    [
-      "cooperar",
-      "fiscalizar"
-    ]
-  ],
-  "payoffs": {
-    "baseline": {
-      "actor": [
-        [
-          5,
-          4
-        ],
-        [
-          2,
-          3
-        ]
-      ],
-      "opponent": [
-        [
-          1,
-          2
-        ],
-        [
-          3,
-          2
-        ]
+  "evidence_class": "SYN",
+  "description": "Coalición de élites, nombramientos y contratación opaca modelados como juego extensivo sintético.",
+  "players": ["coalicion", "fiscal", "proveedor"],
+  "root": "root",
+  "nodes": {
+    "root": {
+      "player": "coalicion",
+      "actions": [
+        {"action": "repartir_nombramientos", "next": "fiscal_response"},
+        {"action": "abstenerse", "next": "end_abstention"}
       ]
     },
-    "reform": {
-      "actor": [
-        [
-          2,
-          0
-        ],
-        [
-          3,
-          4
-        ]
-      ],
-      "opponent": [
-        [
-          2,
-          1
-        ],
-        [
-          2,
-          3
-        ]
+    "fiscal_response": {
+      "player": "fiscal",
+      "actions": [
+        {"action": "auditar", "next": "proveedor_response"},
+        {"action": "ocultar", "next": "end_opacity"}
+      ]
+    },
+    "proveedor_response": {
+      "player": "proveedor",
+      "actions": [
+        {"action": "proteger", "next": "end_recovered"},
+        {"action": "suspender", "next": "end_capture"}
       ]
     }
   },
-  "strategy_profiles": {
-    "capture": [
-      {
-        "type": "pure",
-        "action": "capturar"
-      },
-      {
-        "type": "pure",
-        "action": "cooperar"
-      }
-    ],
-    "controls": [
-      {
-        "type": "pure",
-        "action": "respetar"
-      },
-      {
-        "type": "pure",
-        "action": "fiscalizar"
-      }
-    ],
-    "mixed": [
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      },
-      {
-        "type": "mixed",
-        "probs": [
-          0.5,
-          0.5
-        ]
-      }
-    ]
+  "terminal_nodes": {
+    "end_abstention": {"payoffs": {"coalicion": 1, "fiscal": 3, "proveedor": 2}},
+    "end_opacity": {"payoffs": {"coalicion": 4, "fiscal": -2, "proveedor": 1}},
+    "end_recovered": {"payoffs": {"coalicion": 0, "fiscal": 4, "proveedor": 3}},
+    "end_capture": {"payoffs": {"coalicion": 7, "fiscal": -4, "proveedor": -3}}
   },
+  "payoff_variants": {
+    "level_A": {
+      "adversarial_level": "A — fallo aislado",
+      "description": "Fallo aislado de un operador.",
+      "overrides": {}
+    },
+    "level_B": {
+      "adversarial_level": "B — captura coordinada",
+      "description": "La coalición, la fiscalía y el proveedor coordinan la captura.",
+      "overrides": {
+        "end_opacity": {"fiscal": -6},
+        "end_capture": {"coalicion": 9, "fiscal": 2, "proveedor": 6}
+      }
+    },
+    "level_C": {
+      "adversarial_level": "C — compromiso sistémico",
+      "description": "La fiscalización y los registros compartidos quedan comprometidos.",
+      "overrides": {
+        "end_opacity": {"fiscal": -8},
+        "end_capture": {"coalicion": 11, "fiscal": 3, "proveedor": 4}
+      }
+    },
+    "high_capture_benefit": {
+      "adversarial_level": "sensibilidad",
+      "description": "Beneficio económico excepcional de la captura; la fiscalía sigue independiente.",
+      "overrides": {"end_capture": {"coalicion": 13, "proveedor": 9}}
+    },
+    "compromised_oversight": {
+      "adversarial_level": "sensibilidad",
+      "description": "La fiscalización y el proveedor pierden independencia material.",
+      "overrides": {
+        "end_recovered": {"fiscal": -3},
+        "end_capture": {"fiscal": 1, "proveedor": 4}
+      }
+    },
+    "strengthened_detection": {
+      "adversarial_level": "sensibilidad",
+      "description": "Evidencia independiente y acceso de control mejorados.",
+      "overrides": {
+        "end_recovered": {"coalicion": -2, "fiscal": 6},
+        "end_capture": {"coalicion": 0, "fiscal": 5, "proveedor": -5}
+      }
+    }
+  },
+  "sensitivity_analyses": [
+    {"id": "elite_benefit", "variants": ["level_A", "high_capture_benefit"], "purpose": "Probar sensibilidad a beneficios económicos de captura."},
+    {"id": "fiscal_independence", "variants": ["level_A", "compromised_oversight"], "purpose": "Probar captura del control de investigación."},
+    {"id": "independent_evidence", "variants": ["level_A", "strengthened_detection"], "purpose": "Probar recuperación mediante evidencia independiente."}
+  ],
+  "coalitions": [["coalicion", "proveedor"], ["coalicion", "fiscal"]],
+  "dataset_refs": ["EMP-SECOP-001", "EMP-VDEM-001"],
+  "calibration_status": "context_only_not_calibrated_synthetic_payoffs",
+  "design_principles": ["monismo_de_ley", "pluralismo_garantista", "memoria_y_trazabilidad"],
   "limitations": [
-    "Payoffs sintéticos ilustrativos; no estiman preferencias reales.",
-    "Modelo normal-forma de dos jugadores; no representa toda la complejidad institucional."
+    "No representa contratos, personas ni partidos reales; SECOP es solo contexto agregado.",
+    "Equilibrios puros con información perfecta; no hay modelo de información incompleta.",
+    "Los payoffs son supuestos sintéticos no calibrados empíricamente."
   ]
 }

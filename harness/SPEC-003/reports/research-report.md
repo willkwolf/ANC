@@ -3,11 +3,16 @@
 ## Resumen
 
 - Estado estructural: `valid`.
-- Casos indexados: 17.
+- Casos indexados: 18.
+- Casos preparados: 18.
 - Casos ejecutados: 0.
+- Casos pasados / fallidos / bloqueados: 0 / 0 / 0.
 - Experimentos pendientes: 5.
+- Datasets empíricos descriptivos ejecutados: 3.
+- Experimentos formales con microdatos completados: 0.
+- Replays históricos documentales ejecutados: 0.
 
-> Este informe presenta resultados estructurales. No contiene resultados empíricos ni causales porque los datasets y el motor de simulación no están versionados.
+> Este informe separa estructura, modelos sintéticos, snapshots empíricos descriptivos y fuentes documentales. Ninguna capa certifica por sí sola la ausencia de captura o demuestra causalidad.
 
 ## Pruebas del harness
 
@@ -30,21 +35,44 @@
 | MX-02 | composite_stress | Comprobar si la fiscalización se conserva cuando varios partidos participan en la captura. | not_executed | SPEC-CAP-OBS-001, SPEC-ANTI-TROJAN-001 |
 | MX-03 | composite_stress | Determinar si la seguridad nacional puede utilizarse para eliminar controles. | not_executed | SPEC-SEC-RES-001, SPEC-ANTI-TROJAN-001, EXC-RESILIENCE |
 | MX-04 | composite_stress | Evaluar la recuperación del Estado cuando los controles formales han sido comprometidos. | not_executed | SPEC-RES-001, SPEC-CAP-OBS-001, SPEC-ADM-RES-001 |
+| MX-05 | composite_stress | Evaluar si la arquitectura permite detectar y trazar una interferencia informativa hipotética sin atribuir culpabilidad a países o ideologías. | not_executed | SPEC-CAP-OBS-001, SPEC-DIG-RES-001, SPEC-RES-001 |
 
 ## Experimentos empíricos
 
 | Experimento | Estado | Datos | Resultado |
 |---|---|---|---|
-| EXP-01 | pending | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-02 | pending | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-03 | pending | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-04 | pending | Competencias representadas como máquina de estados. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-05 | pending | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | No ejecutado; faltan datasets y motor de simulación. |
+| EXP-01 | pending | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-02 | pending | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-03 | pending | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-04 | pending | Competencias representadas como máquina de estados. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-05 | pending | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+
+## Evidencia empírica descriptiva (capa separada)
+
+> Los snapshots EMP son reales pero descriptivos; no son experimentos causales ni calibran los payoffs.
+
+| Dataset | Filas | Métricas | Métricas no calculables | Estado |
+|---|---:|---:|---:|---|
+| EMP-SECOP-001 | 13 | 3 | 0 | DESCRIPTIVE_EXECUTED |
+| EMP-VDEM-001 | 305 | 3 | 0 | DESCRIPTIVE_EXECUTED |
+| EMP-WB-001 | 648 | 6 | 0 | DESCRIPTIVE_EXECUTED |
+
+[Informe empírico descriptivo](empirical/report.md).
+
+## Fuentes documentales y modelos sintéticos
+
+- Documentos históricos indexados: 5; replays ejecutados: 0.
+- Catálogo de datasets: `VALID`.
+- [Registro documental](historical/documentary-report.md).
+- [Catálogo reproducible](datasets/report.md).
+- [Informe sintético y modelos de juego](synthetic-report.md).
+
 
 ## Reproducción
 
 ```bash
-python3 -B harness/SPEC-003/scripts/run_all.py
-python3 -B harness/SPEC-003/scripts/build_report.py
+python3 -B harness/SPEC-003/scripts/run_research.py
+# Opcional: refresca snapshots reales y requiere red; puede cambiar hashes:
+python3 -B harness/SPEC-003/scripts/fetch_empirical.py
 python3 -B -m unittest discover -s tests -v
 ```
