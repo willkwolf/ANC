@@ -12,6 +12,11 @@ on:
       - "harness/SPEC-003/cases/**"
       - "harness/SPEC-003/data/inputs/synthetic/**"
       - "harness/SPEC-003/game/**"
+      - "harness/SPEC-004/scripts/**"
+      - "harness/SPEC-004/data/inputs/**"
+      - "harness/SPEC-004/manifest.json"
+      - "harness/SPEC-004/README.md"
+      - "specs/SPEC-004/**"
       - "requirements/**"
       - "tests/**"
 
@@ -35,12 +40,8 @@ jobs:
           python-version: "3.12"
       - name: Validar harness
         run: python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
-      - name: Preparar casos
-        run: python3 -B harness/SPEC-003/scripts/run_all.py
-      - name: Construir informe
-        run: python3 -B harness/SPEC-003/scripts/build_report.py
-      - name: Ejecutar pipeline sintético
-        run: python3 -B harness/SPEC-003/scripts/run_synthetic.py
+      - name: Ejecutar pipeline integral
+        run: python3 -B harness/SPEC-003/scripts/run_research.py
       - name: Ejecutar pruebas
         run: python3 -B -m unittest discover -s tests -v
       - name: Detect open PR
@@ -82,7 +83,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harness/SPEC-003/reports
+          git add harness/SPEC-003/reports harness/SPEC-004/reports
           if git diff --cached --quiet; then
             echo "No hay cambios en los reportes."
             exit 0

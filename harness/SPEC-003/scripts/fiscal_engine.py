@@ -139,7 +139,7 @@ def build_fiscal_markdown(report):
         "",
         f"- Adenda: `{report.get('addendum_id', 'no aplicable')}` versión `{report.get('addendum_version', 'no aplicable')}`.",
         f"- Estado: `{report['status']}`.",
-        f"- SPEC-004 formal ejecutado: {'sí' if report['formal_spec004_executed'] else 'no'}.",
+        f"- Validación formal SPEC-004: {'completada' if report['formal_spec004_executed'] else 'pendiente'}.",
         "",
         "> PASS_SYNTHETIC indica que el modelo declara los controles requeridos; no demuestra operación jurídica, resistencia real ni superación de SPEC-004.",
         "",

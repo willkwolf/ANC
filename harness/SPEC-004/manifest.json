@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "spec_id": "SPEC-004",
+  "version": "0.2.0",
+  "status": "PARTIAL",
+  "entrypoint": "scripts/run_spec004.py",
+  "inputs": [
+    "anc/inputs/propuesta-anc.md",
+    "anc/inputs/propuesta-anc.model.json",
+    "harness/SPEC-003/reports/anc/security-report.json",
+    "harness/SPEC-003/reports/anc/fiscal-report.json",
+    "harness/SPEC-004/data/inputs/empirical/manifest.json",
+    "harness/SPEC-004/data/inputs/sources/source-register.json",
+    "specs/SPEC-004/specification.md"
+  ],
+  "outputs": [
+    "reports/execution-certificate.json",
+    "reports/summary.json",
+    "reports/findings.json",
+    "reports/scenarios.json",
+    "reports/acceptance-matrix.json",
+    "reports/evidence-register.json",
+    "reports/traceability.json",
+    "reports/meta-tests.json",
+    "reports/machine-output.json",
+    "reports/report.md"
+  ],
+  "evidence_layers": ["SYN", "DOC", "HIS", "EMP", "MOD", "LEG", "INF"],
+  "universal_score": null,
+  "known_blockers": [
+    "G6: recuperación de la arquitectura real no demostrada",
+    "G7: revisión jurídica especializada pendiente"
+  ]
+}

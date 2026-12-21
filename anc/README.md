@@ -20,6 +20,8 @@
 
 ```bash
 python3 -B harness/SPEC-003/scripts/run_anc.py
+python3 -B harness/SPEC-004/scripts/run_spec004.py
+python3 -B harness/SPEC-003/scripts/run_research.py
 ```
 
 Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.json`, `security-report.md`, `fiscal-report.json`, `fiscal-report.md` y `summary.json`) y se consolidan en `harness/SPEC-003/reports/synthetic-report.md`.
@@ -30,4 +32,4 @@ El informe distingue **Input** (documento, modelo y modificaciones), **Process**
 
 ## Evaluación fiscal integrada
 
-El bloque `fiscal_architecture` del modelo define cinco criterios C1–C5, controles con estados `defined`, `partial` o `missing`, y ocho escenarios FIS-01 a FIS-08. `fiscal_engine.py` calcula estados `PASS_SYNTHETIC`, `PARTIAL` o `FAIL_SYNTHETIC` a partir de esos controles. `PASS_SYNTHETIC` no certifica operación jurídica ni resistencia real: `formal_spec004_executed` permanece en `false`, la revisión jurídica queda pendiente y la versión consolidada no se considera apta.
+El bloque `fiscal_architecture` del modelo define cinco criterios C1–C5, controles con estados `defined`, `partial` o `missing`, y ocho escenarios FIS-01 a FIS-08. `fiscal_engine.py` calcula estados `PASS_SYNTHETIC`, `PARTIAL` o `FAIL_SYNTHETIC` a partir de esos controles. `PASS_SYNTHETIC` no certifica operación jurídica ni resistencia real: `formal_spec004_executed` permanece en `false` como señal de que la validación formal sigue pendiente; el harness SPEC-004 sí ejecuta la capa sintética y publica su certificado en `harness/SPEC-004/reports/`.

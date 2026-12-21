@@ -85,7 +85,7 @@ class AncPipelineTests(unittest.TestCase):
         self.assertIn("Evaluación fiscal ANC-ARQ-004", synthetic_report)
         self.assertIn("Consistencia fiscal", synthetic_report)
         self.assertIn("FIS-08", synthetic_report)
-        self.assertIn("SPEC-004 formal ejecutado: no", synthetic_report)
+        self.assertIn("validación formal SPEC-004: pendiente", synthetic_report)
         research_report = (reports / "research-report.md").read_text(encoding="utf-8")
         self.assertIn("Evaluación ANC y fiscal sintética", research_report)
         self.assertIn("Consistencia fiscal", research_report)

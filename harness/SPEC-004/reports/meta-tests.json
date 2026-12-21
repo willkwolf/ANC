@@ -1,0 +1,110 @@
+[
+  {
+    "id": "META-01",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Inputs legibles y localizables."
+  },
+  {
+    "id": "META-02",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Hashes, filas y variables EMP validados."
+  },
+  {
+    "id": "META-03",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Registro documental válido."
+  },
+  {
+    "id": "META-04",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "SECOP sin campos sensibles."
+  },
+  {
+    "id": "META-05",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Missing de Banco Mundial consistente."
+  },
+  {
+    "id": "META-06",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Clases de evidencia válidas."
+  },
+  {
+    "id": "META-07",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Contadores consistentes."
+  },
+  {
+    "id": "META-08",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Contadores contradictorios rechazados."
+  },
+  {
+    "id": "META-09",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Inventario MX/FIS/REC completo."
+  },
+  {
+    "id": "META-10",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Todos los runs declaran supuestos."
+  },
+  {
+    "id": "META-11",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "FIS-01 a FIS-08 presentes."
+  },
+  {
+    "id": "META-12",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Variantes A/B/C presentes en MX."
+  },
+  {
+    "id": "META-13",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "REC-01 independiente presente."
+  },
+  {
+    "id": "META-14",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "No hay puntuación universal."
+  },
+  {
+    "id": "META-15",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Hallazgos con fuentes."
+  },
+  {
+    "id": "META-16",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Opciones legítimas no son defectos activos."
+  },
+  {
+    "id": "META-17",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Cinco criterios y ocho FIS cubiertos."
+  },
+  {
+    "id": "META-18",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Matriz C1–C5 distingue estado sintético y formal pendiente."
+  }
+]

@@ -17,6 +17,13 @@ def load_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def optional_json(path):
+    try:
+        return load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def unique(values):
     return list(dict.fromkeys(values))
 
@@ -83,24 +90,33 @@ def main():
     except (OSError, json.JSONDecodeError) as error:
         print(f"Error de lectura del detalle fiscal: {error}", file=sys.stderr)
         return 1
+    spec004_root = HARNESS_ROOT.parent / "SPEC-004"
+    spec004 = optional_json(spec004_root / "reports" / "summary.json")
+    spec004_limitations = [
+        limitation
+        for group in spec004.get("limitations_by_layer", {}).values()
+        for limitation in group
+    ]
     limitations = unique(
         historical.get("limitations", [])
         + games.get("limitations", [])
         + experiments.get("limitations", [])
         + anc.get("limitations", [])
+        + spec004_limitations
     )
     errors = unique(
         historical.get("errors", [])
         + games.get("errors", [])
         + experiments.get("errors", [])
         + anc.get("errors", [])
+        + spec004.get("errors", [])
         + pipeline_errors
     )
 
     lines = [
         "# Informe sintético SPEC-003",
         "",
-        "> ADVERTENCIA: todos los datasets, replays, modelos de juego y evaluaciones ANC de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.",
+        "> ADVERTENCIA: los datasets, replays, modelos de juego y evaluaciones ANC de SPEC-003 son sintéticos. SPEC-004 incorpora snapshots EMP descriptivos y escenarios SYN; ningún resultado demuestra causalidad, calibración empírica o validación jurídica.",
         "",
         "## Resumen estructural",
         "",
@@ -192,7 +208,7 @@ def main():
             "",
             "> Esta evaluación distingue controles declarados de validación formal. No equivale a SPEC-004 ni demuestra resistencia real.",
             "",
-            f"- Estado: `{fiscal_detail.get('status')}`; SPEC-004 formal ejecutado: {'sí' if fiscal_detail.get('formal_spec004_executed') else 'no'}.",
+            f"- Estado: `{fiscal_detail.get('status')}`; validación formal SPEC-004: {'completada' if fiscal_detail.get('formal_spec004_executed') else 'pendiente'}.",
             "",
             "| Criterio | Estado sintético | Controles parciales | Controles faltantes |",
             "|---|---|---|---|",
@@ -211,6 +227,29 @@ def main():
             lines.append(f"| {item['id']} | {item['status']} | {cell(item['vulnerability'])} | {cell(item['safeguard'])} |")
         lines.extend(["", "[Informe fiscal detallado](anc/fiscal-report.md).", ""])
 
+    if spec004:
+        lines.extend([
+            "",
+            "## Validación SPEC-004 — evidencia y escenarios",
+            "",
+            f"- Estado: `{spec004.get('status')}`; meta-tests: {spec004.get('meta_tests_passed', 0)}/{spec004.get('meta_tests_total', 0)}.",
+            "- Los snapshots EMP son descriptivos; los escenarios SYN no calibran payoffs ni demuestran causalidad.",
+            "- [Informe SPEC-004](../../SPEC-004/reports/report.md) y [salida máquina](../../SPEC-004/reports/machine-output.json).",
+            "",
+            "| Gate | Estado | Salida |",
+            "|---|---|---|",
+        ])
+        for gate in spec004.get("gates", []):
+            lines.append(f"| {gate['gate']} | {gate['status']} | {cell(gate.get('output', ''))} |")
+        lines.extend([
+            "",
+            "| Criterio | Estado sintético | Estado formal | Distinción operativa |",
+            "|---|---|---|---|",
+        ])
+        for item in spec004.get("acceptance_matrix", []):
+            lines.append(f"| {item['id']} — {cell(item['name'])} | {item['synthetic_status']} | {item['formal_status']} | {cell(item['operational_distinction'])} |")
+        lines.append("")
+
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)
     lines.extend(["", "## Errores de ejecución", ""])
@@ -225,6 +264,7 @@ def main():
         "",
         "```bash",
         "python3 -B harness/SPEC-003/scripts/run_synthetic.py",
+        "python3 -B harness/SPEC-003/scripts/run_research.py",
         "python3 -B -m unittest discover -s tests -v",
         "```",
         "",
@@ -242,6 +282,7 @@ def main():
         "anc": anc,
         "anc_report": anc_detail,
         "fiscal_report": fiscal_detail,
+        "spec004": spec004,
         "limitations": limitations,
         "errors": errors,
     }

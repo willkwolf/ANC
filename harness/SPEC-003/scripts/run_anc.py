@@ -377,7 +377,7 @@ def build_markdown(report):
         "",
         f"- Documento: `{report['document_id']}`.",
         f"- Input: `{report.get('input', {}).get('source_document', 'propuesta-anc.md')}`.",
-        f"- Evaluación fiscal ANC-ARQ-004: [informe sintético](fiscal-report.md); SPEC-004 formal {'ejecutado' if report['fiscal_assessment']['formal_spec004_executed'] else 'no ejecutado'}.",
+        f"- Evaluación fiscal ANC-ARQ-004: [informe sintético](fiscal-report.md); validación formal SPEC-004 {'completada' if report['fiscal_assessment']['formal_spec004_executed'] else 'pendiente'}.",
         f"- Tipo de insumo: {'sintético' if report['synthetic'] else 'documento de revisión'}.",
         f"- Estado: {status_labels.get(report['status'], report['status'])}.",
         "",

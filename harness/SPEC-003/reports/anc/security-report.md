@@ -2,7 +2,7 @@
 
 - Documento: `ANC-ANTEPROYECTO-002`.
 - Input: `propuesta-anc.md`.
-- Evaluación fiscal ANC-ARQ-004: [informe sintético](fiscal-report.md); SPEC-004 formal no ejecutado.
+- Evaluación fiscal ANC-ARQ-004: [informe sintético](fiscal-report.md); validación formal SPEC-004 pendiente.
 - Tipo de insumo: sintético.
 - Estado: Fallas detectadas.
 

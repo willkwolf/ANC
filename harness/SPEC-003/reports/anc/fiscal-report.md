@@ -2,7 +2,7 @@
 
 - Adenda: `ANC-ARQ-004` versión `0.4`.
 - Estado: `PARTIAL`.
-- SPEC-004 formal ejecutado: no.
+- Validación formal SPEC-004: pendiente.
 
 > PASS_SYNTHETIC indica que el modelo declara los controles requeridos; no demuestra operación jurídica, resistencia real ni superación de SPEC-004.
 

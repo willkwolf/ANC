@@ -48,7 +48,7 @@ class FiscalEngineTests(unittest.TestCase):
         self.assertEqual("ANC-ANTEPROYECTO-002", self.model["document_id"])
         self.assertEqual("ANC-ARQ-004", self.model["integrated_addendum"]["id"])
         manifest = json.loads((ROOT / "harness" / "SPEC-003" / "manifest.json").read_text(encoding="utf-8"))
-        self.assertEqual("0.6.1", manifest["version"])
+        self.assertEqual("0.7.0", manifest["version"])
         self.assertEqual("0.2", manifest["anc"]["proposal_version"])
         self.assertFalse(manifest["anc"]["formal_spec004_executed"])
 

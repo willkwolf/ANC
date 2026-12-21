@@ -18,7 +18,9 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── specs/
 │   ├── SPEC-002/
 │   │   └── specification.md
-│   └── SPEC-003/
+│   ├── SPEC-003/
+│   │   └── specification.md
+│   └── SPEC-004/
 │       └── specification.md
 ├── requirements/
 │   ├── README.md
@@ -32,35 +34,44 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       ├── propuesta-anc-v0.1.md
 │       └── propuesta-anc-v0.1.model.json
 ├── harness/
-│   └── SPEC-003/
-│       ├── README.md
+│   ├── SPEC-003/
+│   │   ├── README.md
+│   │   ├── manifest.json
+│   │   ├── cases/
+│   │   │   ├── historical/
+│   │   │   ├── adversarial/
+│   │   │   └── composite/
+│   │   ├── data/
+│   │   │   ├── inputs/
+│   │   │   │   └── synthetic/
+│   │   │   └── evidence/
+│   │   ├── game/
+│   │   │   ├── registry.json
+│   │   │   └── models/
+│   │   ├── scripts/
+│   │   │   ├── validate_harness.py
+│   │   │   ├── run_case.py
+│   │   │   ├── run_all.py
+│   │   │   ├── build_report.py
+│   │   │   ├── generate_synthetic.py
+│   │   │   ├── run_historical.py
+│   │   │   ├── run_games.py
+│   │   │   ├── run_experiments.py
+│   │   │   ├── run_anc.py
+│   │   │   ├── fiscal_engine.py
+│   │   │   ├── run_synthetic.py
+│   │   │   ├── run_research.py
+│   │   │   └── build_synthetic_report.py
+│   │   └── reports/
+│   │       └── anc/
+│   └── SPEC-004/
 │       ├── manifest.json
-│       ├── cases/
-│       │   ├── historical/
-│       │   ├── adversarial/
-│       │   └── composite/
-│       ├── data/
-│       │   ├── inputs/
-│       │   │   └── synthetic/
-│       │   └── evidence/
-│       ├── game/
-│       │   ├── registry.json
-│       │   └── models/
+│       ├── data/inputs/
 │       ├── scripts/
-│       │   ├── validate_harness.py
-│       │   ├── run_case.py
-│       │   ├── run_all.py
-│       │   ├── build_report.py
-│       │   ├── generate_synthetic.py
-│       │   ├── run_historical.py
-│       │   ├── run_games.py
-│       │   ├── run_experiments.py
-│       │   ├── run_anc.py
-│       │   ├── fiscal_engine.py
-│       │   ├── run_synthetic.py
-│       │   └── build_synthetic_report.py
+│       │   ├── fetch_datasets.py
+│       │   ├── spec004_engine.py
+│       │   └── run_spec004.py
 │       └── reports/
-│           └── anc/
 ├── skills/
 │   ├── README.md
 │   └── <skill-id>/
@@ -75,7 +86,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
-- `harness/`: indexa y contiene los casos, datos, scripts y reportes.
+- `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003 y SPEC-004.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
@@ -87,8 +98,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 3. Cada caso contiene entrada, supuestos, eventos, resultados esperados, evidencia y criterios.
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
-6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. `run_anc.py` lee la propuesta v0.2 y su modelo lateral, aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; no ejecuta SPEC-004 formal.
+6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`; SPEC-004 añade snapshots EMP descriptivos y escenarios SYN/FIS/REC sin afirmaciones causales.
+7. `run_anc.py` lee la propuesta v0.2 y su modelo lateral, aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5 y los bloqueos G6/G7 sin marcar validación formal.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
@@ -126,7 +137,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 4. Identificar la fuente canónica de la tarea.
 5. Ejecutar el validador antes de cambiar.
 6. Hacer el cambio mínimo y actualizar índice, documentación o evidencia cuando corresponda.
-7. Ejecutar el pipeline (`run_all.py` y `build_report.py`) y los tests.
+7. Ejecutar el pipeline integral (`run_research.py`) y los tests.
 8. Revisar diff y entregar según la sesión.
 
 ## Brechas conocidas
@@ -135,6 +146,6 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
-- La integración ANC-ARQ-004 está en v0.2; SPEC-004 formal, la revisión jurídica de concordancias y la evidencia empírica siguen pendientes.
+- La integración ANC-ARQ-004 está en v0.2; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.

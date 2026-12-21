@@ -1,0 +1,197 @@
+{
+  "spec_id": "SPEC-004",
+  "harness_version": "0.2.0",
+  "status": "PARTIAL",
+  "input_documents": [
+    {
+      "path": "anc/inputs/propuesta-anc.md",
+      "sha256": "3108aa0ef932baeccf36ba2075525fcbb23d0f15e9a6c561afc38a01acee6f00"
+    },
+    {
+      "path": "anc/inputs/propuesta-anc.model.json",
+      "sha256": "f6eeba0c47f350d47b4b4bb2924f381722dec1252a44330f8e711cf2df941168"
+    },
+    {
+      "path": "harness/SPEC-003/reports/anc/security-report.json",
+      "sha256": "4af16163c73389872395a18679fb8df3121d482d31df2fc9c2b65b9749e5a45a"
+    },
+    {
+      "path": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "sha256": "77b146cf9fcdcd740faff6ff89e8d137cb57f56fa0167262e6446854bd44880f"
+    },
+    {
+      "path": "harness/SPEC-003/manifest.json",
+      "sha256": "c88483f6225e91cdba5f39879f5a5bdac031b7bd78ed306de8971dfc9d28d6ed"
+    },
+    {
+      "path": "harness/SPEC-003/reports/validation-latest.json",
+      "sha256": "78ab43a8a0fac1db2f6a5df33df6da9a33f6629c26eda95c69478eaea5d6842c"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/empirical/manifest.json",
+      "sha256": "79a3e7e37d91c4808258d82697d752644736e9b9acc66175a7cdffc30aa23e4a"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/sources/source-register.json",
+      "sha256": "ee15c6f080353988b16bf467fc69ad070c71f2e267c767bbee82c854f4dfccba"
+    },
+    {
+      "path": "specs/SPEC-004/specification.md",
+      "sha256": "d8230f89740fe3df5118921cf20b7ba0860b670a4f163572eca26b1ea7d5f25f"
+    }
+  ],
+  "dataset_versions": {
+    "empirical": [
+      "EMP-WB-FISCAL-001",
+      "EMP-SECOP-001"
+    ],
+    "synthetic": "SPEC-003 synthetic fixtures and SPEC-004 deterministic scenarios",
+    "legal": "source register; specialized review pending"
+  },
+  "execution_timestamp": "2026-12-21T23:26:26.068717+00:00",
+  "counters": {
+    "cases_indexed": 13,
+    "cases_prepared": 13,
+    "cases_executed": 13,
+    "cases_passed": 3,
+    "cases_failed": 10,
+    "cases_blocked": 0,
+    "cases_skipped": 0,
+    "cases_invalidated_missing_evidence": 0,
+    "experiments_executed": 5,
+    "empirical_experiments_completed": 0,
+    "scenario_runs_executed": 30,
+    "historical_replays_executed": 0,
+    "empirical_datasets_descriptivos": 2
+  },
+  "errors": [],
+  "warnings": [
+    "G6 remains BLOCKED because independent recovery of the real architecture is not demonstrated.",
+    "G7 remains BLOCKED pending specialized legal review.",
+    "EMP datasets are descriptive only; no causal or calibrated inference is claimed."
+  ],
+  "execution_layers": {
+    "structural": {
+      "status": "PREPARED",
+      "cases_indexed": 13
+    },
+    "synthetic": {
+      "status": "EXECUTED",
+      "scenario_runs": 30
+    },
+    "empirical_descriptive": {
+      "status": "EXECUTED",
+      "datasets": 2,
+      "formal_experiments": 0
+    },
+    "historical": {
+      "status": "SYNTHETIC_REPLAY_ONLY",
+      "replays_executed": 0
+    },
+    "legal": {
+      "status": "PENDING"
+    }
+  },
+  "limitations_by_layer": {
+    "SYN": [
+      "Scenarios and payoffs are synthetic; no empirical institutional performance is claimed."
+    ],
+    "EMP": [
+      "Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.",
+      "La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.",
+      "Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.",
+      "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+      "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+      "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+      "Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.",
+      "La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.",
+      "OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada."
+    ],
+    "DOC_LEG": [
+      "Full legal review and some official downloads remain pending."
+    ],
+    "INF": [
+      "Inferences are hypotheses and are not observations."
+    ]
+  },
+  "gates": [
+    {
+      "gate": "G0",
+      "stage": "Ingesta y parsing",
+      "status": "PASS",
+      "output": "Mapa de documentos, hashes y versiones."
+    },
+    {
+      "gate": "G1",
+      "stage": "Normalización de requisitos",
+      "status": "PASS",
+      "output": "Requisitos clasificados con trazabilidad de fuente."
+    },
+    {
+      "gate": "G2",
+      "stage": "Análisis de dependencias constitucionales",
+      "status": "PASS",
+      "output": "Ciclos: 0."
+    },
+    {
+      "gate": "G3",
+      "stage": "Modelado de amenazas",
+      "status": "PASS",
+      "output": "Inventario de escenarios MX, FIS y REC."
+    },
+    {
+      "gate": "G4",
+      "stage": "Validación histórica y empírica",
+      "status": "PASS",
+      "output": "Registro EMP reproducible y descriptivo; validación causal y con microdatos pendiente.",
+      "scope": "DESCRIPTIVE_ONLY",
+      "limitations": [
+        "Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.",
+        "La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.",
+        "Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.",
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+        "Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.",
+        "La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.",
+        "OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada."
+      ]
+    },
+    {
+      "gate": "G5",
+      "stage": "Simulaciones y pruebas de estrés",
+      "status": "PASS",
+      "output": "30 ejecuciones sintéticas de escenarios con supuestos y registros.",
+      "scope": "SYN",
+      "limitations": [
+        "Sin calibración de payoffs ni validación formal FIS."
+      ]
+    },
+    {
+      "gate": "G6",
+      "stage": "Análisis de recuperación",
+      "status": "BLOCKED",
+      "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.",
+      "scope": "SYN",
+      "limitations": [
+        "Falta evidencia de recuperación de la arquitectura real."
+      ]
+    },
+    {
+      "gate": "G7",
+      "stage": "Validación de hallazgos",
+      "status": "BLOCKED",
+      "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica.",
+      "scope": "MOD/DOC",
+      "limitations": [
+        "No se afirma verificación jurídica especializada."
+      ]
+    },
+    {
+      "gate": "G8",
+      "stage": "Generación de reportes",
+      "status": "PASS",
+      "output": "Reportes humano y máquina generados con hallazgos consistentes."
+    }
+  ]
+}

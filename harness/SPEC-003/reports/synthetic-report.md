@@ -1,6 +1,6 @@
 # Informe sintético SPEC-003
 
-> ADVERTENCIA: todos los datasets, replays, modelos de juego y evaluaciones ANC de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.
+> ADVERTENCIA: los datasets, replays, modelos de juego y evaluaciones ANC de SPEC-003 son sintéticos. SPEC-004 incorpora snapshots EMP descriptivos y escenarios SYN; ningún resultado demuestra causalidad, calibración empírica o validación jurídica.
 
 ## Resumen estructural
 
@@ -150,7 +150,7 @@
 
 > Esta evaluación distingue controles declarados de validación formal. No equivale a SPEC-004 ni demuestra resistencia real.
 
-- Estado: `PARTIAL`; SPEC-004 formal ejecutado: no.
+- Estado: `PARTIAL`; validación formal SPEC-004: pendiente.
 
 | Criterio | Estado sintético | Controles parciales | Controles faltantes |
 |---|---|---|---|
@@ -172,6 +172,33 @@
 | FIS-08 | PARTIAL | La protección del mantenimiento está parcial. | Costo de ciclo de vida y protección presupuestaria del mantenimiento. |
 
 [Informe fiscal detallado](anc/fiscal-report.md).
+
+
+## Validación SPEC-004 — evidencia y escenarios
+
+- Estado: `PARTIAL`; meta-tests: 18/18.
+- Los snapshots EMP son descriptivos; los escenarios SYN no calibran payoffs ni demuestran causalidad.
+- [Informe SPEC-004](../../SPEC-004/reports/report.md) y [salida máquina](../../SPEC-004/reports/machine-output.json).
+
+| Gate | Estado | Salida |
+|---|---|---|
+| G0 | PASS | Mapa de documentos, hashes y versiones. |
+| G1 | PASS | Requisitos clasificados con trazabilidad de fuente. |
+| G2 | PASS | Ciclos: 0. |
+| G3 | PASS | Inventario de escenarios MX, FIS y REC. |
+| G4 | PASS | Registro EMP reproducible y descriptivo; validación causal y con microdatos pendiente. |
+| G5 | PASS | 30 ejecuciones sintéticas de escenarios con supuestos y registros. |
+| G6 | BLOCKED | REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada. |
+| G7 | BLOCKED | Revisión jurídica especializada pendiente; no se afirma validación jurídica. |
+| G8 | PASS | Reportes humano y máquina generados con hallazgos consistentes. |
+
+| Criterio | Estado sintético | Estado formal | Distinción operativa |
+|---|---|---|---|
+| C1 — Consistencia fiscal | PARTIAL | PENDING | Gasto corriente permanente, conservación/mantenimiento, inversión bruta, formación de capital neto y obligaciones contingentes se evalúan por separado. |
+| C2 — Consistencia institucional | PASS_SYNTHETIC | PENDING | Hacienda administra finanzas; Planeación formula estrategia; el Gobierno arbitra y responde políticamente; la autoridad fiscal independiente evalúa sin formular presupuesto. |
+| C3 — Consistencia social | PARTIAL | PENDING | Capacidades habilitantes y derechos se protegen con evaluación distributiva, territorial e intergeneracional; las excepciones tienen límites y retorno. |
+| C4 — Consistencia territorial | PARTIAL | PENDING | Competencias, recursos, capacidades de ejecución y estabilización territorial se relacionan sin desconocer el régimen constitucional vigente. |
+| C5 — Resistencia adversarial | PARTIAL | PENDING | FIS-01 a FIS-08 registran escenario, secuencia, vulnerabilidad, consecuencia, salvaguardia y evidencia; la superación formal sigue pendiente. |
 
 
 ## Limitaciones acumuladas
@@ -200,6 +227,18 @@
 - PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.
 - La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.
 - No se ejecutaron microdatos, backtesting fiscal ni validación adversarial formal.
+- Scenarios and payoffs are synthetic; no empirical institutional performance is claimed.
+- Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.
+- La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.
+- Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.
+- Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.
+- La agregación no reconstruye redes de beneficiarios ni conflictos de interés.
+- Los valores faltantes se excluyen del promedio y se contabilizan por separado.
+- Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.
+- La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.
+- OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada.
+- Full legal review and some official downloads remain pending.
+- Inferences are hypotheses and are not observations.
 
 ## Errores de ejecución
 
@@ -209,5 +248,6 @@ No se registraron errores de ejecución.
 
 ```bash
 python3 -B harness/SPEC-003/scripts/run_synthetic.py
+python3 -B harness/SPEC-003/scripts/run_research.py
 python3 -B -m unittest discover -s tests -v
 ```

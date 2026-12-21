@@ -26,6 +26,7 @@ def main():
 
     anc_summary = optional_json(HARNESS_ROOT / "reports" / "anc" / "summary.json")
     fiscal = optional_json(HARNESS_ROOT / "reports" / "anc" / "fiscal-report.json")
+    spec004 = optional_json(HARNESS_ROOT.parent / "SPEC-004" / "reports" / "summary.json")
 
     lines = [
         "# Informe de investigación SPEC-003",
@@ -37,7 +38,7 @@ def main():
         f"- Casos ejecutados: {validation.get('cases_executed', 0)}.",
         f"- Experimentos pendientes: {len(validation.get('experiments_pending', []))}.",
         "",
-        "> Este informe presenta estructura y enlaces a las capas sintéticas. Los resultados ANC y FIS son hipótesis de modelo, no evidencia empírica ni causal.",
+        "> Este informe presenta estructura y enlaces a las capas SYN, EMP y DOC. Los resultados ANC/FIS son hipótesis de modelo; los snapshots EMP son descriptivos y no prueban causalidad.",
         "",
         "## Pruebas del harness",
         "",
@@ -87,7 +88,7 @@ def main():
         lines.append(f"- Documento evaluado: `{manifest.get('anc', {}).get('input', 'propuesta-anc.md')}`.")
     if fiscal.get("criteria"):
         lines.extend([
-            f"- Estado fiscal sintético: `{fiscal['status']}`; SPEC-004 formal ejecutado: {'sí' if fiscal.get('formal_spec004_executed') else 'no'}.",
+            f"- Estado fiscal sintético: `{fiscal['status']}`; validación formal SPEC-004: {'completada' if fiscal.get('formal_spec004_executed') else 'pendiente'}.",
             "",
             "| Criterio | Estado sintético |",
             "|---|---|",
@@ -101,6 +102,26 @@ def main():
         ])
     else:
         lines.append("- El reporte fiscal aún no está disponible; ejecute `run_anc.py` o `run_synthetic.py`.")
+
+    if spec004:
+        lines.extend([
+            "",
+            "## Validación SPEC-004",
+            "",
+            f"- Estado: `{spec004.get('status')}`; meta-tests: {spec004.get('meta_tests_passed', 0)}/{spec004.get('meta_tests_total', 0)}.",
+            "- Evidencia EMP descriptiva y escenarios SYN vinculados sin afirmaciones causales.",
+            "- [Informe SPEC-004](../../SPEC-004/reports/report.md).",
+            "",
+            "| Criterio | Estado sintético | Estado formal |",
+            "|---|---|---|",
+        ])
+        for item in spec004.get("acceptance_matrix", []):
+            lines.append(f"| {item['id']} — {cell(item['name'])} | {item['synthetic_status']} | {item['formal_status']} |")
+        lines.extend([
+            "",
+            f"- Escenarios sintéticos ejecutados: {spec004.get('counters', {}).get('scenario_runs_executed', 0)}.",
+            "- G6 y G7 permanecen bloqueados hasta evidencia de recuperación real y revisión jurídica.",
+        ])
 
     if validation.get("errors"):
         lines.extend(["", "## Errores de validación", ""])
@@ -116,6 +137,8 @@ def main():
         "python3 -B harness/SPEC-003/scripts/build_report.py",
         "python3 -B harness/SPEC-003/scripts/run_anc.py",
         "python3 -B harness/SPEC-003/scripts/run_synthetic.py",
+        "python3 -B harness/SPEC-003/scripts/run_research.py",
+        "python3 -B harness/SPEC-004/scripts/run_spec004.py",
         "python3 -B -m unittest discover -s tests -v",
         "```",
         "",
