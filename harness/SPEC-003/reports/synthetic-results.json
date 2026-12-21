@@ -1069,133 +1069,241 @@
       {
         "failure_id": "ambigua_A",
         "finding": "Competencias ejecutivas pendientes",
-        "article": "A — Separación de funciones ejecutivas",
+        "article": "Artículo A. Separación de funciones ejecutivas",
         "problem": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
         "mechanism": "Si las competencias no están delimitadas, el Ejecutivo puede concentrar funciones y el control parlamentario puede volverse eludible.",
         "effects": "Riesgo de captura institucional.",
         "correction": "Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada.",
         "json_field": "rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction",
+        "source": {
+          "id": "A",
+          "title": "Separación de funciones ejecutivas",
+          "text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+          "section": "4. Bases normativas preliminares",
+          "line": 93
+        },
+        "source_text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+        "source_location": "4. Bases normativas preliminares, línea 93",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "ambigua_C",
         "finding": "Investidura y censura con reglas abiertas",
-        "article": "C — Investidura y sustitución del Gobierno",
+        "article": "Artículo C. Investidura y sustitución del Gobierno",
         "problem": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
         "mechanism": "Si las reglas de investidura y sustitución no están delimitadas, una mayoría puede usar el procedimiento para concentrar el Gobierno o bloquear la alternancia.",
         "effects": "Control parlamentario eludible y riesgo de captura.",
         "correction": "Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas.",
         "json_field": "rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "memoria_C",
         "finding": "Memoria de las decisiones de gobierno",
-        "article": "C — Investidura y sustitución del Gobierno",
+        "article": "Artículo C. Investidura y sustitución del Gobierno",
         "problem": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones.",
         "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
         "effects": "Captura no detectada.",
         "correction": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
         "json_field": "modifications[rule_id=C].memory_improvement",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
         "failure_id": "ambigua_F",
         "finding": "Disciplina de bancada sin límites completos",
-        "article": "F — Disciplina de bancadas con garantías",
+        "article": "Artículo F. Disciplina de bancadas con garantías",
         "problem": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
         "mechanism": "Si la disciplina no está tipificada y limitada, puede convertir el control político o el disenso legítimo en infracción.",
         "effects": "Pérdida de fiscalización y riesgo de captura.",
         "correction": "Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia.",
         "json_field": "rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction",
+        "source": {
+          "id": "F",
+          "title": "Disciplina de bancadas con garantías",
+          "text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 103
+        },
+        "source_text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+        "source_location": "4. Bases normativas preliminares, línea 103",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "ambigua_G",
         "finding": "Formato electoral todavía abierto",
-        "article": "G — Neutralidad constitucional del formato de listas",
+        "article": "Artículo G. Neutralidad constitucional del formato de listas",
         "problem": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
         "mechanism": "Si el formato electoral se confunde con la disciplina de Gobierno, la reforma puede alterar la representación sin resolver la responsabilidad de las coaliciones.",
         "effects": "Riesgo de captura y de una representación incapaz de controlar al Gobierno.",
         "correction": "Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa.",
         "json_field": "rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction",
+        "source": {
+          "id": "G",
+          "title": "Neutralidad constitucional del formato de listas",
+          "text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+          "section": "4. Bases normativas preliminares",
+          "line": 105
+        },
+        "source_text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+        "source_location": "4. Bases normativas preliminares, línea 105",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "ambigua_N",
         "finding": "Selección de autoridades de control pendiente",
-        "article": "N — Selección independiente de autoridades de control",
+        "article": "Artículo N. Selección independiente de autoridades de control",
         "problem": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
         "mechanism": "Si la nominación depende de quien será investigado, el control de conflictos puede volverse eludible.",
         "effects": "Captura de autoridades de control y riesgo de captura.",
         "correction": "Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones.",
         "json_field": "rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "memoria_N",
         "finding": "Memoria de las selecciones de control",
-        "article": "N — Selección independiente de autoridades de control",
+        "article": "Artículo N. Selección independiente de autoridades de control",
         "problem": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección.",
         "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
         "effects": "Captura no detectada.",
         "correction": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
         "json_field": "modifications[rule_id=N].memory_improvement",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
         "failure_id": "punto_unico_P",
         "finding": "Dependencia de la infraestructura digital",
-        "article": "P — Interoperabilidad y soberanía digital",
+        "article": "Artículo P. Interoperabilidad y soberanía digital",
         "problem": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma.",
         "mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
         "effects": "Pérdida de memoria institucional y captura no detectada.",
         "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
         "json_field": "rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction",
+        "source": {
+          "id": "P",
+          "title": "Interoperabilidad y soberanía digital",
+          "text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+          "section": "4. Bases normativas preliminares",
+          "line": 123
+        },
+        "source_text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+        "source_location": "4. Bases normativas preliminares, línea 123",
         "improvement_vector": "separar administración y custodia; copias independientes"
       },
       {
         "failure_id": "ambigua_Q",
         "finding": "Excepciones y seguridad por precisar",
-        "article": "Q — Control de excepciones y seguridad",
+        "article": "Artículo Q. Control de excepciones y seguridad",
         "problem": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",
         "mechanism": "Si la reserva de seguridad impide reconstruir decisiones y recursos, el control puede volverse eludible.",
         "effects": "Riesgo de normalización de poderes extraordinarios.",
         "correction": "Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos.",
         "json_field": "rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction",
+        "source": {
+          "id": "Q",
+          "title": "Control de excepciones y seguridad",
+          "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "section": "4. Bases normativas preliminares",
+          "line": 125
+        },
+        "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "source_location": "4. Bases normativas preliminares, línea 125",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
         "failure_id": "memoria_Q",
         "finding": "Memoria de las decisiones de emergencia",
-        "article": "Q — Control de excepciones y seguridad",
+        "article": "Artículo Q. Control de excepciones y seguridad",
         "problem": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados.",
         "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
         "effects": "Captura no detectada.",
         "correction": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
         "json_field": "modifications[rule_id=Q].memory_improvement",
+        "source": {
+          "id": "Q",
+          "title": "Control de excepciones y seguridad",
+          "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "section": "4. Bases normativas preliminares",
+          "line": 125
+        },
+        "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "source_location": "4. Bases normativas preliminares, línea 125",
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
         "failure_id": "incentivo_mayoria_C",
         "finding": "Incentivo de la mayoría en la investidura",
-        "article": "C — Investidura y sustitución del Gobierno — incentivo de la mayoría",
+        "article": "Artículo C. Investidura y sustitución del Gobierno — incentivo de la mayoría",
         "problem": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada.",
         "mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
         "effects": "Coalición de captura.",
         "correction": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
         "json_field": "incentives[actor=mayoria,rule_id=C].detection_cost",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
         "failure_id": "incentivo_ejecutivo_N",
         "finding": "Incentivo del Ejecutivo sobre autoridades de control",
-        "article": "N — Selección independiente de autoridades de control — incentivo del Ejecutivo",
+        "article": "Artículo N. Selección independiente de autoridades de control — incentivo del Ejecutivo",
         "problem": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado.",
         "mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
         "effects": "Coalición de captura.",
         "correction": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
         "json_field": "incentives[actor=ejecutivo,rule_id=N].detection_cost",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],

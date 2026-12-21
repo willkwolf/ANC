@@ -52,6 +52,40 @@ def load_proposal(path):
     return proposal
 
 
+def extract_source_blocks(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    blocks = {}
+    section = ""
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if line.startswith("## "):
+            section = line[3:].strip()
+        match = re.match(r"^Artículo\s+([A-Z])\.\s+(.+)$", line)
+        if not match:
+            index += 1
+            continue
+        article_id = match.group(1)
+        block_lines = [line]
+        end = index + 1
+        while end < len(lines):
+            next_line = lines[end]
+            if not next_line.strip() or next_line.startswith("## ") or re.match(r"^Artículo\s+[A-Z]\.", next_line):
+                break
+            block_lines.append(next_line)
+            end += 1
+        title = match.group(2).split(". ", 1)[0].rstrip(".")
+        blocks[article_id] = {
+            "id": article_id,
+            "title": title,
+            "text": "\n".join(block_lines).strip(),
+            "section": section,
+            "line": index + 1,
+        }
+        index = end
+    return blocks
+
+
 def apply_modifications(proposal):
     rules = copy.deepcopy(proposal["rules"])
     rules_by_id = {rule["id"]: rule for rule in rules}
@@ -245,6 +279,7 @@ def build_recommendations(proposal, rules, failures):
         evidence = failure["evidence"]
         rule_id = evidence[0] if evidence and evidence[0] in rules_by_id else None
         rule = rules_by_id.get(rule_id)
+        source = rule.get("source") if rule else None
         narrative = (rule or {}).get("narrative", {}).get(failure_type, {})
         natural_mechanism = " → ".join(natural_label(item) for item in failure["causal_chain"][1:])
         natural_effect = natural_label(failure["causal_chain"][-1])
@@ -261,7 +296,10 @@ def build_recommendations(proposal, rules, failures):
                 rule_id = evidence[0] if evidence else "desconocida"
                 article = rule_id
             else:
-                article = f"{rule['id']} — {rule.get('name', rule['id'])}"
+                if source:
+                    article = f"Artículo {source['id']}. {source['title']}"
+                else:
+                    article = f"{rule['id']} — {rule.get('name', rule['id'])}"
             actor = evidence[1] if failure_type == "incentivo_cruzado" and len(evidence) > 1 else None
             actor_label = actor_labels.get(actor, actor) if actor else None
             actor_phrase = f"de {actor_label}".replace("de el ", "del ") if actor_label else ""
@@ -304,6 +342,9 @@ def build_recommendations(proposal, rules, failures):
             "effects": effects,
             "correction": correction,
             "json_field": json_field,
+            "source": source,
+            "source_text": source["text"] if source else "",
+            "source_location": f"{source['section']}, línea {source['line']}" if source else "",
             "improvement_vector": failure["improvement_vector"],
         })
     return recommendations
@@ -358,6 +399,18 @@ def build_markdown(report):
             f"| {recommendation['finding']} | {recommendation['article']} | {recommendation['problem']} | "
             f"{recommendation['mechanism']} | {recommendation['effects']} | {recommendation['correction']} |"
         )
+    source_recommendations = [recommendation for recommendation in recommendations if recommendation.get("source_text")]
+    if source_recommendations:
+        lines.extend([
+            "",
+            "## Texto exacto del input asociado a los hallazgos",
+            "",
+            "| Hallazgo | Ubicación en el input | Texto exacto del bloque |",
+            "|---|---|---|",
+        ])
+        for recommendation in source_recommendations:
+            exact_text = recommendation["source_text"].replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {recommendation['finding']} | {recommendation['source_location']} | {exact_text} |")
     lines.extend([
         "",
         "## Vectores de mejora",
@@ -391,6 +444,11 @@ def main():
     errors = []
     try:
         proposal = load_proposal(INPUT_PATH)
+        source_blocks = extract_source_blocks(INPUT_PATH)
+        for rule in proposal["rules"]:
+            source = source_blocks.get(rule["id"])
+            if source:
+                rule["source"] = source
         rules, applied_modifications = apply_modifications(proposal)
         organism_ids = {organism["id"] for organism in proposal["organisms"]}
         failures, cycles = build_failures(rules, proposal["dependencies"], proposal["incentives"], organism_ids)

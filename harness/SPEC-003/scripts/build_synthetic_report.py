@@ -162,6 +162,18 @@ def main():
                 f"| {recommendation['finding']} | {recommendation['article']} | {recommendation['problem']} | "
                 f"{recommendation['mechanism']} | {recommendation['effects']} | {recommendation['correction']} |"
             )
+        source_recommendations = [recommendation for recommendation in anc_detail["recommendations"] if recommendation.get("source_text")]
+        if source_recommendations:
+            lines.extend([
+                "",
+                "#### Texto exacto del input asociado a los hallazgos",
+                "",
+                "| Hallazgo | Ubicación en el input | Texto exacto del bloque |",
+                "|---|---|---|",
+            ])
+            for recommendation in source_recommendations:
+                exact_text = recommendation["source_text"].replace("|", "\\|").replace("\n", " ")
+                lines.append(f"| {recommendation['finding']} | {recommendation['source_location']} | {exact_text} |")
 
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)

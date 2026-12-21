@@ -42,17 +42,21 @@ class AncPipelineTests(unittest.TestCase):
         recommendations = anc["recommendations"]
         self.assertEqual(len(recommendations), len(anc["failures"]))
         failure_ids = {failure["id"] for failure in anc["failures"]}
-        required_fields = {"failure_id", "finding", "article", "problem", "mechanism", "effects", "correction", "json_field"}
+        required_fields = {"failure_id", "finding", "article", "problem", "mechanism", "effects", "correction", "json_field", "source", "source_text", "source_location"}
         for recommendation in recommendations:
             self.assertTrue(required_fields <= recommendation.keys())
             self.assertIn(recommendation["failure_id"], failure_ids)
             self.assertNotIn("Campo JSON", recommendation["correction"])
+            self.assertTrue(recommendation["source_text"].startswith("Artículo "))
+            self.assertIn("línea", recommendation["source_location"])
 
         synthetic_report = (reports / "synthetic-report.md").read_text(encoding="utf-8")
         self.assertIn("Evaluación de seguridad ANC", synthetic_report)
         self.assertIn("Recomendaciones para ingeniería constitucional", synthetic_report)
         self.assertIn("| Hallazgo | Artículo/regla ANC |", synthetic_report)
         self.assertIn("Revise el artículo A", synthetic_report)
+        self.assertIn("Texto exacto del input asociado a los hallazgos", synthetic_report)
+        self.assertIn("Artículo A. Separación de funciones ejecutivas.", synthetic_report)
         self.assertNotIn("Campo JSON", synthetic_report)
         self.assertNotIn("rules[", synthetic_report)
         self.assertNotIn("concentracion_de_competencias", synthetic_report)
