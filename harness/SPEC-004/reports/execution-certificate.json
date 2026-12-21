@@ -48,7 +48,7 @@
     "synthetic": "SPEC-003 synthetic fixtures and SPEC-004 deterministic scenarios",
     "legal": "source register; specialized review pending"
   },
-  "execution_timestamp": "2026-12-21T23:26:26.068717+00:00",
+  "execution_timestamp": "2026-12-21T23:28:36.249019+00:00",
   "counters": {
     "cases_indexed": 13,
     "cases_prepared": 13,
