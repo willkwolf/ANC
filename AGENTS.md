@@ -34,12 +34,13 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 ## Estado conocido
 
-- SPEC-003 está en diseño, harness `0.3.0`.
+- SPEC-003 está en diseño, harness `0.4.0`.
 - Hay 17 casos indexados y ninguno tiene evidencia empírica de ejecución.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
 - El pipeline estructural genera `harness/SPEC-003/reports/research-report.md`; el pipeline sintético genera `reports/synthetic-report.md` con limitaciones y errores.
+- La capa de memoria y trazabilidad ejecuta 4 escenarios sintéticos con actores ficticios y historia abstracta; no modela Estados reales.
 
 ## Comandos
 
@@ -59,6 +60,7 @@ La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts
 
 - No inventar contenido de la línea base del SPEC-002.
 - No presentar resultados sintéticos como empíricos; documentar limitaciones y errores en `reports/synthetic-report.md`.
+- No modelar capacidades operativas de Estados reales; la capa de memoria usa actores ficticios y escenarios defensivos abstractos.
 - No marcar un caso como ejecutado sin registros en `observed_evidence` y, cuando corresponda, en `data/evidence/`.
 - Mantener sincronizados el id, categoría, ruta y estado entre `manifest.json` y cada caso.
 - Al agregar un caso, indexarlo en el manifiesto y actualizar la especificación si cambia el catálogo.

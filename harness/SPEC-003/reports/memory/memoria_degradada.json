@@ -1,0 +1,23 @@
+{
+  "id": "memoria_degradada",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "changes_total": 6,
+    "trace_coverage": 0.6667,
+    "attribution_coverage": 0.8333,
+    "memory_integrity": 0.6,
+    "payoff_update_success": 0.5,
+    "average_detection_time": 2.0,
+    "undetected_changes": 3,
+    "narrative_volume_total": 18,
+    "trace_dilution": 0.3333,
+    "actual_payoff": 5,
+    "payoff_loss": 5
+  },
+  "limitations": [
+    "Escenario sintético defensivo; no representa a Estados ni operaciones reales.",
+    "El umbral de memoria y actualización de payoffs es una regla sintética, no una ley institucional."
+  ]
+}

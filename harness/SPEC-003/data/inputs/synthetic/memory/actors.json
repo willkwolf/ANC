@@ -1,0 +1,36 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "actors": [
+    {
+      "id": "actor_externo_A",
+      "type": "fictional_geopolitical_actor",
+      "capabilities": {
+        "narrative_pressure": 0.8,
+        "memory_attack": 0.7,
+        "influence_reach": 0.6
+      }
+    },
+    {
+      "id": "actor_externo_B",
+      "type": "fictional_geopolitical_actor",
+      "capabilities": {
+        "narrative_pressure": 0.6,
+        "memory_attack": 0.5,
+        "influence_reach": 0.4
+      }
+    },
+    {
+      "id": "actor_externo_C",
+      "type": "fictional_geopolitical_actor",
+      "capabilities": {
+        "narrative_pressure": 0.4,
+        "memory_attack": 0.3,
+        "influence_reach": 0.3
+      }
+    }
+  ],
+  "limitations": [
+    "Actores ficticios abstractos; no representan Estados reales ni capacidades operativas."
+  ]
+}

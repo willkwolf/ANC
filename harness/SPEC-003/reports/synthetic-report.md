@@ -50,6 +50,19 @@
 | EXP-04 | synthetic_executed | Transiciones inválidas=1; estados sin salida=['opaque_emergency']. |
 | EXP-05 | synthetic_executed | Detección promedio=2.0; recuperación promedio=8.6667; integridad de evidencia=0.91. |
 
+## Memoria y trazabilidad sintética
+
+- Escenarios ejecutados: 4.
+- Eventos históricos sintéticos: nacionales=3, internacionales=3.
+- Actores ficticios: 3.
+
+| Escenario | Cobertura de traza | Integridad de memoria | Actualización de payoffs | Detección prom. | Pérdida de payoff |
+|---|---:|---:|---:|---:|---:|
+| memoria_intacta | 1.0 | 1.0 | 1.0 | 1.0 | 0 |
+| memoria_degradada | 0.6667 | 0.6 | 0.5 | 2.0 | 5 |
+| narrative_flooding | 0.5 | 0.4 | 0.25 | 4.0 | 7 |
+| memoria_cero | 0.0 | 0.0 | 0.0 | s/d | 8 |
+
 ## Limitaciones acumuladas
 
 - Las brechas son casos sintéticos deliberados para probar detectores, no hallazgos históricos.
@@ -64,6 +77,10 @@
 - No demuestra completitud de la arquitectura constitucional real.
 - Tiempos y escenarios sintéticos; no miden infraestructura estatal real.
 - No hay telemetría ni pruebas de carga; los resultados son ilustrativos.
+- Escenario sintético defensivo; no representa a Estados ni operaciones reales.
+- El umbral de memoria y actualización de payoffs es una regla sintética, no una ley institucional.
+- Los actores son ficticios; no se modelan capacidades operativas de Estados reales.
+- La historia nacional e internacional es sintética y abstracta, no evidencia histórica real.
 
 ## Errores de ejecución
 

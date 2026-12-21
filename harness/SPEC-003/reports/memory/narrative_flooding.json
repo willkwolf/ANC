@@ -1,0 +1,23 @@
+{
+  "id": "narrative_flooding",
+  "synthetic": true,
+  "not_empirical": true,
+  "status": "synthetic_executed",
+  "metrics": {
+    "changes_total": 8,
+    "trace_coverage": 0.5,
+    "attribution_coverage": 0.875,
+    "memory_integrity": 0.4,
+    "payoff_update_success": 0.25,
+    "average_detection_time": 4.0,
+    "undetected_changes": 7,
+    "narrative_volume_total": 300,
+    "trace_dilution": 0.5,
+    "actual_payoff": 3,
+    "payoff_loss": 7
+  },
+  "limitations": [
+    "Escenario sintético defensivo; no representa a Estados ni operaciones reales.",
+    "El umbral de memoria y actualización de payoffs es una regla sintética, no una ley institucional."
+  ]
+}

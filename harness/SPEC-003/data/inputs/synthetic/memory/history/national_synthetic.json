@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "not_empirical": true,
+  "events": [
+    {
+      "event_id": "nac_01",
+      "context": "nacional_sintetico",
+      "event_type": "reforma_institucional",
+      "memory_impact": "alta",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    },
+    {
+      "event_id": "nac_02",
+      "context": "nacional_sintetico",
+      "event_type": "crisis_presupuestaria",
+      "memory_impact": "media",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    },
+    {
+      "event_id": "nac_03",
+      "context": "nacional_sintetico",
+      "event_type": "cambio_de_gobernanza",
+      "memory_impact": "alta",
+      "trace_requirement": "actor,fecha,fuente,evidencia"
+    }
+  ]
+}

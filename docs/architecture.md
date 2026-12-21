@@ -35,6 +35,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       ├── data/
 │       │   ├── inputs/
 │       │   │   └── synthetic/
+│       │   │       └── memory/
 │       │   └── evidence/
 │       ├── game/
 │       │   ├── registry.json
@@ -45,9 +46,11 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   ├── run_all.py
 │       │   ├── build_report.py
 │       │   ├── generate_synthetic.py
+│       │   ├── generate_memory.py
 │       │   ├── run_historical.py
 │       │   ├── run_games.py
 │       │   ├── run_experiments.py
+│       │   ├── run_memory.py
 │       │   ├── run_synthetic.py
 │       │   └── build_synthetic_report.py
 │       └── reports/
@@ -77,7 +80,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+7. La capa de memoria evalúa escenarios sintéticos de memoria, narrativa y trazabilidad con actores ficticios.
+8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
 
@@ -124,3 +128,4 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
+- La capa de memoria usa actores ficticios y historia abstracta; no modela operaciones de Estados reales.

@@ -4,7 +4,7 @@
 
 - Ámbito: Colombia, arquitectura constitucional y Asamblea Constituyente.
 - Estado: diseño.
-- Harness: `harness/SPEC-003/manifest.json`, versión `0.3.0`.
+- Harness: `harness/SPEC-003/manifest.json`, versión `0.4.0`.
 - Naturaleza de las pruebas históricas: reproducción cualitativa, no inferencia causal.
 
 ## Objetivo y hipótesis
@@ -122,3 +122,4 @@ El Estado debe mantener capacidad de detectar, contener y corregir intentos de c
 - Las reglas generales para agentes están en `AGENTS.md`.
 - El pipeline de reportes está en `harness/SPEC-003/scripts/` y los workflows en `.github/workflows/`.
 - Los resultados sintéticos, limitaciones y errores se consolidan en `harness/SPEC-003/reports/synthetic-report.md`.
+- La capa de memoria y trazabilidad usa actores ficticios y historia abstracta; resultados en `harness/SPEC-003/reports/memory/`.

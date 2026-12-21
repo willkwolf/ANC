@@ -14,6 +14,7 @@ Todos los archivos son sintéticos y están marcados con `synthetic: true` o equ
 - `exp-04/`: máquina de estados y secuencias, incluido un caso negativo deliberado.
 - `exp-05/`: escenarios sintéticos de continuidad.
 - `historical/`: replays cualitativos sintéticos para HT-01 a HT-05.
+- `memory/`: escenarios de memoria, historia abstracta y actores ficticios.
 
 ## Regeneración
 
