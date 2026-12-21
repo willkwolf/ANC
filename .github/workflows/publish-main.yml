@@ -6,6 +6,7 @@ on:
       - main
     paths-ignore:
       - "harness/SPEC-003/reports/**"
+      - "harness/SPEC-004/reports/**"
   workflow_dispatch:
 
 permissions:
@@ -33,13 +34,17 @@ jobs:
         run: python3 -B harness/SPEC-003/scripts/build_report.py
       - name: Ejecutar pipeline sintético
         run: python3 -B harness/SPEC-003/scripts/run_synthetic.py
+      - name: Ejecutar SPEC-004
+        run: python3 -B harness/SPEC-004/scripts/run_spec004.py
       - name: Ejecutar pruebas
         run: python3 -B -m unittest discover -s tests -v
       - name: Publicar artefactos
         uses: actions/upload-artifact@v4
         with:
           name: spec-003-main-reports
-          path: harness/SPEC-003/reports/
+          path: |
+            harness/SPEC-003/reports/
+            harness/SPEC-004/reports/
           if-no-files-found: error
       - name: Registrar ejecución
         env:
@@ -65,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harness/SPEC-003/reports
+          git add harness/SPEC-003/reports harness/SPEC-004/reports
           if git diff --cached --quiet; then
             echo "No hay cambios en los reportes."
             exit 0

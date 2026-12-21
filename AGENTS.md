@@ -20,6 +20,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 | `requirements/` | Registro versionado de requisitos y correcciones |
 | `anc/` | Propuestas de arquitectura ANC, formato Input y guía del macro proceso |
 | `harness/SPEC-003/` | Manifiesto, casos, datos, scripts y reportes del harness |
+| `harness/SPEC-004/` | Motor de seguridad constitucional, meta-pruebas, trazabilidad y reportes SPEC-004 |
 | `.github/workflows/` | CI y publicación de reportes mediante GitHub Actions |
 | `skills/` | Acciones repetibles catalogadas para agentes |
 | `tests/` | Pruebas automatizadas del harness |
@@ -28,6 +29,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 ## Fuentes de verdad
 
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
+- SPEC-004 normativo: `specs/SPEC-004/specification.md`; ejecución y reportes en `harness/SPEC-004/reports/`.
 - Propuesta ANC de entrada: `anc/inputs/propuesta-anc.md` y modelo sintético `anc/inputs/propuesta-anc.model.json`; formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
 - Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
@@ -38,6 +40,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 ## Estado conocido
 
 - SPEC-003 está en diseño, harness `0.6.0`.
+- SPEC-004 está implementado como harness `0.1.0`; las 17 meta-pruebas pasan, pero la evaluación del proyecto es `PARTIAL` porque G4, G5 y G6 están bloqueados por evidencia empírica, escenarios compostos y recuperación independiente.
 - Hay 17 casos indexados y ninguno tiene evidencia empírica de ejecución.
 - El pipeline sintético incluye la evaluación ANC secuencial de `anc/inputs/propuesta-anc.md`; sus resultados están en `reports/anc/` y se consolidan en `reports/synthetic-report.md`.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
@@ -55,10 +58,11 @@ python3 -B harness/SPEC-003/scripts/run_all.py
 python3 -B harness/SPEC-003/scripts/build_report.py
 python3 -B harness/SPEC-003/scripts/run_anc.py
 python3 -B harness/SPEC-003/scripts/run_synthetic.py
+python3 -B harness/SPEC-004/scripts/run_spec004.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts, casos, manifiesto, requisitos o tests. El workflow commitea los reportes en `harness/SPEC-003/reports/` y deja `publish-info.json` con el ID del run y el SHA de origen para trazabilidad; los cambios que solo tocan reportes no lo disparan de nuevo. CI ignora cambios que solo modifican `harness/SPEC-003/reports/` para evitar runs recursivos. Si existe un PR abierto para la rama, el workflow de publicación no commitea y utiliza los artefactos de CI. En `main`, `publish-main.yml` ejecuta el pipeline en push o `workflow_dispatch`, sube artefactos y commitea solo los reportes modificados, incluido `publish-info.json`; los commits que solo tocan reportes no disparan otro pipeline y no se usa force-push.
+La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts, casos, manifiesto, requisitos, `specs/SPEC-004/` o tests. Los workflows ejecutan SPEC-003 y SPEC-004, publican los reportes de `harness/SPEC-003/reports/` y `harness/SPEC-004/reports/`, y dejan `publish-info.json` en SPEC-003 con el ID del run y el SHA de origen para trazabilidad; los cambios que solo tocan reportes no disparan de nuevo. CI ignora cambios que solo modifican esos directorios de reportes para evitar runs recursivos. Si existe un PR abierto para la rama, el workflow de publicación no commitea y utiliza los artefactos de CI. En `main`, `publish-main.yml` ejecuta el pipeline en push o `workflow_dispatch`, sube artefactos y commitea solo los reportes modificados, incluido `publish-info.json`; los commits que solo tocan reportes no disparan otro pipeline y no se usa force-push.
 
 ## Reglas de continuidad
 

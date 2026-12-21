@@ -1,0 +1,406 @@
+[
+  {
+    "finding_id": "memoria_C",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "REQUIRED_DEFINED",
+      "threat_vector": {
+        "primary": "PAR",
+        "secondary": [
+          "GOV",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15",
+        "META-17"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+      ],
+      "finding": "memoria_C",
+      "corrective_requirement": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+      "regression_test": [
+        "REC-01",
+        "META-15",
+        "META-17"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_N",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "REQUIRED_DEFINED",
+      "threat_vector": {
+        "primary": "CTRL",
+        "secondary": [
+          "JUD",
+          "CAP"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-10",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+      ],
+      "finding": "memoria_N",
+      "corrective_requirement": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+      "regression_test": [
+        "REC-01",
+        "META-10",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "punto_unico_P",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+      "requirement": "REQUIRED_DEFINED",
+      "threat_vector": {
+        "primary": "DIG",
+        "secondary": [
+          "CTRL",
+          "JUD",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-123",
+        "anc/inputs/propuesta-anc.model.json#rules/P",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+      ],
+      "finding": "punto_unico_P",
+      "corrective_requirement": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+      "regression_test": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_Q",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "requirement": "REQUIRED_DEFINED",
+      "threat_vector": {
+        "primary": "SEC",
+        "secondary": [
+          "INF",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+      ],
+      "finding": "memoria_Q",
+      "corrective_requirement": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+      "regression_test": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_mayoria_C",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "PAR",
+        "secondary": [
+          "PTY",
+          "GOV",
+          "CTRL"
+        ]
+      },
+      "test_case": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+      ],
+      "finding": "incentivo_mayoria_C",
+      "corrective_requirement": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+      "regression_test": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_ejecutivo_N",
+    "status": "UNRESOLVED",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "CTRL",
+        "secondary": [
+          "GOV",
+          "CAP"
+        ]
+      },
+      "test_case": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+      ],
+      "finding": "incentivo_ejecutivo_N",
+      "corrective_requirement": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+      "regression_test": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_A",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "META-02",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-93",
+        "anc/inputs/propuesta-anc.model.json#rules/A",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
+      ],
+      "finding": "REJ-ambigua_A",
+      "corrective_requirement": "El método de elección del Presidente es una alternativa abierta; no se clasifica como defecto sin evidencia de indeterminación de competencias.",
+      "regression_test": [
+        "META-02",
+        "META-16"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_C",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "STATUTORY_DELEGATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "META-12",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
+      ],
+      "finding": "REJ-ambigua_C",
+      "corrective_requirement": "Las mayorías y plazos procedimentales son desarrollo legal; la competencia de investidura está asignada.",
+      "regression_test": [
+        "META-12",
+        "META-16"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_F",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+      "requirement": "STATUTORY_DELEGATION",
+      "threat_vector": {
+        "primary": "PTY",
+        "secondary": []
+      },
+      "test_case": [
+        "META-12",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-103",
+        "anc/inputs/propuesta-anc.model.json#rules/F",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
+      ],
+      "finding": "REJ-ambigua_F",
+      "corrective_requirement": "Las sanciones de bancada requieren desarrollo legal; no se presume un defecto constitucional.",
+      "regression_test": [
+        "META-12",
+        "META-16"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_G",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "ELE",
+        "secondary": []
+      },
+      "test_case": [
+        "META-02",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-105",
+        "anc/inputs/propuesta-anc.model.json#rules/G",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
+      ],
+      "finding": "REJ-ambigua_G",
+      "corrective_requirement": "La elección entre listas abiertas, cerradas o mixtas es una decisión legislativa legítima.",
+      "regression_test": [
+        "META-02",
+        "META-16"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_N",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "CTRL",
+        "secondary": []
+      },
+      "test_case": [
+        "META-02",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
+      ],
+      "finding": "REJ-ambigua_N",
+      "corrective_requirement": "El método concreto de selección de autoridades de control permanece abierto y requiere evidencia comparativa.",
+      "regression_test": [
+        "META-02",
+        "META-16"
+      ]
+    }
+  },
+  {
+    "finding_id": "REJ-ambigua_Q",
+    "status": "REJECTED_WITH_REASON",
+    "previous_run": null,
+    "current_run": "2026-12-21T06:38:25.843120+00:00",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "SEC",
+        "secondary": []
+      },
+      "test_case": [
+        "META-03",
+        "META-16"
+      ],
+      "execution": "DOC — fuente del borrador y clasificación de requisito",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
+      ],
+      "finding": "REJ-ambigua_Q",
+      "corrective_requirement": "Los protocolos operativos de excepciones no son, por sí solos, ambigüedad constitucional bloqueante.",
+      "regression_test": [
+        "META-03",
+        "META-16"
+      ]
+    }
+  }
+]

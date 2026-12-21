@@ -1,0 +1,2890 @@
+{
+  "spec_id": "SPEC-004",
+  "version": "0.1",
+  "status": "PARTIAL",
+  "certificate": {
+    "spec_id": "SPEC-004",
+    "harness_version": "0.1.0",
+    "status": "PARTIAL",
+    "input_documents": [
+      {
+        "path": "specs/SPEC-004/specification.md",
+        "sha256": "83a8acceb41f3eef976ceffba3b0a69849ffe0bc5d13147d74db1237cc4bc492"
+      },
+      {
+        "path": "anc/inputs/propuesta-anc.md",
+        "sha256": "8d4227a1965cd75573babd583818be1f7ce8c716bc226e6fded26e9b6fc8ca5e"
+      },
+      {
+        "path": "anc/inputs/propuesta-anc.model.json",
+        "sha256": "2cc88ce2d9a7b2c999bd57cc079dcbae92c69ac0276601ca0199e48a8407b6b3"
+      },
+      {
+        "path": "harness/SPEC-003/manifest.json",
+        "sha256": "8e8ab0690adca053d3c94face04b0eb1b62c884586393f5873497780cdc3667a"
+      },
+      {
+        "path": "harness/SPEC-003/reports/validation-latest.json",
+        "sha256": "164033f52d386e19aedcd3a839ce31e8b43a29f9a37114bb9346ae8d3724764d"
+      }
+    ],
+    "dataset_versions": {
+      "synthetic": "SPEC-003 synthetic fixtures",
+      "empirical": "no suministrados"
+    },
+    "execution_timestamp": "2026-12-21T06:38:25.843120+00:00",
+    "counters": {
+      "cases_indexed": 17,
+      "cases_prepared": 17,
+      "cases_executed": 0,
+      "cases_passed": 0,
+      "cases_failed": 0,
+      "cases_blocked": 17,
+      "cases_skipped": 0,
+      "cases_invalidated_missing_evidence": 0,
+      "experiments_executed": 5,
+      "empirical_experiments_completed": 0
+    },
+    "errors": [],
+    "warnings": [
+      "G4, G5 y G6 están BLOCKED por falta de evidencia empírica, escenarios compostos y recuperación independiente.",
+      "Las dependencias funcionales no documentadas no pueden certificarse.",
+      "No se afirma verificación jurídica especializada."
+    ],
+    "execution_layers": {
+      "structural": "PREPARED",
+      "synthetic": "EXECUTED",
+      "historical": "SYNTHETIC_REPLAY",
+      "empirical": "BLOCKED"
+    }
+  },
+  "requirements": [
+    {
+      "rule_id": "A",
+      "title": "Separación de funciones ejecutivas",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "rationale": "El método de elección del Presidente queda abierto; las competencias de dirección del Gobierno se desarrollan en B y C.",
+      "affected_clause": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-93",
+        "anc/inputs/propuesta-anc.model.json#rules/A"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "B",
+      "title": "Gobierno responsable ante la Cámara",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La dirección política y administrativa del Gobierno está asignada al Primer Ministro.",
+      "affected_clause": "Artículo B. Gobierno responsable ante la Cámara. El Gobierno ejercerá la dirección política y administrativa conforme al programa para el cual obtenga la confianza de la Cámara de Representantes. El Primer Ministro y los ministros responderán ante el Congreso en los términos constitucionales y legales.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-95",
+        "anc/inputs/propuesta-anc.model.json#rules/B"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "C",
+      "title": "Investidura y sustitución del Gobierno",
+      "requirement_status": "STATUTORY_DELEGATION",
+      "rationale": "Las mayorías, plazos y garantías procedimentales pueden desarrollarse por ley sin dejar indeterminada la competencia.",
+      "affected_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "D",
+      "title": "Derechos de oposición y garantías parlamentarias",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "Los derechos de oposición y fiscalización están formulados como garantías.",
+      "affected_clause": "Artículo D. Derechos de oposición y garantías parlamentarias. Las minorías y la oposición tendrán derechos efectivos de agenda, información, debate, investigación y fiscalización. Las reglas de procedimiento no podrán ser modificadas para suprimir de manera arbitraria tales garantías.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-99",
+        "anc/inputs/propuesta-anc.model.json#rules/D"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "E",
+      "title": "Responsabilidad programática de partidos y coaliciones",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La responsabilidad programática de partidos y coaliciones está definida.",
+      "affected_clause": "Artículo E. Responsabilidad programática de partidos y coaliciones. Los partidos y coaliciones que integren el Gobierno harán públicos sus acuerdos programáticos, compromisos de confianza, responsabilidades, mecanismos de coordinación y reglas de resolución de controversias. La ley establecerá deberes de transparencia y rendición de cuentas.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-101",
+        "anc/inputs/propuesta-anc.model.json#rules/E"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "F",
+      "title": "Disciplina de bancadas con garantías",
+      "requirement_status": "STATUTORY_DELEGATION",
+      "rationale": "Las sanciones de bancada requieren desarrollo legal con tipicidad y debido proceso.",
+      "affected_clause": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-103",
+        "anc/inputs/propuesta-anc.model.json#rules/F"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "G",
+      "title": "Neutralidad constitucional del formato de listas",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "rationale": "El formato de listas es una opción legislativa abierta, no un defecto constitucional por sí mismo.",
+      "affected_clause": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-105",
+        "anc/inputs/propuesta-anc.model.json#rules/G"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "H",
+      "title": "Planeación estratégica y continuidad",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "rationale": "El horizonte de planeación es una alternativa de diseño sujeta a evaluación.",
+      "affected_clause": "Artículo H. Planeación estratégica y continuidad. El Estado mantendrá instrumentos de prospectiva y planeación estratégica de largo plazo. El Gobierno formulará el Plan Nacional de Desarrollo y podrá modificar prioridades mediante procedimientos democráticos y justificación pública. La ley organizará la evaluación independiente de políticas e inversiones.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-107",
+        "anc/inputs/propuesta-anc.model.json#rules/H"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "I",
+      "title": "Autonomía técnica de evaluación",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "rationale": "La evaluación independiente requiere desarrollo técnico y metodológico, no una nueva autoridad constitucional.",
+      "affected_clause": "Artículo I. Autonomía técnica de evaluación. La evaluación de políticas públicas e inversiones estratégicas será técnicamente independiente, metodológicamente transparente y sujeta a auditoría. Sus conceptos no sustituirán las competencias decisorias del Gobierno ni del Congreso.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-109",
+        "anc/inputs/propuesta-anc.model.json#rules/I"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "J",
+      "title": "Responsabilidad fiscal para el desarrollo",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "rationale": "Los parámetros fiscales pueden desarrollarse por ley con evidencia periódica.",
+      "affected_clause": "Artículo J. Responsabilidad fiscal para el desarrollo. La sostenibilidad de las finanzas públicas será instrumento para la continuidad del Estado Social de Derecho, la estabilidad macroeconómica y la inversión sostenible. El régimen fiscal considerará el ciclo económico, la deuda, los ingresos permanentes, las obligaciones futuras, la calidad del gasto y la protección de derechos.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-111",
+        "anc/inputs/propuesta-anc.model.json#rules/J"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "K",
+      "title": "Evaluación fiscal independiente",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "rationale": "La composición y nominación del evaluador fiscal son alternativas abiertas.",
+      "affected_clause": "Artículo K. Evaluación fiscal independiente. Una autoridad técnica independiente evaluará proyecciones, riesgos, deuda, obligaciones contingentes y cumplimiento de las reglas fiscales. Sus conceptos serán públicos y no tendrán efecto de veto sobre las decisiones presupuestarias o tributarias de las autoridades democráticas.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-113",
+        "anc/inputs/propuesta-anc.model.json#rules/K"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "L",
+      "title": "Calidad y estabilidad tributaria",
+      "requirement_status": "STATUTORY_DELEGATION",
+      "rationale": "La calidad tributaria requiere desarrollo legal y evaluación periódica.",
+      "affected_clause": "Artículo L. Calidad y estabilidad tributaria. El sistema tributario se regirá por equidad, progresividad, eficiencia, suficiencia y previsibilidad. Los beneficios tributarios deberán tener justificación, costo estimado, evaluación periódica y reglas de revisión o terminación.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-115",
+        "anc/inputs/propuesta-anc.model.json#rules/L"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "M",
+      "title": "Independencia judicial",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La autonomía judicial está formulada como principio institucional.",
+      "affected_clause": "Artículo M. Independencia judicial. La Rama Judicial contará con autonomía funcional, administrativa y presupuestaria para formular necesidades, priorizar y ejecutar las apropiaciones aprobadas, con sujeción a controles y rendición de cuentas.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-117",
+        "anc/inputs/propuesta-anc.model.json#rules/M"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "N",
+      "title": "Selección independiente de autoridades de control",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "rationale": "El método concreto de selección de autoridades de control permanece abierto, sin presumir captura.",
+      "affected_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "O",
+      "title": "Trazabilidad de decisiones públicas",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La trazabilidad de decisiones de alto impacto está definida.",
+      "affected_clause": "Artículo O. Trazabilidad de decisiones públicas. Las decisiones públicas de alto impacto deberán conservar un expediente íntegro y reconstruible que identifique competencia, responsable, fundamento, evidencia, recursos, modificaciones y resultados, con respeto por la privacidad y las reservas legales.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-121",
+        "anc/inputs/propuesta-anc.model.json#rules/O"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "P",
+      "title": "Interoperabilidad y soberanía digital",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La soberanía digital exige custodia distribuida y alternativas operativas.",
+      "affected_clause": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-123",
+        "anc/inputs/propuesta-anc.model.json#rules/P"
+      ],
+      "is_design_option": false
+    },
+    {
+      "rule_id": "Q",
+      "title": "Control de excepciones y seguridad",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "rationale": "Los protocolos de excepciones y seguridad requieren implementación operativa y legal.",
+      "affected_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q"
+      ],
+      "is_design_option": true
+    },
+    {
+      "rule_id": "R",
+      "title": "Continuidad y recuperación institucional",
+      "requirement_status": "REQUIRED_DEFINED",
+      "rationale": "La continuidad y recuperación institucional están formuladas como requisitos.",
+      "affected_clause": "Artículo R. Continuidad y recuperación institucional. La ley establecerá procedimientos para detectar, contener y corregir interferencias, pérdida de independencia, alteración de evidencia y fallas de continuidad en instituciones públicas, preservando el debido proceso, la alternancia democrática y la responsabilidad de los órganos de control.",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-127",
+        "anc/inputs/propuesta-anc.model.json#rules/R"
+      ],
+      "is_design_option": false
+    }
+  ],
+  "dependency_graph": {
+    "nodes": [
+      {
+        "id": "presidente",
+        "name": "Presidencia de la República",
+        "competencies": [
+          "jefatura_estado"
+        ]
+      },
+      {
+        "id": "primer_ministro",
+        "name": "Primer Ministro",
+        "competencies": [
+          "direccion_gobierno"
+        ]
+      },
+      {
+        "id": "camara",
+        "name": "Cámara de Representantes",
+        "competencies": [
+          "investidura",
+          "control"
+        ]
+      },
+      {
+        "id": "senado",
+        "name": "Senado",
+        "competencies": [
+          "legislacion",
+          "territorio"
+        ]
+      },
+      {
+        "id": "corte",
+        "name": "Corte Constitucional",
+        "competencies": [
+          "revision"
+        ]
+      },
+      {
+        "id": "rama_judicial",
+        "name": "Rama Judicial",
+        "competencies": [
+          "justicia"
+        ]
+      },
+      {
+        "id": "fiscalia",
+        "name": "Fiscalía General",
+        "competencies": [
+          "investigacion"
+        ]
+      },
+      {
+        "id": "procuraduria",
+        "name": "Procuraduría General",
+        "competencies": [
+          "vigilancia"
+        ]
+      },
+      {
+        "id": "dnp",
+        "name": "DNP",
+        "competencies": [
+          "planeacion"
+        ]
+      },
+      {
+        "id": "carf",
+        "name": "CARF",
+        "competencies": [
+          "evaluacion_fiscal"
+        ]
+      },
+      {
+        "id": "memoria",
+        "name": "Registro Institucional",
+        "competencies": [
+          "memoria",
+          "trazabilidad"
+        ]
+      },
+      {
+        "id": "plataforma",
+        "name": "Infraestructura digital",
+        "competencies": [
+          "interoperabilidad"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "from": "camara",
+        "to": "primer_ministro",
+        "type": "control"
+      },
+      {
+        "from": "corte",
+        "to": "primer_ministro",
+        "type": "revision"
+      },
+      {
+        "from": "fiscalia",
+        "to": "primer_ministro",
+        "type": "investigacion"
+      },
+      {
+        "from": "procuraduria",
+        "to": "primer_ministro",
+        "type": "vigilancia"
+      },
+      {
+        "from": "carf",
+        "to": "primer_ministro",
+        "type": "evaluacion"
+      },
+      {
+        "from": "memoria",
+        "to": "plataforma",
+        "type": "custodia"
+      }
+    ],
+    "cycles": [],
+    "single_points": [
+      "P"
+    ],
+    "shared_administrators": [],
+    "recovery_dependencies": [],
+    "incoming_dependencies": {
+      "presidente": 0,
+      "primer_ministro": 5,
+      "camara": 0,
+      "senado": 0,
+      "corte": 0,
+      "rama_judicial": 0,
+      "fiscalia": 0,
+      "procuraduria": 0,
+      "dnp": 0,
+      "carf": 0,
+      "memoria": 0,
+      "plataforma": 1
+    }
+  },
+  "findings": [
+    {
+      "finding_id": "memoria_C",
+      "vector_id": {
+        "primary": "PAR",
+        "secondary": [
+          "GOV",
+          "ADM"
+        ]
+      },
+      "affected_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "finding_type": "DESIGN_DEFECT",
+      "requirement_status": "REQUIRED_DEFINED",
+      "severity": "MODERATE",
+      "confidence": "PLAUSIBLE",
+      "evidence_class": "MOD",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+      ],
+      "observation": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel A — fallo aislado sintético",
+      "existing_controls": "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Cámara de Representantes y revisión judicial existente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+      "legal_level": "Estatutario y operativo",
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "test_cases": [
+        "REC-01",
+        "META-15",
+        "META-17"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C",
+      "sensitivity_analysis": [],
+      "lineage_status": "UNRESOLVED"
+    },
+    {
+      "finding_id": "memoria_N",
+      "vector_id": {
+        "primary": "CTRL",
+        "secondary": [
+          "JUD",
+          "CAP"
+        ]
+      },
+      "affected_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "finding_type": "DESIGN_DEFECT",
+      "requirement_status": "REQUIRED_DEFINED",
+      "severity": "MODERATE",
+      "confidence": "PLAUSIBLE",
+      "evidence_class": "MOD",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+      ],
+      "observation": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel A — fallo aislado sintético",
+      "existing_controls": "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Corte Constitucional y órganos de control con acceso independiente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+      "legal_level": "Constitucional con desarrollo legal",
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "test_cases": [
+        "REC-01",
+        "META-10",
+        "META-15"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N",
+      "sensitivity_analysis": [],
+      "lineage_status": "UNRESOLVED"
+    },
+    {
+      "finding_id": "punto_unico_P",
+      "vector_id": {
+        "primary": "DIG",
+        "secondary": [
+          "CTRL",
+          "JUD",
+          "ADM"
+        ]
+      },
+      "affected_clause": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+      "finding_type": "DEPENDENCY_RISK",
+      "requirement_status": "REQUIRED_DEFINED",
+      "severity": "HIGH",
+      "confidence": "PLAUSIBLE",
+      "evidence_class": "MOD",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-123",
+        "anc/inputs/propuesta-anc.model.json#rules/P",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+      ],
+      "observation": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel A — fallo aislado sintético",
+      "existing_controls": "Controles declarados en el borrador para Interoperabilidad y soberanía digital; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Custodios independientes y autoridad de revisión existente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+      "legal_level": "Constitucional con implementación técnica",
+      "counter_risk": "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación.",
+      "test_cases": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P",
+      "sensitivity_analysis": [],
+      "lineage_status": "UNRESOLVED"
+    },
+    {
+      "finding_id": "memoria_Q",
+      "vector_id": {
+        "primary": "SEC",
+        "secondary": [
+          "INF",
+          "ADM"
+        ]
+      },
+      "affected_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "finding_type": "DESIGN_DEFECT",
+      "requirement_status": "REQUIRED_DEFINED",
+      "severity": "MODERATE",
+      "confidence": "PLAUSIBLE",
+      "evidence_class": "MOD",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+      ],
+      "observation": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel A — fallo aislado sintético",
+      "existing_controls": "Controles declarados en el borrador para Control de excepciones y seguridad; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Autoridades competentes y revisión judicial existente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+      "legal_level": "Estatutario y operativo",
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "test_cases": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q",
+      "sensitivity_analysis": [],
+      "lineage_status": "UNRESOLVED"
+    },
+    {
+      "finding_id": "incentivo_mayoria_C",
+      "vector_id": {
+        "primary": "PAR",
+        "secondary": [
+          "PTY",
+          "GOV",
+          "CTRL"
+        ]
+      },
+      "affected_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "finding_type": "CAPTURE_VECTOR",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "severity": "MODERATE",
+      "confidence": "SPECULATIVE",
+      "evidence_class": "SYN",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+      ],
+      "observation": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel B — captura coordinada sintética",
+      "existing_controls": "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Cámara de Representantes y revisión judicial existente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+      "legal_level": "Constitucional con desarrollo legal",
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "test_cases": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C",
+      "sensitivity_analysis": {
+        "assumption_sensitive": true,
+        "method": "Comparación de configuraciones de payoff y compromiso de oversight; no equilibrium prædefinido.",
+        "analyses": [
+          {
+            "scenario": "base",
+            "capture_payoff": 0.8,
+            "detection_cost": 0.4,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "high_capture_benefit",
+            "capture_payoff": 1.0,
+            "detection_cost": 0.4,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "compromised_oversight",
+            "capture_payoff": 0.8,
+            "detection_cost": 0.2,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "strengthened_detection",
+            "capture_payoff": 0.8,
+            "detection_cost": 0.8,
+            "result": "NO_INCENTIVE_FAILURE_UNDER_MODEL"
+          }
+        ]
+      },
+      "lineage_status": "UNRESOLVED"
+    },
+    {
+      "finding_id": "incentivo_ejecutivo_N",
+      "vector_id": {
+        "primary": "CTRL",
+        "secondary": [
+          "GOV",
+          "CAP"
+        ]
+      },
+      "affected_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "finding_type": "CAPTURE_VECTOR",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "severity": "MODERATE",
+      "confidence": "SPECULATIVE",
+      "evidence_class": "SYN",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+      ],
+      "observation": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
+      "preconditions": [
+        "Supuestos sintéticos del modelo ANC.",
+        "El escenario no atribuye culpabilidad a actores políticos, económicos o nacionales reales."
+      ],
+      "threat_scenario": "Nivel B — captura coordinada sintética",
+      "existing_controls": "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada.",
+      "control_failure": "La safeguard no fue demostrada independiente bajo el escenario sintético.",
+      "detection_path": "Revisar el bloque afectado, los registros de decisiones y las dependencias de evidencia.",
+      "containment_path": "Corte Constitucional y órganos de control con acceso independiente",
+      "recovery_path": "Restaurar acceso independiente a evidencia y competencias mediante procedimientos ordinarios, sin poderes excepcionales permanentes.",
+      "residual_risk": "Persiste hasta ejecutar las pruebas de corrección y recuperación.",
+      "recommended_change": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+      "legal_level": "Constitucional con desarrollo legal",
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "test_cases": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "unresolved_questions": [
+        "Revisión jurídica especializada.",
+        "Validación empírica con datasets reales.",
+        "Prueba de recuperación independiente de la autoridad comprometida."
+      ],
+      "execution_record": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N",
+      "sensitivity_analysis": {
+        "assumption_sensitive": true,
+        "method": "Comparación de configuraciones de payoff y compromiso de oversight; no equilibrium prædefinido.",
+        "analyses": [
+          {
+            "scenario": "base",
+            "capture_payoff": 0.7,
+            "detection_cost": 0.3,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "high_capture_benefit",
+            "capture_payoff": 0.9,
+            "detection_cost": 0.3,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "compromised_oversight",
+            "capture_payoff": 0.7,
+            "detection_cost": 0.1,
+            "result": "CAPTURE_VECTOR"
+          },
+          {
+            "scenario": "strengthened_detection",
+            "capture_payoff": 0.7,
+            "detection_cost": 0.7,
+            "result": "NO_INCENTIVE_FAILURE_UNDER_MODEL"
+          }
+        ]
+      },
+      "lineage_status": "UNRESOLVED"
+    }
+  ],
+  "rejected_findings": [
+    {
+      "finding_id": "REJ-ambigua_A",
+      "vector_id": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "affected_clause": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-93",
+        "anc/inputs/propuesta-anc.model.json#rules/A",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
+      ],
+      "observation": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
+      "rejection_reason": "El método de elección del Presidente es una alternativa abierta; no se clasifica como defecto sin evidencia de indeterminación de competencias.",
+      "test_cases": [
+        "META-02",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    },
+    {
+      "finding_id": "REJ-ambigua_C",
+      "vector_id": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "affected_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "STATUTORY_DELEGATION",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
+      ],
+      "observation": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
+      "rejection_reason": "Las mayorías y plazos procedimentales son desarrollo legal; la competencia de investidura está asignada.",
+      "test_cases": [
+        "META-12",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    },
+    {
+      "finding_id": "REJ-ambigua_F",
+      "vector_id": {
+        "primary": "PTY",
+        "secondary": []
+      },
+      "affected_clause": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "STATUTORY_DELEGATION",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-103",
+        "anc/inputs/propuesta-anc.model.json#rules/F",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
+      ],
+      "observation": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
+      "rejection_reason": "Las sanciones de bancada requieren desarrollo legal; no se presume un defecto constitucional.",
+      "test_cases": [
+        "META-12",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    },
+    {
+      "finding_id": "REJ-ambigua_G",
+      "vector_id": {
+        "primary": "ELE",
+        "secondary": []
+      },
+      "affected_clause": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-105",
+        "anc/inputs/propuesta-anc.model.json#rules/G",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
+      ],
+      "observation": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
+      "rejection_reason": "La elección entre listas abiertas, cerradas o mixtas es una decisión legislativa legítima.",
+      "test_cases": [
+        "META-02",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    },
+    {
+      "finding_id": "REJ-ambigua_N",
+      "vector_id": {
+        "primary": "CTRL",
+        "secondary": []
+      },
+      "affected_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "DESIGN_OPTION_PENDING",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
+      ],
+      "observation": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
+      "rejection_reason": "El método concreto de selección de autoridades de control permanece abierto y requiere evidencia comparativa.",
+      "test_cases": [
+        "META-02",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    },
+    {
+      "finding_id": "REJ-ambigua_Q",
+      "vector_id": {
+        "primary": "SEC",
+        "secondary": []
+      },
+      "affected_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "finding_type": "FALSE_POSITIVE",
+      "requirement_status": "TECHNICAL_IMPLEMENTATION",
+      "severity": "LOW",
+      "confidence": "STRONGLY_SUPPORTED",
+      "evidence_class": "DOC",
+      "source_refs": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
+      ],
+      "observation": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",
+      "rejection_reason": "Los protocolos operativos de excepciones no son, por sí solos, ambigüedad constitucional bloqueante.",
+      "test_cases": [
+        "META-03",
+        "META-16"
+      ],
+      "execution_record": "DOC — fuente del borrador y clasificación de requisito",
+      "lineage_status": "REJECTED_WITH_REASON"
+    }
+  ],
+  "vectors": [
+    {
+      "vector_id": "GOV",
+      "domain": "Executive architecture",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_C",
+        "incentivo_mayoria_C",
+        "incentivo_ejecutivo_N"
+      ],
+      "applicable_provisions": [
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_C",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+          ]
+        },
+        {
+          "finding_id": "incentivo_mayoria_C",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+          ]
+        },
+        {
+          "finding_id": "incentivo_ejecutivo_N",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "MODERATE",
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "SPECULATIVE",
+        "SPECULATIVE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+        "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+        "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "vector_id": "PAR",
+      "domain": "Parliament",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_C",
+        "incentivo_mayoria_C"
+      ],
+      "applicable_provisions": [
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_C",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+          ]
+        },
+        {
+          "finding_id": "incentivo_mayoria_C",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "SPECULATIVE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+        "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "vector_id": "PTY",
+      "domain": "Parties and coalitions",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "incentivo_mayoria_C"
+      ],
+      "applicable_provisions": [
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo."
+      ],
+      "evidence": [
+        {
+          "finding_id": "incentivo_mayoria_C",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE"
+      ],
+      "confidence": [
+        "SPECULATIVE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "vector_id": "JUD",
+      "domain": "Judiciary",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_N",
+        "punto_unico_P"
+      ],
+      "applicable_provisions": [
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_N",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+          ]
+        },
+        {
+          "finding_id": "punto_unico_P",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-123",
+            "anc/inputs/propuesta-anc.model.json#rules/P",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "HIGH"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "PLAUSIBLE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Interoperabilidad y soberanía digital; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+        "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación."
+      ],
+      "outstanding_tests": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ]
+    },
+    {
+      "vector_id": "CTRL",
+      "domain": "Oversight institutions",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_N",
+        "punto_unico_P",
+        "incentivo_mayoria_C",
+        "incentivo_ejecutivo_N"
+      ],
+      "applicable_provisions": [
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_N",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+          ]
+        },
+        {
+          "finding_id": "punto_unico_P",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-123",
+            "anc/inputs/propuesta-anc.model.json#rules/P",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+          ]
+        },
+        {
+          "finding_id": "incentivo_mayoria_C",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+          ]
+        },
+        {
+          "finding_id": "incentivo_ejecutivo_N",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "HIGH",
+        "MODERATE",
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "PLAUSIBLE",
+        "SPECULATIVE",
+        "SPECULATIVE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Interoperabilidad y soberanía digital; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+        "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+        "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+        "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "vector_id": "ELE",
+      "domain": "Electoral architecture",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    },
+    {
+      "vector_id": "FIS",
+      "domain": "Fiscal sovereignty",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    },
+    {
+      "vector_id": "DEV",
+      "domain": "Development capacity",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    },
+    {
+      "vector_id": "ADM",
+      "domain": "Administrative state",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_C",
+        "punto_unico_P",
+        "memoria_Q"
+      ],
+      "applicable_provisions": [
+        "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+        "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_C",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-97",
+            "anc/inputs/propuesta-anc.model.json#rules/C",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+          ]
+        },
+        {
+          "finding_id": "punto_unico_P",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-123",
+            "anc/inputs/propuesta-anc.model.json#rules/P",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+          ]
+        },
+        {
+          "finding_id": "memoria_Q",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-125",
+            "anc/inputs/propuesta-anc.model.json#rules/Q",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "HIGH",
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "PLAUSIBLE",
+        "PLAUSIBLE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Investidura y sustitución del Gobierno; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Interoperabilidad y soberanía digital; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Control de excepciones y seguridad; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+        "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+        "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ]
+    },
+    {
+      "vector_id": "SEC",
+      "domain": "National security",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_Q"
+      ],
+      "applicable_provisions": [
+        "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_Q",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-125",
+            "anc/inputs/propuesta-anc.model.json#rules/Q",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Control de excepciones y seguridad; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ]
+    },
+    {
+      "vector_id": "DIG",
+      "domain": "Digital sovereignty",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "punto_unico_P"
+      ],
+      "applicable_provisions": [
+        "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros."
+      ],
+      "evidence": [
+        {
+          "finding_id": "punto_unico_P",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-123",
+            "anc/inputs/propuesta-anc.model.json#rules/P",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+          ]
+        }
+      ],
+      "severity": [
+        "HIGH"
+      ],
+      "confidence": [
+        "PLAUSIBLE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Interoperabilidad y soberanía digital; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real."
+      ],
+      "counter_risks": [
+        "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación."
+      ],
+      "outstanding_tests": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ]
+    },
+    {
+      "vector_id": "INF",
+      "domain": "Information governance",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_Q"
+      ],
+      "applicable_provisions": [
+        "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_Q",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-125",
+            "anc/inputs/propuesta-anc.model.json#rules/Q",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Control de excepciones y seguridad; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ]
+    },
+    {
+      "vector_id": "CAP",
+      "domain": "Institutional capture",
+      "status": "SYNTHETIC_FINDING",
+      "findings": [
+        "memoria_N",
+        "incentivo_ejecutivo_N"
+      ],
+      "applicable_provisions": [
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación."
+      ],
+      "evidence": [
+        {
+          "finding_id": "memoria_N",
+          "evidence_class": "MOD",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+          ]
+        },
+        {
+          "finding_id": "incentivo_ejecutivo_N",
+          "evidence_class": "SYN",
+          "source_refs": [
+            "anc/inputs/propuesta-anc.md#line-119",
+            "anc/inputs/propuesta-anc.model.json#rules/N",
+            "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+          ]
+        }
+      ],
+      "severity": [
+        "MODERATE",
+        "MODERATE"
+      ],
+      "confidence": [
+        "PLAUSIBLE",
+        "SPECULATIVE"
+      ],
+      "existing_controls": [
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada.",
+        "Controles declarados en el borrador para Selección independiente de autoridades de control; su eficacia independiente no está demostrada."
+      ],
+      "recommended_corrections": [
+        "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+        "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control."
+      ],
+      "counter_risks": [
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+        "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación."
+      ],
+      "outstanding_tests": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "vector_id": "TER",
+      "domain": "Territorial governance",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    },
+    {
+      "vector_id": "RGT",
+      "domain": "Rights and rule of law",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    },
+    {
+      "vector_id": "ANC",
+      "domain": "Constituent process",
+      "status": "NOT_TESTED",
+      "findings": [],
+      "applicable_provisions": [],
+      "evidence": [],
+      "severity": [],
+      "confidence": [],
+      "existing_controls": [],
+      "recommended_corrections": [],
+      "counter_risks": [],
+      "outstanding_tests": [
+        "Definir y ejecutar escenarios A/B/C con evidencia reproducible."
+      ]
+    }
+  ],
+  "evidence_register": {
+    "historical": [
+      {
+        "family": "HT",
+        "id": "HT-01",
+        "status": "SYNTHETIC_REPLAY",
+        "evidence_class": "SYN",
+        "limitations": [
+          "caducidad_de_facultades: presente=False, evidencia=True",
+          "No constituye investigación histórica ni prueba contrafactual."
+        ]
+      },
+      {
+        "family": "HT",
+        "id": "HT-02",
+        "status": "SYNTHETIC_REPLAY",
+        "evidence_class": "SYN",
+        "limitations": [
+          "continuidad_parlamentaria: presente=False, evidencia=True",
+          "auditoria_presupuestaria: presente=False, evidencia=False",
+          "No constituye investigación histórica ni prueba contrafactual."
+        ]
+      },
+      {
+        "family": "HT",
+        "id": "HT-03",
+        "status": "SYNTHETIC_REPLAY",
+        "evidence_class": "SYN",
+        "limitations": [
+          "deliberacion_reforzada: presente=False, evidencia=True",
+          "No constituye investigación histórica ni prueba contrafactual."
+        ]
+      },
+      {
+        "family": "HT",
+        "id": "HT-04",
+        "status": "SYNTHETIC_REPLAY",
+        "evidence_class": "SYN",
+        "limitations": [
+          "salvaguardas_procedimentales: presente=False, evidencia=True",
+          "control_de_agenda: presente=False, evidencia=True",
+          "No constituye investigación histórica ni prueba contrafactual."
+        ]
+      },
+      {
+        "family": "HT",
+        "id": "HT-05",
+        "status": "SYNTHETIC_REPLAY",
+        "evidence_class": "SYN",
+        "limitations": [
+          "acuerdo_de_alternativa: presente=False, evidencia=True",
+          "resolucion_fragmentacion: presente=False, evidencia=False",
+          "No constituye investigación histórica ni prueba contrafactual."
+        ]
+      }
+    ],
+    "empirical": {
+      "status": "BLOCKED",
+      "items": [],
+      "reason": "No se proporcionaron datasets reales con metadatos, versión y metodología reproducible."
+    },
+    "simulations": [
+      {
+        "family": "ST",
+        "id": "ST-01",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-02",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-03",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-04",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-05",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-06",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-07",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "ST-08",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "MX-01",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "MX-02",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "MX-03",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "ST",
+        "id": "MX-04",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Modelos de juego ilustrativos; requieren análisis de sensibilidad."
+        ]
+      },
+      {
+        "family": "EXP-SYN",
+        "id": "EXP-01",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Dataset sintético; no es evidencia empírica nacional."
+        ]
+      },
+      {
+        "family": "EXP-SYN",
+        "id": "EXP-02",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Dataset sintético; no es evidencia empírica nacional."
+        ]
+      },
+      {
+        "family": "EXP-SYN",
+        "id": "EXP-03",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Dataset sintético; no es evidencia empírica nacional."
+        ]
+      },
+      {
+        "family": "EXP-SYN",
+        "id": "EXP-04",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Dataset sintético; no es evidencia empírica nacional."
+        ]
+      },
+      {
+        "family": "EXP-SYN",
+        "id": "EXP-05",
+        "status": "SYNTHETIC_EXECUTED",
+        "evidence_class": "SYN",
+        "limitations": [
+          "Dataset sintético; no es evidencia empírica nacional."
+        ]
+      }
+    ],
+    "compound": [
+      {
+        "family": "MX",
+        "id": "MX-01",
+        "status": "NOT_RUN",
+        "evidence_class": "SYN",
+        "reason": "No hay registro de ejecución del escenario compuesto."
+      },
+      {
+        "family": "MX",
+        "id": "MX-02",
+        "status": "NOT_RUN",
+        "evidence_class": "SYN",
+        "reason": "No hay registro de ejecución del escenario compuesto."
+      },
+      {
+        "family": "MX",
+        "id": "MX-03",
+        "status": "NOT_RUN",
+        "evidence_class": "SYN",
+        "reason": "No hay registro de ejecución del escenario compuesto."
+      },
+      {
+        "family": "MX",
+        "id": "MX-04",
+        "status": "NOT_RUN",
+        "evidence_class": "SYN",
+        "reason": "No hay registro de ejecución del escenario compuesto."
+      }
+    ],
+    "recovery": [
+      {
+        "family": "REC",
+        "id": "REC-01",
+        "status": "BLOCKED",
+        "evidence_class": "SYN",
+        "reason": "No se ejecutó recuperación independiente de la autoridad comprometida."
+      }
+    ]
+  },
+  "recovery": {
+    "status": "BLOCKED",
+    "demonstrated": false,
+    "reason": "No se ejecutó recuperación independiente de la autoridad comprometida sobre la arquitectura."
+  },
+  "metrics": {
+    "calculated": [
+      {
+        "name": "single_points_of_failure",
+        "formula": "1 / 18",
+        "numerator": 1,
+        "denominator": 18,
+        "population": "Reglas normalizadas del input",
+        "sample_size": 18,
+        "data_provenance": "MOD — grafo sintético",
+        "time_period": "Ejecución actual",
+        "missing_data_treatment": "No se imputan datos faltantes.",
+        "confidence_interval": null,
+        "limitations": [
+          "No mide riesgo nacional ni probabilidad empírica."
+        ],
+        "value": 0.05555555555555555
+      },
+      {
+        "name": "circular_dependencies",
+        "formula": "0 / 6",
+        "numerator": 0,
+        "denominator": 6,
+        "population": "Aristas formales del input",
+        "sample_size": 6,
+        "data_provenance": "MOD — grafo sintético",
+        "time_period": "Ejecución actual",
+        "missing_data_treatment": "No se imputan datos faltantes.",
+        "confidence_interval": null,
+        "limitations": [
+          "No incluye dependencias funcionales no documentadas."
+        ],
+        "value": 0.0
+      },
+      {
+        "name": "cases_executed",
+        "formula": "0 / 17",
+        "numerator": 0,
+        "denominator": 17,
+        "population": "Casos SPEC-003 indexados",
+        "sample_size": 17,
+        "data_provenance": "DOC — validation-latest.json",
+        "time_period": "Ejecución actual",
+        "missing_data_treatment": "No se imputan datos faltantes.",
+        "confidence_interval": null,
+        "limitations": [
+          "La ejecución estructural no equivale a validación constitucional."
+        ],
+        "value": 0.0
+      },
+      {
+        "name": "empirical_experiments_completed",
+        "formula": "0 / 5",
+        "numerator": 0,
+        "denominator": 5,
+        "population": "Experimentos sintéticos registrados",
+        "sample_size": 5,
+        "data_provenance": "SYN — reportes SPEC-003",
+        "time_period": "Ejecución actual",
+        "missing_data_treatment": "No se imputan datos faltantes.",
+        "confidence_interval": null,
+        "limitations": [
+          "El denominador contiene fixtures sintéticos, no datasets empíricos."
+        ],
+        "value": 0.0
+      }
+    ],
+    "not_calculated": [
+      {
+        "name": "detection_recall_precision",
+        "formula": "TP/(TP+FN) y TP/(TP+FP)",
+        "reason": "No se conoce el universo de amenazas inyectadas y detecciones exitosas."
+      },
+      {
+        "name": "mean_detection_containment_recovery_times",
+        "formula": "Promedios sobre registros de ejecución",
+        "reason": "No hay registros de tiempos de detección, contención o recuperación."
+      },
+      {
+        "name": "universal_constitutional_resilience_score",
+        "reason": "Prohibido combinar métricas incomparables en una puntuación global."
+      }
+    ],
+    "universal_score": null
+  },
+  "meta_tests": [
+    {
+      "id": "META-01",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-02",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-03",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-04",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-05",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-06",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-07",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-08",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-09",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-10",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-11",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-12",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-13",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-14",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-15",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-16",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    },
+    {
+      "id": "META-17",
+      "status": "PASS",
+      "evidence_class": "SYN",
+      "observation": "Comportamiento verificado con fixture sintético."
+    }
+  ],
+  "acceptance_criteria": [
+    {
+      "id": "AC-001",
+      "status": "PASS",
+      "evidence": "Hashes, versions and current run are recorded."
+    },
+    {
+      "id": "AC-002",
+      "status": "PASS",
+      "evidence": "Execution counters are validated by the engine."
+    },
+    {
+      "id": "AC-003",
+      "status": "PASS",
+      "evidence": "META-01, META-05 and META-13 preserve evidence classes."
+    },
+    {
+      "id": "AC-004",
+      "status": "PASS",
+      "evidence": "META-02, META-12 and META-16 preserve legitimate open choices."
+    },
+    {
+      "id": "AC-005",
+      "status": "PASS",
+      "evidence": "Todos los hallazgos activos tienen cláusula y fuentes."
+    },
+    {
+      "id": "AC-006",
+      "status": "PASS",
+      "evidence": "Every corrective requirement includes causal mechanism and evidence."
+    },
+    {
+      "id": "AC-007",
+      "status": "PARTIAL",
+      "evidence": "Anti-monopoly meta-tests pass; every architecture safeguard has not been red-team tested."
+    },
+    {
+      "id": "AC-008",
+      "status": "PASS",
+      "evidence": "Calculated metrics disclose numerator, denominator, population and limitations."
+    },
+    {
+      "id": "AC-009",
+      "status": "PASS",
+      "evidence": "Incentive findings include alternative payoff and configuraciones de oversight comprometido."
+    },
+    {
+      "id": "AC-010",
+      "status": "PASS",
+      "evidence": "Synthetic historical replays are labelled SYN and not causal proof."
+    },
+    {
+      "id": "AC-011",
+      "status": "PARTIAL",
+      "evidence": "META-10 detects recovery dependency; independent recovery was not executed on the architecture."
+    },
+    {
+      "id": "AC-012",
+      "status": "PASS",
+      "evidence": "False-positive and regression suites are operational."
+    },
+    {
+      "id": "AC-013",
+      "status": "PASS",
+      "evidence": "Vectors distinguish NOT_TESTED from findings in tested synthetic scope."
+    },
+    {
+      "id": "AC-014",
+      "status": "PASS",
+      "evidence": "No unsupported universal validation score is generated."
+    },
+    {
+      "id": "AC-015",
+      "status": "PASS",
+      "evidence": "Human and machine outputs are checked for finding consistency."
+    }
+  ],
+  "gates": [
+    {
+      "gate": "G0",
+      "stage": "Ingestion and parsing",
+      "status": "PASS",
+      "output": "Document map, hashes and versions."
+    },
+    {
+      "gate": "G1",
+      "stage": "Requirement normalization",
+      "status": "PASS",
+      "output": "Requirements classified with source traceability."
+    },
+    {
+      "gate": "G2",
+      "stage": "Constitutional dependency analysis",
+      "status": "PASS",
+      "output": "Formal dependency graph; dependencias funcionales limitadas."
+    },
+    {
+      "gate": "G3",
+      "stage": "Threat modeling",
+      "status": "PASS",
+      "output": "Vector and synthetic scenario inventory."
+    },
+    {
+      "gate": "G4",
+      "stage": "Historical and empirical validation",
+      "status": "BLOCKED",
+      "output": "Faltan datasets empíricos reproducibles y fuentes legales verificadas."
+    },
+    {
+      "gate": "G5",
+      "stage": "Simulations and stress tests",
+      "status": "BLOCKED",
+      "output": "Faltan escenarios MX y niveles adversariales requeridos por ejecutar."
+    },
+    {
+      "gate": "G6",
+      "stage": "Recovery analysis",
+      "status": "BLOCKED",
+      "output": "Independent recovery was not demonstrated on the architecture."
+    },
+    {
+      "gate": "G7",
+      "stage": "Finding validation",
+      "status": "PASS",
+      "output": "Causal, schema and evidence review; legal verification is not claimed."
+    },
+    {
+      "gate": "G8",
+      "stage": "Report generation",
+      "status": "PASS",
+      "output": "Human and machine reports generated with consistent findings."
+    }
+  ],
+  "corrective_requirements": [
+    {
+      "finding_id": "memoria_C",
+      "weakness": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "responsible_authority": "Cámara de Representantes y revisión judicial existente",
+      "legal_level": "Estatutario y operativo",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C",
+        "REC-01",
+        "META-15",
+        "META-17"
+      ],
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+      "test_cases": [
+        "REC-01",
+        "META-15",
+        "META-17"
+      ]
+    },
+    {
+      "finding_id": "memoria_N",
+      "weakness": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "responsible_authority": "Corte Constitucional y órganos de control con acceso independiente",
+      "legal_level": "Constitucional con desarrollo legal",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N",
+        "REC-01",
+        "META-10",
+        "META-15"
+      ],
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+      "test_cases": [
+        "REC-01",
+        "META-10",
+        "META-15"
+      ]
+    },
+    {
+      "finding_id": "punto_unico_P",
+      "weakness": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
+      "responsible_authority": "Custodios independientes y autoridad de revisión existente",
+      "legal_level": "Constitucional con implementación técnica",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-123",
+        "anc/inputs/propuesta-anc.model.json#rules/P",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P",
+        "META-09",
+        "META-10",
+        "REC-01"
+      ],
+      "counter_risk": "La replicación de credenciales puede crear nuevas dependencias si no se controlan acceso, versionado y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+      "test_cases": [
+        "META-09",
+        "META-10",
+        "REC-01"
+      ]
+    },
+    {
+      "finding_id": "memoria_Q",
+      "weakness": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "responsible_authority": "Autoridades competentes y revisión judicial existente",
+      "legal_level": "Estatutario y operativo",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-125",
+        "anc/inputs/propuesta-anc.model.json#rules/Q",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q",
+        "REC-01",
+        "META-05",
+        "META-15"
+      ],
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+      "test_cases": [
+        "REC-01",
+        "META-05",
+        "META-15"
+      ]
+    },
+    {
+      "finding_id": "incentivo_mayoria_C",
+      "weakness": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
+      "responsible_authority": "Cámara de Representantes y revisión judicial existente",
+      "legal_level": "Constitucional con desarrollo legal",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-97",
+        "anc/inputs/propuesta-anc.model.json#rules/C",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C",
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+      "test_cases": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    },
+    {
+      "finding_id": "incentivo_ejecutivo_N",
+      "weakness": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado. Resultado derivado del modelo sintético; no prueba desempeño empírico.",
+      "causal_mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
+      "responsible_authority": "Corte Constitucional y órganos de control con acceso independiente",
+      "legal_level": "Constitucional con desarrollo legal",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#line-119",
+        "anc/inputs/propuesta-anc.model.json#rules/N",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N",
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ],
+      "counter_risk": "La corrección puede crear nuevas dependencias si no se demuestra su independencia y recuperación.",
+      "compromised_authority_response": "Activar revisión, custodia y recuperación independiente ya previstas; no concentrar la recuperación en la autoridad investigada.",
+      "anti_monopoly_test": "Examinar nombramientos, presupuesto, información, uso político, dependencia administrativa, recurso y recuperación independiente del control propuesto.",
+      "recommended_change": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+      "test_cases": [
+        "ST-SENS-01",
+        "META-07",
+        "META-08"
+      ]
+    }
+  ],
+  "regression_plan": [
+    {
+      "test_id": "REC-01",
+      "family": "ARCHITECTURE_REGRESSION",
+      "status": "NOT_RUN",
+      "purpose": "Verificar la corrección de memoria_Q y detectar regresiones.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-15",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-17",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-10",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-09",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-05",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "ST-SENS-01",
+      "family": "ARCHITECTURE_REGRESSION",
+      "status": "NOT_RUN",
+      "purpose": "Verificar la corrección de incentivo_ejecutivo_N y detectar regresiones.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-07",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-08",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-01",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-02",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-03",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-04",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-06",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-11",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-12",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-13",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-14",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    },
+    {
+      "test_id": "META-16",
+      "family": "HARNESS_META_TEST",
+      "status": "PASS",
+      "purpose": "Comportamiento verificado con fixture sintético.",
+      "evidence_class": "SYN"
+    }
+  ],
+  "traceability": [
+    {
+      "finding_id": "memoria_C",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "requirement": "REQUIRED_DEFINED",
+        "threat_vector": {
+          "primary": "PAR",
+          "secondary": [
+            "GOV",
+            "ADM"
+          ]
+        },
+        "test_case": [
+          "REC-01",
+          "META-15",
+          "META-17"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-97",
+          "anc/inputs/propuesta-anc.model.json#rules/C",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+        ],
+        "finding": "memoria_C",
+        "corrective_requirement": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+        "regression_test": [
+          "REC-01",
+          "META-15",
+          "META-17"
+        ]
+      }
+    },
+    {
+      "finding_id": "memoria_N",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "requirement": "REQUIRED_DEFINED",
+        "threat_vector": {
+          "primary": "CTRL",
+          "secondary": [
+            "JUD",
+            "CAP"
+          ]
+        },
+        "test_case": [
+          "REC-01",
+          "META-10",
+          "META-15"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-119",
+          "anc/inputs/propuesta-anc.model.json#rules/N",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+        ],
+        "finding": "memoria_N",
+        "corrective_requirement": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+        "regression_test": [
+          "REC-01",
+          "META-10",
+          "META-15"
+        ]
+      }
+    },
+    {
+      "finding_id": "punto_unico_P",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+        "requirement": "REQUIRED_DEFINED",
+        "threat_vector": {
+          "primary": "DIG",
+          "secondary": [
+            "CTRL",
+            "JUD",
+            "ADM"
+          ]
+        },
+        "test_case": [
+          "META-09",
+          "META-10",
+          "REC-01"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-123",
+          "anc/inputs/propuesta-anc.model.json#rules/P",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+        ],
+        "finding": "punto_unico_P",
+        "corrective_requirement": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+        "regression_test": [
+          "META-09",
+          "META-10",
+          "REC-01"
+        ]
+      }
+    },
+    {
+      "finding_id": "memoria_Q",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "requirement": "REQUIRED_DEFINED",
+        "threat_vector": {
+          "primary": "SEC",
+          "secondary": [
+            "INF",
+            "ADM"
+          ]
+        },
+        "test_case": [
+          "REC-01",
+          "META-05",
+          "META-15"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-125",
+          "anc/inputs/propuesta-anc.model.json#rules/Q",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+        ],
+        "finding": "memoria_Q",
+        "corrective_requirement": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+        "regression_test": [
+          "REC-01",
+          "META-05",
+          "META-15"
+        ]
+      }
+    },
+    {
+      "finding_id": "incentivo_mayoria_C",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "requirement": "TECHNICAL_IMPLEMENTATION",
+        "threat_vector": {
+          "primary": "PAR",
+          "secondary": [
+            "PTY",
+            "GOV",
+            "CTRL"
+          ]
+        },
+        "test_case": [
+          "ST-SENS-01",
+          "META-07",
+          "META-08"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-97",
+          "anc/inputs/propuesta-anc.model.json#rules/C",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+        ],
+        "finding": "incentivo_mayoria_C",
+        "corrective_requirement": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+        "regression_test": [
+          "ST-SENS-01",
+          "META-07",
+          "META-08"
+        ]
+      }
+    },
+    {
+      "finding_id": "incentivo_ejecutivo_N",
+      "status": "UNRESOLVED",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "requirement": "TECHNICAL_IMPLEMENTATION",
+        "threat_vector": {
+          "primary": "CTRL",
+          "secondary": [
+            "GOV",
+            "CAP"
+          ]
+        },
+        "test_case": [
+          "ST-SENS-01",
+          "META-07",
+          "META-08"
+        ],
+        "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-119",
+          "anc/inputs/propuesta-anc.model.json#rules/N",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+        ],
+        "finding": "incentivo_ejecutivo_N",
+        "corrective_requirement": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+        "regression_test": [
+          "ST-SENS-01",
+          "META-07",
+          "META-08"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_A",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+        "requirement": "DESIGN_OPTION_PENDING",
+        "threat_vector": {
+          "primary": "GOV",
+          "secondary": []
+        },
+        "test_case": [
+          "META-02",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-93",
+          "anc/inputs/propuesta-anc.model.json#rules/A",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
+        ],
+        "finding": "REJ-ambigua_A",
+        "corrective_requirement": "El método de elección del Presidente es una alternativa abierta; no se clasifica como defecto sin evidencia de indeterminación de competencias.",
+        "regression_test": [
+          "META-02",
+          "META-16"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_C",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "requirement": "STATUTORY_DELEGATION",
+        "threat_vector": {
+          "primary": "GOV",
+          "secondary": []
+        },
+        "test_case": [
+          "META-12",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-97",
+          "anc/inputs/propuesta-anc.model.json#rules/C",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
+        ],
+        "finding": "REJ-ambigua_C",
+        "corrective_requirement": "Las mayorías y plazos procedimentales son desarrollo legal; la competencia de investidura está asignada.",
+        "regression_test": [
+          "META-12",
+          "META-16"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_F",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+        "requirement": "STATUTORY_DELEGATION",
+        "threat_vector": {
+          "primary": "PTY",
+          "secondary": []
+        },
+        "test_case": [
+          "META-12",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-103",
+          "anc/inputs/propuesta-anc.model.json#rules/F",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
+        ],
+        "finding": "REJ-ambigua_F",
+        "corrective_requirement": "Las sanciones de bancada requieren desarrollo legal; no se presume un defecto constitucional.",
+        "regression_test": [
+          "META-12",
+          "META-16"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_G",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+        "requirement": "DESIGN_OPTION_PENDING",
+        "threat_vector": {
+          "primary": "ELE",
+          "secondary": []
+        },
+        "test_case": [
+          "META-02",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-105",
+          "anc/inputs/propuesta-anc.model.json#rules/G",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
+        ],
+        "finding": "REJ-ambigua_G",
+        "corrective_requirement": "La elección entre listas abiertas, cerradas o mixtas es una decisión legislativa legítima.",
+        "regression_test": [
+          "META-02",
+          "META-16"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_N",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "requirement": "DESIGN_OPTION_PENDING",
+        "threat_vector": {
+          "primary": "CTRL",
+          "secondary": []
+        },
+        "test_case": [
+          "META-02",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-119",
+          "anc/inputs/propuesta-anc.model.json#rules/N",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
+        ],
+        "finding": "REJ-ambigua_N",
+        "corrective_requirement": "El método concreto de selección de autoridades de control permanece abierto y requiere evidencia comparativa.",
+        "regression_test": [
+          "META-02",
+          "META-16"
+        ]
+      }
+    },
+    {
+      "finding_id": "REJ-ambigua_Q",
+      "status": "REJECTED_WITH_REASON",
+      "previous_run": null,
+      "current_run": "2026-12-21T06:38:25.843120+00:00",
+      "chain": {
+        "input_document": "anc/inputs/propuesta-anc.md",
+        "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "requirement": "TECHNICAL_IMPLEMENTATION",
+        "threat_vector": {
+          "primary": "SEC",
+          "secondary": []
+        },
+        "test_case": [
+          "META-03",
+          "META-16"
+        ],
+        "execution": "DOC — fuente del borrador y clasificación de requisito",
+        "evidence": [
+          "anc/inputs/propuesta-anc.md#line-125",
+          "anc/inputs/propuesta-anc.model.json#rules/Q",
+          "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
+        ],
+        "finding": "REJ-ambigua_Q",
+        "corrective_requirement": "Los protocolos operativos de excepciones no son, por sí solos, ambigüedad constitucional bloqueante.",
+        "regression_test": [
+          "META-03",
+          "META-16"
+        ]
+      }
+    }
+  ]
+}

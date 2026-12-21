@@ -1,0 +1,66 @@
+{
+  "spec_id": "SPEC-004",
+  "status": "PARTIAL",
+  "findings": 6,
+  "rejected_findings": 6,
+  "meta_tests_passed": 17,
+  "meta_tests_total": 17,
+  "gates": [
+    {
+      "gate": "G0",
+      "stage": "Ingestion and parsing",
+      "status": "PASS",
+      "output": "Document map, hashes and versions."
+    },
+    {
+      "gate": "G1",
+      "stage": "Requirement normalization",
+      "status": "PASS",
+      "output": "Requirements classified with source traceability."
+    },
+    {
+      "gate": "G2",
+      "stage": "Constitutional dependency analysis",
+      "status": "PASS",
+      "output": "Formal dependency graph; dependencias funcionales limitadas."
+    },
+    {
+      "gate": "G3",
+      "stage": "Threat modeling",
+      "status": "PASS",
+      "output": "Vector and synthetic scenario inventory."
+    },
+    {
+      "gate": "G4",
+      "stage": "Historical and empirical validation",
+      "status": "BLOCKED",
+      "output": "Faltan datasets empíricos reproducibles y fuentes legales verificadas."
+    },
+    {
+      "gate": "G5",
+      "stage": "Simulations and stress tests",
+      "status": "BLOCKED",
+      "output": "Faltan escenarios MX y niveles adversariales requeridos por ejecutar."
+    },
+    {
+      "gate": "G6",
+      "stage": "Recovery analysis",
+      "status": "BLOCKED",
+      "output": "Independent recovery was not demonstrated on the architecture."
+    },
+    {
+      "gate": "G7",
+      "stage": "Finding validation",
+      "status": "PASS",
+      "output": "Causal, schema and evidence review; legal verification is not claimed."
+    },
+    {
+      "gate": "G8",
+      "stage": "Report generation",
+      "status": "PASS",
+      "output": "Human and machine reports generated with consistent findings."
+    }
+  ],
+  "report": "reports/report.md",
+  "machine_output": "reports/machine-output.json"
+}

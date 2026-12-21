@@ -9,6 +9,7 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 ## Contenido
 
 - [SPEC-003](specs/SPEC-003/specification.md): especificación normativa.
+- [SPEC-004](specs/SPEC-004/specification.md): harness de seguridad constitucional, evidencia y validación adversarial.
 - [ANC — Input, Process y Outcome](anc/README.md): propuesta de arquitectura y evaluación de seguridad soberana.
 - [Harness SPEC-003](harness/SPEC-003/README.md): manifiesto, casos, scripts y reportes.
 - [Requisitos](requirements/README.md): correcciones versionadas del SPEC-002.
@@ -20,5 +21,6 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 python3 -B harness/SPEC-003/scripts/run_all.py
 python3 -B harness/SPEC-003/scripts/build_report.py
 python3 -B harness/SPEC-003/scripts/run_synthetic.py
+python3 -B harness/SPEC-004/scripts/run_spec004.py
 python3 -B -m unittest discover -s tests -v
 ```
