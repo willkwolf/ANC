@@ -7,6 +7,10 @@ on:
     paths:
       - ".github/workflows/publish-report.yml"
       - "harness/SPEC-003/scripts/**"
+      - "harness/SPEC-004/scripts/**"
+      - "harness/SPEC-004/manifest.json"
+      - "harness/SPEC-004/README.md"
+      - "specs/SPEC-004/**"
       - "anc/**"
       - "harness/SPEC-003/manifest.json"
       - "harness/SPEC-003/cases/**"
@@ -41,6 +45,8 @@ jobs:
         run: python3 -B harness/SPEC-003/scripts/build_report.py
       - name: Ejecutar pipeline sintético
         run: python3 -B harness/SPEC-003/scripts/run_synthetic.py
+      - name: Ejecutar SPEC-004
+        run: python3 -B harness/SPEC-004/scripts/run_spec004.py
       - name: Ejecutar pruebas
         run: python3 -B -m unittest discover -s tests -v
       - name: Detect open PR
@@ -82,10 +88,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harness/SPEC-003/reports
+          git add harness/SPEC-003/reports harness/SPEC-004/reports
           if git diff --cached --quiet; then
             echo "No hay cambios en los reportes."
             exit 0
           fi
-          git commit -m "docs: actualizar informe de investigación SPEC-003"
+          git commit -m "docs: actualizar informes de investigación SPEC-003 y SPEC-004"
           git push origin "HEAD:${BRANCH}"

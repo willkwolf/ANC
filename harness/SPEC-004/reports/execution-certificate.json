@@ -1,0 +1,56 @@
+{
+  "spec_id": "SPEC-004",
+  "harness_version": "0.1.0",
+  "status": "PARTIAL",
+  "input_documents": [
+    {
+      "path": "specs/SPEC-004/specification.md",
+      "sha256": "83a8acceb41f3eef976ceffba3b0a69849ffe0bc5d13147d74db1237cc4bc492"
+    },
+    {
+      "path": "anc/inputs/propuesta-anc.md",
+      "sha256": "8d4227a1965cd75573babd583818be1f7ce8c716bc226e6fded26e9b6fc8ca5e"
+    },
+    {
+      "path": "anc/inputs/propuesta-anc.model.json",
+      "sha256": "2cc88ce2d9a7b2c999bd57cc079dcbae92c69ac0276601ca0199e48a8407b6b3"
+    },
+    {
+      "path": "harness/SPEC-003/manifest.json",
+      "sha256": "8e8ab0690adca053d3c94face04b0eb1b62c884586393f5873497780cdc3667a"
+    },
+    {
+      "path": "harness/SPEC-003/reports/validation-latest.json",
+      "sha256": "164033f52d386e19aedcd3a839ce31e8b43a29f9a37114bb9346ae8d3724764d"
+    }
+  ],
+  "dataset_versions": {
+    "synthetic": "SPEC-003 synthetic fixtures",
+    "empirical": "no suministrados"
+  },
+  "execution_timestamp": "2026-12-21T06:38:25.843120+00:00",
+  "counters": {
+    "cases_indexed": 17,
+    "cases_prepared": 17,
+    "cases_executed": 0,
+    "cases_passed": 0,
+    "cases_failed": 0,
+    "cases_blocked": 17,
+    "cases_skipped": 0,
+    "cases_invalidated_missing_evidence": 0,
+    "experiments_executed": 5,
+    "empirical_experiments_completed": 0
+  },
+  "errors": [],
+  "warnings": [
+    "G4, G5 y G6 están BLOCKED por falta de evidencia empírica, escenarios compostos y recuperación independiente.",
+    "Las dependencias funcionales no documentadas no pueden certificarse.",
+    "No se afirma verificación jurídica especializada."
+  ],
+  "execution_layers": {
+    "structural": "PREPARED",
+    "synthetic": "EXECUTED",
+    "historical": "SYNTHETIC_REPLAY",
+    "empirical": "BLOCKED"
+  }
+}

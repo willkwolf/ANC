@@ -9,7 +9,7 @@ Las skills son acciones repetibles versionadas como archivos. Un agente debe lee
 | `add-case` | `add-case/SKILL.md` | Agregar un caso HT, ST o MX |
 | `register-correction` | `register-correction/SKILL.md` | Registrar una corrección al SPEC-002 |
 | `run-experiment` | `run-experiment/SKILL.md` | Preparar o ejecutar EXP-01 a EXP-05 |
-| `run-research-pipeline` | `run-research-pipeline/SKILL.md` | Ejecutar los pipelines estructural, sintético y ANC; generar informes con limitaciones |
+| `run-research-pipeline` | `run-research-pipeline/SKILL.md` | Ejecutar los pipelines estructural, sintético, ANC y SPEC-004; generar informes con limitaciones |
 
 ## Reglas
 

@@ -1,0 +1,37 @@
+{
+  "spec_id": "SPEC-004",
+  "title": "Constitutional Security Harness",
+  "version": "0.1.0",
+  "status": "implemented_with_partial_project_evidence",
+  "specification": "specs/SPEC-004/specification.md",
+  "input": {
+    "constitutional_draft": "anc/inputs/propuesta-anc.md",
+    "normalized_model": "anc/inputs/propuesta-anc.model.json",
+    "spec003_manifest": "harness/SPEC-003/manifest.json",
+    "spec003_validation": "harness/SPEC-003/reports/validation-latest.json",
+    "anc_report": "harness/SPEC-003/reports/anc/security-report.json"
+  },
+  "scripts": {
+    "run": "scripts/run_spec004.py",
+    "engine": "scripts/spec004_engine.py",
+    "reporting": "scripts/spec004_reporting.py"
+  },
+  "outputs": {
+    "certificate": "reports/execution-certificate.json",
+    "findings": "reports/findings.json",
+    "meta_tests": "reports/meta-tests.json",
+    "traceability": "reports/traceability.json",
+    "machine_output": "reports/machine-output.json",
+    "human_report": "reports/report.md",
+    "summary": "reports/summary.json"
+  },
+  "evidence_classes": ["SYN", "DOC", "HIS", "EMP", "MOD", "LEG", "INF"],
+  "vectors": ["GOV", "PAR", "PTY", "JUD", "CTRL", "ELE", "FIS", "DEV", "ADM", "SEC", "DIG", "INF", "CAP", "TER", "RGT", "ANC"],
+  "meta_tests": [ "META-01", "META-02", "META-03", "META-04", "META-05", "META-06", "META-07", "META-08", "META-09", "META-10", "META-11", "META-12", "META-13", "META-14", "META-15", "META-16", "META-17" ],
+  "gates": ["G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7", "G8"],
+  "limitations": [
+    "La evaluación del proyecto es PARTIAL porque faltan datasets empíricos reproducibles, escenarios compostos y recuperación independiente.",
+    "Los resultados sintéticos no constituyen evidencia histórica o empírica.",
+    "No se afirma verificación jurídica especializada."
+  ]
+}

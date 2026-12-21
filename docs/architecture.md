@@ -18,7 +18,9 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── specs/
 │   ├── SPEC-002/
 │   │   └── specification.md
-│   └── SPEC-003/
+│   ├── SPEC-003/
+│   │   └── specification.md
+│   └── SPEC-004/
 │       └── specification.md
 ├── requirements/
 │   ├── README.md
@@ -30,7 +32,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       ├── propuesta-anc.md
 │       └── propuesta-anc.model.json
 ├── harness/
-│   └── SPEC-003/
+│   ├── SPEC-003/
 │       ├── README.md
 │       ├── manifest.json
 │       ├── cases/
@@ -58,6 +60,11 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   └── build_synthetic_report.py
 │       └── reports/
 │           └── anc/
+│   └── SPEC-004/
+│       ├── README.md
+│       ├── manifest.json
+│       ├── scripts/
+│       └── reports/
 ├── skills/
 │   ├── README.md
 │   └── <skill-id>/
@@ -87,6 +94,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
 7. `run_anc.py` lee la propuesta y su modelo lateral de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora, recomendaciones por artículo, texto exacto de la fuente y una secuencia de estrés en `reports/anc/`.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+9. SPEC-004 ejecuta sus gates G0–G8, meta-pruebas META-01–META-17 y genera certificado, hallazgos, trazabilidad y reportes humano/máquina en `harness/SPEC-004/reports/`; la evaluación del proyecto queda `PARTIAL` mientras falten evidencia empírica, escenarios compostos y recuperación independiente.
 
 ## Contrato de un caso
 
@@ -134,3 +142,4 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
+- SPEC-004 tiene meta-pruebas operativas, pero la validación del proyecto es `PARTIAL` porque las compuertas G4, G5 y G6 están en estado `BLOCKED`.

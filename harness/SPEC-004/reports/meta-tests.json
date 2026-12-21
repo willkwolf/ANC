@@ -1,0 +1,104 @@
+[
+  {
+    "id": "META-01",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-02",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-03",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-04",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-05",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-06",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-07",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-08",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-09",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-10",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-11",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-12",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-13",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-14",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-15",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-16",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  },
+  {
+    "id": "META-17",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Comportamiento verificado con fixture sintético."
+  }
+]

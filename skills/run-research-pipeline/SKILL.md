@@ -20,6 +20,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
    python3 -B harness/SPEC-003/scripts/build_report.py
    python3 -B harness/SPEC-003/scripts/run_anc.py
    python3 -B harness/SPEC-003/scripts/run_synthetic.py
+   python3 -B harness/SPEC-004/scripts/run_spec004.py
    python3 -B -m unittest discover -s tests -v
    ```
 
@@ -33,6 +34,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
 - Informe Markdown en `reports/research-report.md`.
 - Informe de seguridad ANC en `reports/anc/security-report.md`, resultados JSON en `reports/anc/` y recomendaciones vinculadas a los artículos del input.
 - Resultados sintéticos, evaluación ANC consolidada, limitaciones y errores en `reports/synthetic-report.md`.
+- Certificado, hallazgos, meta-pruebas, trazabilidad y reportes SPEC-004 en `harness/SPEC-004/reports/`.
 - Resultado de tests.
 - `publish-info.json` cuando el workflow de publicación commitea en remoto.
 
