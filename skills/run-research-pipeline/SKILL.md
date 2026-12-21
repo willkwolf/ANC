@@ -23,7 +23,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
    python3 -B -m unittest discover -s tests -v
    ```
 
-3. Revisa `harness/SPEC-003/reports/research-report.md`, `harness/SPEC-003/reports/anc/security-report.md` y `harness/SPEC-003/reports/synthetic-report.md`, incluyendo fallas, cadenas causales, limitaciones y errores.
+3. Revisa `harness/SPEC-003/reports/research-report.md`, `harness/SPEC-003/reports/anc/security-report.md` y `harness/SPEC-003/reports/synthetic-report.md`, incluyendo fallas, cadenas causales, recomendaciones por artículo, limitaciones y errores.
 4. Para publicar en remoto, haz push en una rama `vibe/**` con cambios en scripts, casos, manifiesto, requisitos o tests. El workflow `publish-report.yml` generará y commiteará los reportes automáticamente; si existe un PR abierto, no commitea y utiliza los artefactos de CI. En `main`, `publish-main.yml` ejecuta el pipeline y commitea solo los reportes modificados, sin force-push.
 
 ## Salidas
@@ -31,7 +31,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
 - `validation-latest.json`.
 - Reportes JSON de los casos en `reports/cases/`.
 - Informe Markdown en `reports/research-report.md`.
-- Informe de seguridad ANC en `reports/anc/security-report.md` y resultados JSON en `reports/anc/`.
+- Informe de seguridad ANC en `reports/anc/security-report.md`, resultados JSON en `reports/anc/` y recomendaciones vinculadas a los artículos del input.
 - Resultados sintéticos, evaluación ANC consolidada, limitaciones y errores en `reports/synthetic-report.md`.
 - Resultado de tests.
 - `publish-info.json` cuando el workflow de publicación commitea en remoto.

@@ -17,8 +17,15 @@ class AncPipelineTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
+        source = (ROOT / "anc" / "inputs" / "propuesta-anc.md").read_text(encoding="utf-8")
+        self.assertIn("Arquitectura constitucional del Estado soberano", source)
+        self.assertTrue((ROOT / "anc" / "inputs" / "propuesta-anc.model.json").is_file())
+
         reports = ROOT / "harness" / "SPEC-003" / "reports"
         anc = json.loads((reports / "anc" / "security-report.json").read_text(encoding="utf-8"))
+        self.assertEqual(anc["document_id"], "ANC-ANTEPROYECTO-001")
+        self.assertEqual(anc["input"]["source_document"], "propuesta-anc.md")
+        self.assertEqual(anc["input"]["model"], "propuesta-anc.model.json")
         self.assertTrue(anc["synthetic"])
         self.assertTrue(anc["not_empirical"])
         self.assertEqual(anc["status"], "failures_detected")
@@ -29,12 +36,23 @@ class AncPipelineTests(unittest.TestCase):
             self.assertGreaterEqual(len(failure["causal_chain"]), 2)
             self.assertTrue(failure["improvement_vector"])
 
-        single_point = next(failure for failure in anc["failures"] if failure["id"] == "punto_unico_REG-004")
+        single_point = next(failure for failure in anc["failures"] if failure["id"] == "punto_unico_P")
         self.assertEqual(single_point["severity"], 0.5)
+
+        recommendations = anc["recommendations"]
+        self.assertEqual(len(recommendations), len(anc["failures"]))
+        failure_ids = {failure["id"] for failure in anc["failures"]}
+        required_fields = {"failure_id", "article", "problem", "mechanism", "effects", "correction"}
+        for recommendation in recommendations:
+            self.assertTrue(required_fields <= recommendation.keys())
+            self.assertIn(recommendation["failure_id"], failure_ids)
+            self.assertIn("Campo JSON", recommendation["correction"])
 
         synthetic_report = (reports / "synthetic-report.md").read_text(encoding="utf-8")
         self.assertIn("Evaluación de seguridad ANC", synthetic_report)
         self.assertIn("Fallas y cadenas causales", synthetic_report)
+        self.assertIn("Recomendaciones sobre el input ANC", synthetic_report)
+        self.assertIn("| Hallazgo | Artículo/regla ANC |", synthetic_report)
         aggregated = json.loads((reports / "synthetic-results.json").read_text(encoding="utf-8"))
         self.assertTrue(aggregated["not_empirical"])
         self.assertIn("anc", aggregated)

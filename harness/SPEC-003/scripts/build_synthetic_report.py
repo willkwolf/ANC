@@ -140,6 +140,19 @@ def main():
         ])
         for failure in anc_detail["failures"]:
             lines.append(f"| {failure['id']} | {failure['type']} | {failure['severity']} | {' → '.join(failure['causal_chain'])} |")
+    if anc_detail.get("recommendations"):
+        lines.extend([
+            "",
+            "### Recomendaciones sobre el input ANC",
+            "",
+            "| Hallazgo | Artículo/regla ANC | Problema | Mecanismo causal | Efectos no deseados | Corrección sugerida |",
+            "|---|---|---|---|---|---|",
+        ])
+        for recommendation in anc_detail["recommendations"]:
+            lines.append(
+                f"| {recommendation['failure_id']} | {recommendation['article']} | {recommendation['problem']} | "
+                f"{recommendation['mechanism']} | {recommendation['effects']} | {recommendation['correction']} |"
+            )
 
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)

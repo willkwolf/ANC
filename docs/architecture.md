@@ -27,7 +27,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── anc/
 │   ├── README.md
 │   └── inputs/
-│       └── propuesta-anc.md
+│       ├── propuesta-anc.md
+│       └── propuesta-anc.model.json
 ├── harness/
 │   └── SPEC-003/
 │       ├── README.md
@@ -84,7 +85,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. `run_anc.py` lee la propuesta de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora y una secuencia de estrés en `reports/anc/`.
+7. `run_anc.py` lee la propuesta y su modelo lateral de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora, recomendaciones por artículo y una secuencia de estrés en `reports/anc/`.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso

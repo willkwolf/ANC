@@ -2,13 +2,16 @@
 
 ## Macro proceso
 
-- **Input:** documento con la propuesta de una Asamblea Constituyente, reglas, organismos, dependencias, modificaciones e incentivos.
+- **Input:** anteproyecto de arquitectura constitucional y su modelo estructurado sintético.
 - **Process:** el harness somete la propuesta a estrés de seguridad soberana mediante un modelo secuencial de agentes, memoria y trazabilidad.
-- **Outcome:** informe de seguridad con fallas, vectores de mejora y cadenas causales que relacionan reglas ambiguas, incentivos cruzados, dependencias circulares y pérdida de memoria con riesgo de captura.
+- **Outcome:** informe de seguridad con fallas, cadenas causales, vectores de mejora y recomendaciones que vinculan cada mecanismo con los artículos o reglas del input.
 
 ## Formato de entrada
 
-El documento puede incluir narración libre y un bloque `json` con la estructura `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
+- `anc/inputs/propuesta-anc.md` contiene el anteproyecto narrativo y los artículos A–R.
+- `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
+- El loader también admite un bloque `json` embebido en el Markdown o un archivo JSON puro.
+- Los valores numéricos del modelo lateral son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
 
 ## Ejecución
 
@@ -20,4 +23,4 @@ Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.j
 
 ## Interpretación
 
-El informe distingue **Input** (propuesta y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y vectores de mejora). La entrada actual es sintética: las cadenas causales son hipótesis del modelo, no evidencia de captura real.
+El informe distingue **Input** (documento, modelo y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y recomendaciones). La tabla de recomendaciones usa las columnas `Hallazgo`, `Artículo/regla ANC`, `Problema`, `Mecanismo causal`, `Efectos no deseados` y `Corrección sugerida`, e indica el campo JSON que debe modificarse cuando es posible. Las cadenas causales son hipótesis del modelo sintético, no evidencia de captura real.

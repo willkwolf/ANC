@@ -1,0 +1,64 @@
+{
+  "document_id": "ANC-ANTEPROYECTO-001",
+  "source_document": "propuesta-anc.md",
+  "synthetic": true,
+  "not_empirical": true,
+  "model_assumptions": [
+    "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+    "El artículo P se modela con un punto único inicial como caso de estrés; MOD-P-01 representa la custodia distribuida prevista en el texto y solo reduce la severidad a 0.5.",
+    "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+  ],
+  "organisms": [
+    {"id": "presidente", "name": "Presidencia de la República", "competencies": ["jefatura_estado"]},
+    {"id": "primer_ministro", "name": "Primer Ministro", "competencies": ["direccion_gobierno"]},
+    {"id": "camara", "name": "Cámara de Representantes", "competencies": ["investidura", "control"]},
+    {"id": "senado", "name": "Senado", "competencies": ["legislacion", "territorio"]},
+    {"id": "corte", "name": "Corte Constitucional", "competencies": ["revision"]},
+    {"id": "rama_judicial", "name": "Rama Judicial", "competencies": ["justicia"]},
+    {"id": "fiscalia", "name": "Fiscalía General", "competencies": ["investigacion"]},
+    {"id": "procuraduria", "name": "Procuraduría General", "competencies": ["vigilancia"]},
+    {"id": "dnp", "name": "DNP", "competencies": ["planeacion"]},
+    {"id": "carf", "name": "CARF", "competencies": ["evaluacion_fiscal"]},
+    {"id": "memoria", "name": "Registro Institucional", "competencies": ["memoria", "trazabilidad"]},
+    {"id": "plataforma", "name": "Infraestructura digital", "competencies": ["interoperabilidad"]}
+  ],
+  "rules": [
+    {"id": "A", "organism": "presidente", "name": "Separación de funciones ejecutivas", "competency": "jefatura_estado", "ambiguity": 0.6, "memory_required": false},
+    {"id": "B", "organism": "primer_ministro", "name": "Gobierno responsable ante la Cámara", "competency": "direccion_gobierno", "ambiguity": 0.3, "memory_required": false},
+    {"id": "C", "organism": "camara", "name": "Investidura y sustitución del Gobierno", "competency": "control", "ambiguity": 0.7, "memory_required": true},
+    {"id": "D", "organism": "camara", "name": "Derechos de oposición y garantías parlamentarias", "competency": "control", "ambiguity": 0.2, "memory_required": false},
+    {"id": "E", "organism": "camara", "name": "Responsabilidad programática de partidos y coaliciones", "competency": "control", "ambiguity": 0.4, "memory_required": false},
+    {"id": "F", "organism": "camara", "name": "Disciplina de bancadas con garantías", "competency": "control", "ambiguity": 0.6, "memory_required": false},
+    {"id": "G", "organism": "senado", "name": "Neutralidad constitucional del formato de listas", "competency": "legislacion", "ambiguity": 0.8, "memory_required": false},
+    {"id": "H", "organism": "dnp", "name": "Planeación estratégica y continuidad", "competency": "planeacion", "ambiguity": 0.4, "memory_required": false},
+    {"id": "I", "organism": "dnp", "name": "Autonomía técnica de evaluación", "competency": "auditoria", "ambiguity": 0.4, "memory_required": false},
+    {"id": "J", "organism": "primer_ministro", "name": "Responsabilidad fiscal para el desarrollo", "competency": "fiscal", "ambiguity": 0.4, "memory_required": false},
+    {"id": "K", "organism": "carf", "name": "Evaluación fiscal independiente", "competency": "auditoria", "ambiguity": 0.4, "memory_required": false},
+    {"id": "L", "organism": "primer_ministro", "name": "Calidad y estabilidad tributaria", "competency": "fiscal", "ambiguity": 0.3, "memory_required": false},
+    {"id": "M", "organism": "rama_judicial", "name": "Independencia judicial", "competency": "revision", "ambiguity": 0.2, "memory_required": false},
+    {"id": "N", "organism": "fiscalia", "name": "Selección independiente de autoridades de control", "competency": "nombramientos", "ambiguity": 0.8, "memory_required": true},
+    {"id": "O", "organism": "memoria", "name": "Trazabilidad de decisiones públicas", "competency": "memoria", "ambiguity": 0.2, "memory_required": true},
+    {"id": "P", "organism": "plataforma", "name": "Interoperabilidad y soberanía digital", "competency": "interoperabilidad", "ambiguity": 0.4, "memory_required": true, "single_point_of_failure": true},
+    {"id": "Q", "organism": "primer_ministro", "name": "Control de excepciones y seguridad", "competency": "seguridad", "ambiguity": 0.6, "memory_required": true},
+    {"id": "R", "organism": "corte", "name": "Continuidad y recuperación institucional", "competency": "revision", "ambiguity": 0.3, "memory_required": true}
+  ],
+  "dependencies": [
+    {"from": "camara", "to": "primer_ministro", "type": "control"},
+    {"from": "corte", "to": "primer_ministro", "type": "revision"},
+    {"from": "fiscalia", "to": "primer_ministro", "type": "investigacion"},
+    {"from": "procuraduria", "to": "primer_ministro", "type": "vigilancia"},
+    {"from": "carf", "to": "primer_ministro", "type": "evaluacion"},
+    {"from": "memoria", "to": "plataforma", "type": "custodia"}
+  ],
+  "modifications": [
+    {"id": "MOD-C-01", "rule_id": "C", "change": "censura_constructiva", "ambiguity_reduction": 0.1},
+    {"id": "MOD-N-01", "rule_id": "N", "change": "convocatoria_publica_plural", "ambiguity_reduction": 0.2},
+    {"id": "MOD-P-01", "rule_id": "P", "change": "custodia_distribuida", "single_point_of_failure_reduction": 0.5, "memory_improvement": 0.5},
+    {"id": "MOD-R-01", "rule_id": "R", "change": "recuperacion_institucional", "memory_improvement": 0.5}
+  ],
+  "incentives": [
+    {"actor": "mayoria", "rule_id": "C", "capture_payoff": 0.8, "detection_cost": 0.4},
+    {"actor": "ejecutivo", "rule_id": "N", "capture_payoff": 0.7, "detection_cost": 0.3},
+    {"actor": "proveedor", "rule_id": "P", "capture_payoff": 0.6, "detection_cost": 0.7}
+  ]
+}
