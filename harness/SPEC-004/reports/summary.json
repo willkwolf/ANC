@@ -1,0 +1,308 @@
+{
+  "spec_id": "SPEC-004",
+  "status": "PARTIAL",
+  "findings": 34,
+  "rejected_findings": 6,
+  "meta_tests_passed": 18,
+  "meta_tests_total": 18,
+  "gates": [
+    {
+      "gate": "G0",
+      "stage": "Ingesta y parsing",
+      "status": "PASS",
+      "output": "Mapa de documentos, hashes y versiones."
+    },
+    {
+      "gate": "G1",
+      "stage": "Normalización de requisitos",
+      "status": "PASS",
+      "output": "Requisitos clasificados con trazabilidad de fuente."
+    },
+    {
+      "gate": "G2",
+      "stage": "Análisis de dependencias constitucionales",
+      "status": "PASS",
+      "output": "Ciclos: 0."
+    },
+    {
+      "gate": "G3",
+      "stage": "Modelado de amenazas",
+      "status": "PASS",
+      "output": "Inventario de escenarios MX, FIS y REC."
+    },
+    {
+      "gate": "G4",
+      "stage": "Validación histórica y empírica",
+      "status": "PASS",
+      "output": "Registro EMP reproducible y descriptivo; validación causal y con microdatos pendiente.",
+      "scope": "DESCRIPTIVE_ONLY",
+      "limitations": [
+        "Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.",
+        "La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.",
+        "Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.",
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+        "Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.",
+        "La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.",
+        "OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada."
+      ]
+    },
+    {
+      "gate": "G5",
+      "stage": "Simulaciones y pruebas de estrés",
+      "status": "PASS",
+      "output": "30 ejecuciones sintéticas de escenarios con supuestos y registros.",
+      "scope": "SYN",
+      "limitations": [
+        "Sin calibración de payoffs ni validación formal FIS."
+      ]
+    },
+    {
+      "gate": "G6",
+      "stage": "Análisis de recuperación",
+      "status": "BLOCKED",
+      "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.",
+      "scope": "SYN",
+      "limitations": [
+        "Falta evidencia de recuperación de la arquitectura real."
+      ]
+    },
+    {
+      "gate": "G7",
+      "stage": "Validación de hallazgos",
+      "status": "BLOCKED",
+      "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica.",
+      "scope": "MOD/DOC",
+      "limitations": [
+        "No se afirma verificación jurídica especializada."
+      ]
+    },
+    {
+      "gate": "G8",
+      "stage": "Generación de reportes",
+      "status": "PASS",
+      "output": "Reportes humano y máquina generados con hallazgos consistentes."
+    }
+  ],
+  "counters": {
+    "cases_indexed": 13,
+    "cases_prepared": 13,
+    "cases_executed": 13,
+    "cases_passed": 3,
+    "cases_failed": 10,
+    "cases_blocked": 0,
+    "cases_skipped": 0,
+    "cases_invalidated_missing_evidence": 0,
+    "experiments_executed": 5,
+    "empirical_experiments_completed": 0,
+    "scenario_runs_executed": 30,
+    "historical_replays_executed": 0,
+    "empirical_datasets_descriptivos": 2
+  },
+  "metrics": {
+    "cases_indexed": 13,
+    "cases_executed": 13,
+    "scenario_runs_executed": 30,
+    "findings_active": 34,
+    "rejected_findings": 6,
+    "gates_passed": 7,
+    "gates_blocked": 2,
+    "empirical_datasets_descriptivos": 2,
+    "empirical_formal_experiments_completed": 0,
+    "universal_score": null
+  },
+  "acceptance_matrix": [
+    {
+      "id": "C1",
+      "name": "Consistencia fiscal",
+      "synthetic_status": "PARTIAL",
+      "formal_status": "PENDING",
+      "superada_formalmente": false,
+      "operational_distinction": "Gasto corriente permanente, conservación/mantenimiento, inversión bruta, formación de capital neto y obligaciones contingentes se evalúan por separado.",
+      "required_controls": [
+        "cash_categories",
+        "net_capital",
+        "classification_audit",
+        "contingent_liabilities"
+      ],
+      "covered_controls": [
+        "cash_categories",
+        "net_capital",
+        "contingent_liabilities"
+      ],
+      "partial_controls": [
+        "classification_audit"
+      ],
+      "missing_controls": [],
+      "linked_scenarios": [
+        "FIS-03",
+        "FIS-08"
+      ],
+      "scenario_statuses": {
+        "FIS-03": "PARTIAL",
+        "FIS-08": "PARTIAL"
+      },
+      "required_evidence": "Definiciones contables, auditoría y corrección verificables."
+    },
+    {
+      "id": "C2",
+      "name": "Consistencia institucional",
+      "synthetic_status": "PASS_SYNTHETIC",
+      "formal_status": "PENDING",
+      "superada_formalmente": false,
+      "operational_distinction": "Hacienda administra finanzas; Planeación formula estrategia; el Gobierno arbitra y responde políticamente; la autoridad fiscal independiente evalúa sin formular presupuesto.",
+      "required_controls": [
+        "differentiated_competencies",
+        "arbitration",
+        "independent_fiscal_evaluation"
+      ],
+      "covered_controls": [
+        "differentiated_competencies",
+        "arbitration",
+        "independent_fiscal_evaluation"
+      ],
+      "partial_controls": [],
+      "missing_controls": [],
+      "linked_scenarios": [
+        "FIS-05"
+      ],
+      "scenario_statuses": {
+        "FIS-05": "PASS_SYNTHETIC"
+      },
+      "required_evidence": "Matriz de competencias, arbitraje y autonomía verificables."
+    },
+    {
+      "id": "C3",
+      "name": "Consistencia social",
+      "synthetic_status": "PARTIAL",
+      "formal_status": "PENDING",
+      "superada_formalmente": false,
+      "operational_distinction": "Capacidades habilitantes y derechos se protegen con evaluación distributiva, territorial e intergeneracional; las excepciones tienen límites y retorno.",
+      "required_controls": [
+        "rights_capabilities",
+        "distributive_impact",
+        "exception_limits"
+      ],
+      "covered_controls": [
+        "rights_capabilities",
+        "exception_limits"
+      ],
+      "partial_controls": [
+        "distributive_impact"
+      ],
+      "missing_controls": [],
+      "linked_scenarios": [
+        "FIS-01"
+      ],
+      "scenario_statuses": {
+        "FIS-01": "PASS_SYNTHETIC"
+      },
+      "required_evidence": "Evaluación distributiva, territorial e intergeneracional."
+    },
+    {
+      "id": "C4",
+      "name": "Consistencia territorial",
+      "synthetic_status": "PARTIAL",
+      "formal_status": "PENDING",
+      "superada_formalmente": false,
+      "operational_distinction": "Competencias, recursos, capacidades de ejecución y estabilización territorial se relacionan sin desconocer el régimen constitucional vigente.",
+      "required_controls": [
+        "territorial_correspondence",
+        "territorial_transition",
+        "territorial_stabilization"
+      ],
+      "covered_controls": [
+        "territorial_stabilization"
+      ],
+      "partial_controls": [
+        "territorial_correspondence",
+        "territorial_transition"
+      ],
+      "missing_controls": [],
+      "linked_scenarios": [
+        "FIS-07"
+      ],
+      "scenario_statuses": {
+        "FIS-07": "PARTIAL"
+      },
+      "required_evidence": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución."
+    },
+    {
+      "id": "C5",
+      "name": "Resistencia adversarial",
+      "synthetic_status": "PARTIAL",
+      "formal_status": "PENDING",
+      "superada_formalmente": false,
+      "operational_distinction": "FIS-01 a FIS-08 registran escenario, secuencia, vulnerabilidad, consecuencia, salvaguardia y evidencia; la superación formal sigue pendiente.",
+      "required_controls": [
+        "formal_adversarial_validation",
+        "classification_audit",
+        "protected_funding",
+        "territorial_transition",
+        "maintenance_protection"
+      ],
+      "covered_controls": [],
+      "partial_controls": [
+        "classification_audit",
+        "protected_funding",
+        "territorial_transition",
+        "maintenance_protection"
+      ],
+      "missing_controls": [
+        "formal_adversarial_validation"
+      ],
+      "linked_scenarios": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ],
+      "scenario_statuses": {
+        "FIS-01": "PASS_SYNTHETIC",
+        "FIS-02": "PASS_SYNTHETIC",
+        "FIS-03": "PARTIAL",
+        "FIS-04": "PARTIAL",
+        "FIS-05": "PASS_SYNTHETIC",
+        "FIS-06": "PARTIAL",
+        "FIS-07": "PARTIAL",
+        "FIS-08": "PARTIAL"
+      },
+      "required_evidence": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible."
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "G6 remains BLOCKED because independent recovery of the real architecture is not demonstrated.",
+    "G7 remains BLOCKED pending specialized legal review.",
+    "EMP datasets are descriptive only; no causal or calibrated inference is claimed."
+  ],
+  "limitations_by_layer": {
+    "SYN": [
+      "Scenarios and payoffs are synthetic; no empirical institutional performance is claimed."
+    ],
+    "EMP": [
+      "Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.",
+      "La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.",
+      "Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.",
+      "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+      "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+      "Los valores faltantes se excluyen del promedio y se contabilizan por separado.",
+      "Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.",
+      "La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.",
+      "OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada."
+    ],
+    "DOC_LEG": [
+      "Full legal review and some official downloads remain pending."
+    ],
+    "INF": [
+      "Inferences are hypotheses and are not observations."
+    ]
+  },
+  "report": "reports/report.md",
+  "machine_output": "reports/machine-output.json"
+}

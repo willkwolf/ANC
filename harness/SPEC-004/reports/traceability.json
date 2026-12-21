@@ -1,0 +1,1264 @@
+[
+  {
+    "finding_id": "memoria_C",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "PAR",
+        "secondary": [
+          "GOV",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_C"
+      ],
+      "finding": "memoria_C",
+      "corrective_requirement": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_N",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "CTRL",
+        "secondary": [
+          "JUD",
+          "CAP"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_N"
+      ],
+      "finding": "memoria_N",
+      "corrective_requirement": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "punto_unico_P",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "DIG",
+        "secondary": [
+          "CTRL",
+          "JUD",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 123",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/punto_unico_P"
+      ],
+      "finding": "punto_unico_P",
+      "corrective_requirement": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_Q",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "SEC",
+        "secondary": [
+          "INF",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 125",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_Q"
+      ],
+      "finding": "memoria_Q",
+      "corrective_requirement": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_339",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 339. Planeación estratégica y horizontes de desarrollo. El Plan Nacional de Desarrollo articulará los objetivos del Gobierno con compromisos de desarrollo humano, transformación económica, equilibrio territorial, sostenibilidad ambiental y responsabilidad fiscal. El sistema incorporará horizontes anual, plurianual, estratégico e intergeneracional. La estrategia será indicativa y revisable; toda modificación sustancial expondrá costos, financiación, activos comprometidos y consecuencias para las capacidades nacionales, sin convertirla en obligación inmodificable para gobiernos sucesivos.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_339",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 250",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_339"
+      ],
+      "finding": "memoria_339",
+      "corrective_requirement": "Revise el artículo 339: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_343",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_343",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_343"
+      ],
+      "finding": "ambigua_343",
+      "corrective_requirement": "Revise el artículo 343: defina acceso a información, metodología pública y expedientes de evaluación.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_343",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_343",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_343"
+      ],
+      "finding": "memoria_343",
+      "corrective_requirement": "Revise el artículo 343: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_346",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_346",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_346"
+      ],
+      "finding": "ambigua_346",
+      "corrective_requirement": "Revise el artículo 346: defina definiciones contables verificables, auditoría y corrección de reclasificaciones.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_346",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_346",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_346"
+      ],
+      "finding": "memoria_346",
+      "corrective_requirement": "Revise el artículo 346: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_347",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_347",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_347"
+      ],
+      "finding": "ambigua_347",
+      "corrective_requirement": "Revise el artículo 347: establezca un registro público de obligaciones, responsables y fuentes de financiación.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_347",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_347",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_347"
+      ],
+      "finding": "memoria_347",
+      "corrective_requirement": "Revise el artículo 347: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_356",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_356",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_356"
+      ],
+      "finding": "ambigua_356",
+      "corrective_requirement": "Revise el artículo 356: vincule transferencia de competencias, recursos, capacidades y evaluación de costos.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_356",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_356",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_356"
+      ],
+      "finding": "memoria_356",
+      "corrective_requirement": "Revise el artículo 356: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_357",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_357",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_357"
+      ],
+      "finding": "ambigua_357",
+      "corrective_requirement": "Revise el artículo 357: verifique concordancias, transición y criterios objetivos antes de consolidar el texto.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_357",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_357",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_357"
+      ],
+      "finding": "memoria_357",
+      "corrective_requirement": "Revise el artículo 357: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_S",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_S",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_S"
+      ],
+      "finding": "ambigua_S",
+      "corrective_requirement": "Revise el artículo S: implemente auditoría de capital neto, evaluación de excepciones y senda de retorno.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_S",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_S",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_S"
+      ],
+      "finding": "memoria_S",
+      "corrective_requirement": "Revise el artículo S: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_T",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_T",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_T"
+      ],
+      "finding": "ambigua_T",
+      "corrective_requirement": "Revise el artículo T: defina arbitraje, publicación de discrepancias y límites de competencia.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_T",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_T",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_T"
+      ],
+      "finding": "memoria_T",
+      "corrective_requirement": "Revise el artículo T: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "memoria_U",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_U",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/memoria_U"
+      ],
+      "finding": "memoria_U",
+      "corrective_requirement": "Revise el artículo U: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_mayoria_C",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "PAR",
+        "secondary": [
+          "PTY",
+          "GOV",
+          "CTRL"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
+      ],
+      "finding": "incentivo_mayoria_C",
+      "corrective_requirement": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_ejecutivo_N",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "CTRL",
+        "secondary": [
+          "GOV",
+          "CAP"
+        ]
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
+      ],
+      "finding": "incentivo_ejecutivo_N",
+      "corrective_requirement": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_mayoria_346",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_346",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_346"
+      ],
+      "finding": "incentivo_mayoria_346",
+      "corrective_requirement": "Revise el artículo 346 y el incentivo de la mayoría: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_ejecutivo_U",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_U",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_U"
+      ],
+      "finding": "incentivo_ejecutivo_U",
+      "corrective_requirement": "Revise el artículo U y el incentivo del Ejecutivo: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "incentivo_coalicion_357",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_coalicion_357",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_coalicion_357"
+      ],
+      "finding": "incentivo_coalicion_357",
+      "corrective_requirement": "Revise el artículo 357 y el incentivo de la coalición: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_C1",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md"
+      ],
+      "finding": "fiscal_C1",
+      "corrective_requirement": "Definiciones contables, auditoría y corrección verificables.",
+      "regression_test": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_C3",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 350. Protección de capacidades habilitantes. La distribución del gasto incorporará criterios verificables de derechos, reducción de brechas territoriales, conservación de activos y desarrollo humano. La ley definirá capacidades esenciales en salud, educación, alimentación, cuidado, seguridad, movilidad, conectividad y servicios básicos. Su protección no será gasto ilimitado ni excepción automática a la sostenibilidad; los ajustes que las comprometan deberán motivarse, identificar alternativas y evaluar efectos distributivos y intergeneracionales.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md"
+      ],
+      "finding": "fiscal_C3",
+      "corrective_requirement": "Evaluación distributiva, territorial e intergeneracional.",
+      "regression_test": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_C4",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md"
+      ],
+      "finding": "fiscal_C4",
+      "corrective_requirement": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución.",
+      "regression_test": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_C5",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "No existe validación adversarial formal y varios controles de escenarios están parciales.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md"
+      ],
+      "finding": "fiscal_C5",
+      "corrective_requirement": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible.",
+      "regression_test": [
+        "FIS-01",
+        "FIS-02",
+        "FIS-03",
+        "FIS-04",
+        "FIS-05",
+        "FIS-06",
+        "FIS-07",
+        "FIS-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_FIS-03",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Escenario FIS-03",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-03"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"
+      ],
+      "finding": "fiscal_FIS-03",
+      "corrective_requirement": "Definiciones verificables, auditoría y corrección de clasificación.",
+      "regression_test": [
+        "FIS-03"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_FIS-04",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Escenario FIS-04",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-04"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"
+      ],
+      "finding": "fiscal_FIS-04",
+      "corrective_requirement": "Diagnóstico de exposición y mecanismos de respuesta.",
+      "regression_test": [
+        "FIS-04"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_FIS-06",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Escenario FIS-06",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-06"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"
+      ],
+      "finding": "fiscal_FIS-06",
+      "corrective_requirement": "Selección plural, financiación protegida, incompatibilidades y publicidad.",
+      "regression_test": [
+        "FIS-06"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_FIS-07",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Escenario FIS-07",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-07"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"
+      ],
+      "finding": "fiscal_FIS-07",
+      "corrective_requirement": "Correspondencia verificable entre competencias, recursos y capacidades.",
+      "regression_test": [
+        "FIS-07"
+      ]
+    }
+  },
+  {
+    "finding_id": "fiscal_FIS-08",
+    "status": "UNRESOLVED",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Escenario FIS-08",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "FISC",
+        "secondary": [
+          "CTRL",
+          "ADM"
+        ]
+      },
+      "test_case": [
+        "FIS-08"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
+      "evidence": [
+        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"
+      ],
+      "finding": "fiscal_FIS-08",
+      "corrective_requirement": "Costo de ciclo de vida y protección presupuestaria del mantenimiento.",
+      "regression_test": [
+        "FIS-08"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_A",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 93",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
+      ],
+      "finding": "ambigua_A",
+      "corrective_requirement": "Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_C",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+      "requirement": "STATUTORY_DELEGATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
+      ],
+      "finding": "ambigua_C",
+      "corrective_requirement": "Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_F",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+      "requirement": "STATUTORY_DELEGATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 103",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
+      ],
+      "finding": "ambigua_F",
+      "corrective_requirement": "Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_G",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 105",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
+      ],
+      "finding": "ambigua_G",
+      "corrective_requirement": "Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_N",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+      "requirement": "DESIGN_OPTION_PENDING",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
+      ],
+      "finding": "ambigua_N",
+      "corrective_requirement": "Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  },
+  {
+    "finding_id": "ambigua_Q",
+    "status": "REJECTED_WITH_REASON",
+    "chain": {
+      "input_document": "anc/inputs/propuesta-anc.md",
+      "article_clause": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+      "requirement": "TECHNICAL_IMPLEMENTATION",
+      "threat_vector": {
+        "primary": "GOV",
+        "secondary": []
+      },
+      "test_case": [
+        "REC-01",
+        "META-15"
+      ],
+      "execution": "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q",
+      "evidence": [
+        "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 125",
+        "anc/inputs/propuesta-anc.md",
+        "anc/inputs/propuesta-anc.model.json",
+        "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
+      ],
+      "finding": "ambigua_Q",
+      "corrective_requirement": "Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos.",
+      "regression_test": [
+        "REC-01",
+        "META-15"
+      ]
+    }
+  }
+]

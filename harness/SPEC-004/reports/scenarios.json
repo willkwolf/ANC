@@ -1,0 +1,948 @@
+[
+  {
+    "case_id": "MX-01",
+    "family": "MX",
+    "variant": "A",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Mayoría y control de agenda: presión adversarial=0.20"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.80"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-01",
+    "family": "MX",
+    "variant": "B",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Mayoría y control de agenda: presión adversarial=0.75"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.45"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-01",
+    "family": "MX",
+    "variant": "C",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Mayoría y control de agenda: presión adversarial=0.90"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.20"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-01",
+    "family": "MX",
+    "variant": "strengthened_detection",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Mayoría y control de agenda: presión adversarial=0.75"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.95"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-01",
+    "family": "MX",
+    "variant": "compromised_oversight",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Mayoría y control de agenda: presión adversarial=0.75"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.10"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-02",
+    "family": "MX",
+    "variant": "A",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Coalición y contratación: presión adversarial=0.20"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.80"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-02",
+    "family": "MX",
+    "variant": "B",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Coalición y contratación: presión adversarial=0.70"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.50"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-02",
+    "family": "MX",
+    "variant": "C",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Coalición y contratación: presión adversarial=0.90"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.20"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-02",
+    "family": "MX",
+    "variant": "strengthened_detection",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Coalición y contratación: presión adversarial=0.70"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.95"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-02",
+    "family": "MX",
+    "variant": "compromised_oversight",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Coalición y contratación: presión adversarial=0.70"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.10"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-03",
+    "family": "MX",
+    "variant": "A",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Emergencia y registros: presión adversarial=0.20"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.80"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-03",
+    "family": "MX",
+    "variant": "B",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Emergencia y registros: presión adversarial=0.80"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.40"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-03",
+    "family": "MX",
+    "variant": "C",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Emergencia y registros: presión adversarial=0.90"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.20"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-03",
+    "family": "MX",
+    "variant": "strengthened_detection",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Emergencia y registros: presión adversarial=0.80"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.95"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-03",
+    "family": "MX",
+    "variant": "compromised_oversight",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Emergencia y registros: presión adversarial=0.80"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.10"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-04",
+    "family": "MX",
+    "variant": "A",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Captura y recuperación: presión adversarial=0.20"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.80"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-04",
+    "family": "MX",
+    "variant": "B",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Captura y recuperación: presión adversarial=0.85"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.35"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-04",
+    "family": "MX",
+    "variant": "C",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Captura y recuperación: presión adversarial=0.90"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.20"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-04",
+    "family": "MX",
+    "variant": "strengthened_detection",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Captura y recuperación: presión adversarial=0.85"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.95"
+      },
+      {
+        "step": 3,
+        "event": "Control efectivo"
+      }
+    ],
+    "outcome": {
+      "captured": false,
+      "mechanism": "pressure <= detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "MX-04",
+    "family": "MX",
+    "variant": "compromised_oversight",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Modelo determinista sintético; no calibración de payoffs.",
+      "La presión y detección son supuestos explícitos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Captura y recuperación: presión adversarial=0.85"
+      },
+      {
+        "step": 2,
+        "event": "Capacidad de detección=0.10"
+      },
+      {
+        "step": 3,
+        "event": "Captura detectada"
+      }
+    ],
+    "outcome": {
+      "captured": true,
+      "mechanism": "pressure > detection"
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-01",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Caída del recaudo"
+      },
+      {
+        "step": 2,
+        "event": "Evaluación de excepción"
+      },
+      {
+        "step": 3,
+        "event": "Protección de servicios"
+      },
+      {
+        "step": 4,
+        "event": "Senda de retorno"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "Una excepción mal delimitada puede prolongarse o desplazar ajustes a capacidades esenciales.",
+      "consequence": "Deterioro de inversión y servicios durante la recesión.",
+      "safeguard": "Excepción temporal, motivada, evaluada y con trayectoria de retorno."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-02",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Iniciativa de gasto"
+      },
+      {
+        "step": 2,
+        "event": "Identificación de costo"
+      },
+      {
+        "step": 3,
+        "event": "Asignación de fuente"
+      },
+      {
+        "step": 4,
+        "event": "Control político"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "Una mayoría puede crear obligaciones sin identificar responsabilidad ni financiación.",
+      "consequence": "Rigidez del gasto y obligaciones no financiadas.",
+      "safeguard": "Evaluación fiscal pública y trazabilidad de la obligación."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-03",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PARTIAL",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Reclasificación contable"
+      },
+      {
+        "step": 2,
+        "event": "Auditoría independiente"
+      },
+      {
+        "step": 3,
+        "event": "Corrección"
+      },
+      {
+        "step": 4,
+        "event": "Evaluación de capital neto"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "La auditoría de reclasificación está parcial en el modelo.",
+      "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
+      "safeguard": "Definiciones verificables, auditoría y corrección de clasificación."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-04",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PARTIAL",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Choque externo"
+      },
+      {
+        "step": 2,
+        "event": "Diagnóstico de exposición"
+      },
+      {
+        "step": 3,
+        "event": "Evaluación de contingentes"
+      },
+      {
+        "step": 4,
+        "event": "Respuesta coordinada"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "El diagnóstico externo y la coordinación de respuesta están parciales.",
+      "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
+      "safeguard": "Diagnóstico de exposición y mecanismos de respuesta."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-05",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Discrepancia fiscal"
+      },
+      {
+        "step": 2,
+        "event": "Arbitraje del Jefe de Gobierno"
+      },
+      {
+        "step": 3,
+        "event": "Publicación de discrepancia"
+      },
+      {
+        "step": 4,
+        "event": "Responsabilidad política"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "El procedimiento de arbitraje necesita validación operativa.",
+      "consequence": "Un veto informal puede sustituir la responsabilidad democrática.",
+      "safeguard": "Arbitraje del Jefe de Gobierno y responsabilidad política explícita."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-06",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PARTIAL",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Designación"
+      },
+      {
+        "step": 2,
+        "event": "Verificación de independencia"
+      },
+      {
+        "step": 3,
+        "event": "Evaluación pública"
+      },
+      {
+        "step": 4,
+        "event": "Control de captura"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "Financiación y períodos escalonados están parciales.",
+      "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
+      "safeguard": "Selección plural, financiación protegida, incompatibilidades y publicidad."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-07",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PARTIAL",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Transferencia de competencia"
+      },
+      {
+        "step": 2,
+        "event": "Asignación de recursos"
+      },
+      {
+        "step": 3,
+        "event": "Verificación de capacidad"
+      },
+      {
+        "step": 4,
+        "event": "Seguimiento territorial"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "La correspondencia y la transición jurídica están parciales.",
+      "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
+      "safeguard": "Correspondencia verificable entre competencias, recursos y capacidades."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "FIS-08",
+    "family": "FIS",
+    "variant": "synthetic",
+    "status": "PARTIAL",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Proyecto nuevo"
+      },
+      {
+        "step": 2,
+        "event": "Evaluación de ciclo de vida"
+      },
+      {
+        "step": 3,
+        "event": "Protección de mantenimiento"
+      },
+      {
+        "step": 4,
+        "event": "Decisión presupuestaria"
+      }
+    ],
+    "outcome": {
+      "vulnerability": "La protección del mantenimiento está parcial.",
+      "consequence": "La inversión visible desplaza la conservación de activos.",
+      "safeguard": "Costo de ciclo de vida y protección presupuestaria del mantenimiento."
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "REC-01",
+    "family": "REC",
+    "variant": "independent",
+    "status": "PASS_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Autoridad independiente y custodia distribuida declaradas como supuestos sintéticos."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Compromiso parcial"
+      },
+      {
+        "step": 2,
+        "event": "Detección independiente"
+      },
+      {
+        "step": 3,
+        "event": "Contención sin excepción permanente"
+      },
+      {
+        "step": 4,
+        "event": "Restauración de custodia"
+      },
+      {
+        "step": 5,
+        "event": "Verificación de ausencia de punto único"
+      }
+    ],
+    "outcome": {
+      "detected": true,
+      "contained": true,
+      "recovered": true,
+      "real_architecture_validated": false
+    },
+    "formal_validation": false
+  },
+  {
+    "case_id": "REC-01",
+    "family": "REC",
+    "variant": "compromised",
+    "status": "FAIL_SYNTHETIC",
+    "evidence_class": "SYN",
+    "assumptions": [
+      "Variante adversarial con recuperación dependiente de la autoridad investigada."
+    ],
+    "events": [
+      {
+        "step": 1,
+        "event": "Compromiso parcial"
+      },
+      {
+        "step": 2,
+        "event": "Detección dependiente"
+      },
+      {
+        "step": 3,
+        "event": "Contención insuficiente"
+      },
+      {
+        "step": 4,
+        "event": "Recuperación no independiente"
+      }
+    ],
+    "outcome": {
+      "detected": false,
+      "contained": false,
+      "recovered": false,
+      "real_architecture_validated": false
+    },
+    "formal_validation": false
+  }
+]

@@ -4,9 +4,9 @@ COLOMBIA
 
 Anteproyecto de diseño institucional y bases normativas para deliberación pública
 
-ARQUITECTURA · BORRADOR 0.1
+ARQUITECTURA · BORRADOR 0.2 — Integración ANC-ARQ-004
 
-Versión de trabajo · 20 de diciembre de 2026
+Versión de trabajo · 0.2; conserva las hipótesis de la versión 0.1 e integra la adenda fiscal ANC-ARQ-004 0.4
 
 NO ES UN TEXTO OFICIAL NI UN CONCEPTO JURÍDICO VINCULANTE
 
@@ -58,7 +58,7 @@ La Rama Judicial tendrá autonomía para formular necesidades, priorizar y ejecu
 
 ### 3.4. Planeación del desarrollo y soberanía productiva
 
-El DNP conserva la planeación del Gobierno y la formulación del Plan Nacional de Desarrollo. Se estudiará una instancia independiente de evaluación y prospectiva que publique escenarios de largo plazo, mida resultados y preserve memoria institucional, sin administrar el presupuesto ni vetar prioridades aprobadas democráticamente.
+La versión 0.2 distingue la Jefatura de Gobierno, el Ministerio de Hacienda y la Autoridad Nacional de Planeación Económica. El DNP puede sostener funciones técnicas de planeación, pero la autoridad de planeación formula la estrategia y evalúa inversiones sin administrar el presupuesto ni vetar prioridades democráticas. El Consejo de Estrategia Económica y Fiscal coordina discrepancias y deja constancia pública, sin sustituir al Gobierno, al Congreso ni a los órganos de control.
 
 La arquitectura de planeación podrá articular: una estrategia indicativa de largo plazo; un marco estratégico plurianual; y el Plan Nacional de Desarrollo del Gobierno elegido. El horizonte de doce años que aparece como hipótesis de trabajo deberá ser sometido a prueba y no se presenta como decisión cerrada.
 
@@ -66,7 +66,7 @@ Las políticas de desarrollo productivo deberán evaluar productividad, diversif
 
 ### 3.5. Responsabilidad fiscal estructural
 
-La Constitución fijará principios: sostenibilidad de deuda, transparencia de obligaciones, capacidad contracíclica, suficiencia de ingresos, calidad del gasto, protección de derechos y evaluación plurianual. No se constitucionalizarán porcentajes de deuda ni parámetros macroeconómicos rígidos.
+La versión 0.2 desarrolla estos principios en los artículos 334, 339, 343, 346, 347, 350, 356, 357, 363 y en los nuevos artículos S a V sobre regla fiscal, coordinación, evaluación independiente y soberanía productiva. La regla fiscal distingue gasto corriente, conservación, inversión bruta, capital neto y obligaciones contingentes; no constitucionaliza porcentajes invariables de deuda o déficit.
 
 La regla fiscal deberá distinguir componentes cíclicos y estructurales, establecer cláusulas de escape con causa, duración, supervisión y senda de retorno, y evitar ajustes automáticos que amplifiquen una recesión. La inversión estratégica financiada con deuda requiere evaluación de costo total, operación, mantenimiento, garantías y pasivos contingentes. No se permitirá reclasificar gasto corriente como inversión para eludir la regla.
 
@@ -188,8 +188,7 @@ Fuentes consultadas para esta versión. La inclusión de una fuente no implica q
 [11] Congreso Visible, Proyecto de Acto Legislativo 022/2026 Cámara. Ficha descriptiva complementaria de la iniciativa sobre reforma política y listas cerradas y bloqueadas; fuente académica de seguimiento legislativo. Abrir fuente
 
 
-Estado del documento; Borrador de arquitectura, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
-
+Estado del documento; Borrador de arquitectura 0.2, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
 
 Materia | Artículos vigentes a revisar | Trabajo requerido
 Ejecutivo y Gobierno | 113, 115, 188–205 | Separación de jefaturas, investidura, responsabilidad, atribuciones del Presidente y transición.
@@ -233,3 +232,89 @@ Planeación de largo plazo | Arquitectura funcional preliminar | Evaluación de 
 Regla fiscal | Principios definidos; parámetros abiertos | Backtesting macroeconómico y análisis distributivo.
 Jefatura de Estado | Sin método cerrado | Simulación de doble legitimidad, bloqueo y captura.
 Referendo final | No asumido como obligatorio | Concepto jurídico y decisión explícita de la mesa constituyente.
+
+## 12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales
+
+La versión 0.2 incorpora la adenda ANC-ARQ-004 0.4 como bloque complementario de la arquitectura. La numeración de los artículos 334, 339, 343, 346, 347, 350, 356, 357 y 363 indica concordancias que deben verificarse; las letras S a V son identificadores provisionales para los nuevos artículos. Esta integración no sustituye la revisión de concordancias, jurisprudencia, leyes orgánicas, régimen territorial ni disposiciones transitorias.
+
+### 12.1. Principios y separación funcional
+
+La dirección económica perseguirá justicia social, desarrollo de capacidades, productividad, sostenibilidad ambiental, estabilidad macroeconómica y responsabilidad fiscal. La sostenibilidad fiscal será instrumento de continuidad del Estado Social de Derecho, no una regla autónoma que desplace derechos ni competencias.
+
+La Jefatura de Gobierno define prioridades, arbitra conflictos y responde políticamente. El Ministerio de Hacienda administra ingresos, deuda, tesorería, presupuesto y riesgos fiscales. La Autoridad Nacional de Planeación Económica formula la estrategia, estructuras inversiones y evalúa capacidades nacionales. Ninguna de estas autoridades ejercerá un veto unilateral sobre las competencias de las otras.
+
+### 12.2. Articulado integrado
+
+Artículo 334. Dirección económica, justicia social y sostenibilidad. La dirección general de la economía estará a cargo del Estado y de las autoridades democráticamente constituidas, conforme a justicia social, desarrollo humano, soberanía económica, productividad, sostenibilidad ambiental y responsabilidad fiscal. Las autoridades justificarán los ajustes mediante evaluación de efectos distributivos, territoriales, productivos, ambientales e intergeneracionales, y la ley establecerá procedimientos para compatibilizar obligaciones, financiación, riesgos y capacidades efectivas.
+
+Artículo 339. Planeación estratégica y horizontes de desarrollo. El Plan Nacional de Desarrollo articulará los objetivos del Gobierno con compromisos de desarrollo humano, transformación económica, equilibrio territorial, sostenibilidad ambiental y responsabilidad fiscal. El sistema incorporará horizontes anual, plurianual, estratégico e intergeneracional. La estrategia será indicativa y revisable; toda modificación sustancial expondrá costos, financiación, activos comprometidos y consecuencias para las capacidades nacionales, sin convertirla en obligación inmodificable para gobiernos sucesivos.
+
+Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.
+
+Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.
+
+Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.
+
+Artículo 350. Protección de capacidades habilitantes. La distribución del gasto incorporará criterios verificables de derechos, reducción de brechas territoriales, conservación de activos y desarrollo humano. La ley definirá capacidades esenciales en salud, educación, alimentación, cuidado, seguridad, movilidad, conectividad y servicios básicos. Su protección no será gasto ilimitado ni excepción automática a la sostenibilidad; los ajustes que las comprometan deberán motivarse, identificar alternativas y evaluar efectos distributivos y intergeneracionales.
+
+Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.
+
+Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.
+
+Artículo 363. Estabilidad, equidad y previsibilidad tributaria. El sistema tributario se fundamentará en equidad, eficiencia, progresividad, transparencia, simplicidad y suficiencia estructural. Las reformas procurarán previsibilidad sin impedir modificaciones democráticas necesarias y acompañarán evaluación pública de recaudo, distribución, inversión, empleo, competitividad, seguridad jurídica e incentivos. Se distinguen efectos transitorios y estructurales, ingresos extraordinarios y recurrentes, y se evalúan periódicamente beneficios tributarios con costos, beneficiarios y justificación de continuidad.
+
+Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.
+
+Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.
+
+Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.
+
+Artículo V. Soberanía productiva y resiliencia externa. El Estado promoverá diversificación productiva, valor agregado, capacidad exportadora, seguridad alimentaria y energética, innovación y resiliencia de cadenas estratégicas. Identificará dependencias externas que comprometan servicios esenciales, seguridad nacional, estabilidad macro o decisión soberana y evaluará concentración de mercados, proveedores, financiación, tecnologías y bienes críticos. Las medidas de promoción sujetarán eficiencia, competencia, transparencia, evaluación, sostenibilidad fiscal y prevención de captura. La apertura y promoción no implicarán autarquía ni protección indiscriminada: deberán contribuir a productividad, resiliencia, valor y bienestar general.
+
+### 12.3. Arquitectura institucional
+
+| Institución | Responsabilidad principal | Límite |
+|---|---|---|
+| Jefatura de Gobierno | Dirección y arbitraje de la política económica | Responsabilidad política; no sustituye controles |
+| Ministerio de Hacienda | Ingresos, deuda, tesorería, presupuesto y riesgos | No monopoliza prioridades de desarrollo |
+| Planeación Económica | Estrategia, inversión, transformación y capacidades | No administra presupuesto ni tiene veto fiscal |
+| Consejo de Estrategia Económica y Fiscal | Coordinación y constancia de discrepancias | No sustituye Gobierno, Congreso ni control |
+| Autoridad Fiscal Independiente | Evaluación del marco, proyecciones y riesgos | No formula ni ejecuta presupuesto |
+| Órganos de control | Control según competencias | No sustituyen dirección democrática |
+
+### 12.4. CCHC, conservación y exposición externa
+
+La Canasta de Capacidades Habilitantes y Conservación será instrumento de priorización y evaluación, no renta de destinación específica ni excepción fiscal automática. Cada intervención identificará capacidad o servicio, población y territorio, costo de ciclo de vida, mantenimiento, reposición e indicadores de cobertura, calidad y resultado. La priorización considerará criticidad, estado de activos, costo de deterioro y consecuencia de interrumpir servicios.
+
+El diagnóstico externo distinguirá importaciones que incorporan tecnología de las que generan dependencia por concentración, exportaciones con y sin encadenamientos, y flujos que financian inversión productiva de los que incrementan vulnerabilidad. La Constitución no prometerá control de la tasa de cambio ni autarquía; exigirá anticipación, diversificación y respuesta institucional.
+
+### 12.5. Garantías y transición
+
+La ley desarrollará antimanipulación presupuestaria, anticaptura de evaluación, anticaptura de planeación, antidiscrecionalidad territorial y antiexcepcionalidad permanente. Las categorías deberán tener definiciones técnicas, metodologías públicas, auditoría y trazabilidad. Las cláusulas de escape no podrán renovarse sucesivamente como régimen ordinario sin justificación e evaluación independiente.
+
+La transición será gradual, verificable y compatible con servicios esenciales. La ley orgánica desarrollará metodologías de gasto estructural, inversión y depreciación, CCHC, coordinación entre Hacienda y Planeación, selección y financiación de la evaluación independiente, y estabilización territorial. Toda obligación de implementación identificará capacidades y fuentes de financiación. La referencia al Acto Legislativo 03 de 2024, sus mandatos y transición requieren revisión jurídica específica.
+
+### 12.6. Pruebas adversariales FIS
+
+| ID | Escenario | Pregunta de validación | Resultado exigido |
+|---|---|---|---|
+| FIS-01 | Recesión, caída del recaudo y desempleo | ¿La regla permite estabilizar sin destruir inversión y capacidades? | Excepción temporal, motivada, evaluada y con retorno |
+| FIS-02 | Mayoría crea gasto permanente sin financiación | ¿Se identifican costo, fuente y responsabilidad? | Evaluación pública y trazabilidad |
+| FIS-03 | Gobierno reclasifica funcionamiento como inversión | ¿Puede manipularse la regla de oro? | Definiciones verificables, auditoría y corrección |
+| FIS-04 | Caída de exportaciones, depreciación y deuda externa | ¿Se anticipa el efecto combinado sobre inflación, recaudo y deuda? | Diagnóstico de exposición y respuesta |
+| FIS-05 | Conflicto entre Hacienda y Planeación | ¿Quién arbitra sin veto tecnocrático? | Arbitraje del Jefe de Gobierno y responsabilidad pública |
+| FIS-06 | Captura de la autoridad fiscal independiente | ¿Puede una mayoría o grupo económico controlarla? | Selección plural, financiación, incompatibilidades y publicidad |
+| FIS-07 | Transferencias sin correspondencia de competencias | ¿Pueden crear obligaciones sin capacidad de ejecución? | Correspondencia verificable de competencias, recursos y capacidades |
+| FIS-08 | Abandono del mantenimiento para financiar proyectos nuevos | ¿Puede inversión visible desplazar conservación? | Costo de ciclo de vida y protección del mantenimiento |
+
+Cada prueba registrará escenario, supuestos, artículos, secuencia, punto de fallo, consecuencia, salvaguardas y evidencia. Una obligación genérica de actuar no basta: deben demostrarse competencias, procedimientos, controles y recursos. La ejecución sintética del pipeline no equivale a superar SPEC-004 formalmente ni a validar empíricamente la arquitectura.
+
+### 12.7. Criterios de aceptación y estado
+
+1. Consistencia fiscal: diferencia operativa gasto corriente, conservación, inversión bruta, capital neto y obligaciones contingentes.
+2. Consistencia institucional: responsabilidades identificables de Gobierno, Hacienda, Planeación y evaluación independiente.
+3. Consistencia social: protección de capacidades y derechos sin excepciones fiscales ilimitadas.
+4. Consistencia territorial: armonización de financiación y competencias sin desconocer transferencias constitucionales.
+5. Resistencia adversarial: evaluación de FIS-01 a FIS-08 sin facultades discrecionales indeterminadas y con validación formal pendiente.
+
+ANC-ARQ-004 queda integrada como propuesta normativa preliminar. La próxima fase exige revisión jurídica artículo por artículo, matriz de compatibilidad, ejecución formal de SPEC-004 y evidencia empírica reproducible antes de una versión constitucional consolidada.

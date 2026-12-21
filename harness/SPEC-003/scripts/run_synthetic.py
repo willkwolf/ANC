@@ -35,6 +35,14 @@ def main():
         errors.append(f"build_synthetic_report.py: terminó con código {report_result.returncode}.")
         ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    structural_report_result = subprocess.run(
+        [sys.executable, "-B", str(SCRIPT_DIR / "build_report.py")],
+        cwd=REPO_ROOT,
+    )
+    if structural_report_result.returncode != 0:
+        errors.append(f"build_report.py: terminó con código {structural_report_result.returncode}.")
+        ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     if errors:
         for error in errors:
             print(error, file=sys.stderr)

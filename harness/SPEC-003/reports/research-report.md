@@ -7,7 +7,7 @@
 - Casos ejecutados: 0.
 - Experimentos pendientes: 5.
 
-> Este informe presenta resultados estructurales. No contiene resultados empíricos ni causales porque los datasets y el motor de simulación no están versionados.
+> Este informe presenta estructura y enlaces a las capas SYN, EMP y DOC. Los resultados ANC/FIS son hipótesis de modelo; los snapshots EMP son descriptivos y no prueban causalidad.
 
 ## Pruebas del harness
 
@@ -35,16 +35,54 @@
 
 | Experimento | Estado | Datos | Resultado |
 |---|---|---|---|
-| EXP-01 | pending | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-02 | pending | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-03 | pending | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-04 | pending | Competencias representadas como máquina de estados. | No ejecutado; faltan datasets y motor de simulación. |
-| EXP-05 | pending | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | No ejecutado; faltan datasets y motor de simulación. |
+| EXP-01 | pending | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-02 | pending | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-03 | pending | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-04 | pending | Competencias representadas como máquina de estados. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| EXP-05 | pending | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+
+## Evaluación ANC y fiscal sintética
+
+- Documento evaluado: `ANC-ANTEPROYECTO-002`.
+- Estado fiscal sintético: `PARTIAL`; validación formal SPEC-004: pendiente.
+
+| Criterio | Estado sintético |
+|---|---|
+| C1 — Consistencia fiscal | PARTIAL |
+| C2 — Consistencia institucional | PASS_SYNTHETIC |
+| C3 — Consistencia social | PARTIAL |
+| C4 — Consistencia territorial | PARTIAL |
+| C5 — Resistencia adversarial | PARTIAL |
+
+- Escenarios FIS evaluados sintéticamente: 8.
+- [Informe ANC detallado](anc/security-report.md) y [informe fiscal](anc/fiscal-report.md).
+
+## Validación SPEC-004
+
+- Estado: `PARTIAL`; meta-tests: 18/18.
+- Evidencia EMP descriptiva y escenarios SYN vinculados sin afirmaciones causales.
+- [Informe SPEC-004](../../SPEC-004/reports/report.md).
+
+| Criterio | Estado sintético | Estado formal |
+|---|---|---|
+| C1 — Consistencia fiscal | PARTIAL | PENDING |
+| C2 — Consistencia institucional | PASS_SYNTHETIC | PENDING |
+| C3 — Consistencia social | PARTIAL | PENDING |
+| C4 — Consistencia territorial | PARTIAL | PENDING |
+| C5 — Resistencia adversarial | PARTIAL | PENDING |
+
+- Escenarios sintéticos ejecutados: 30.
+- G6 y G7 permanecen bloqueados hasta evidencia de recuperación real y revisión jurídica.
 
 ## Reproducción
 
 ```bash
+python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
 python3 -B harness/SPEC-003/scripts/run_all.py
 python3 -B harness/SPEC-003/scripts/build_report.py
+python3 -B harness/SPEC-003/scripts/run_anc.py
+python3 -B harness/SPEC-003/scripts/run_synthetic.py
+python3 -B harness/SPEC-003/scripts/run_research.py
+python3 -B harness/SPEC-004/scripts/run_spec004.py
 python3 -B -m unittest discover -s tests -v
 ```

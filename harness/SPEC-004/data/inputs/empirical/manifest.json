@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0",
+  "retrieved_at": "2026-12-21T23:16:23.069600+00:00",
+  "datasets": [
+    {
+      "id": "EMP-WB-FISCAL-001",
+      "evidence_class": "EMP",
+      "path": "harness/SPEC-004/data/inputs/empirical/world_bank/macro_fiscal.csv",
+      "sha256": "ac28db42822bf03f07bca3f43c6b28b30d13d298c07033bc8877040364f4e90f",
+      "rows": 1125,
+      "variables": [
+        "indicator_id",
+        "indicator_name",
+        "country_code",
+        "country_name",
+        "year",
+        "value",
+        "value_missing",
+        "source_last_updated",
+        "source_url"
+      ],
+      "source": {
+        "publisher": "World Bank",
+        "dataset": "World Development Indicators",
+        "dataset_url": "https://data.worldbank.org/",
+        "api_url": "https://api.worldbank.org/v2/",
+        "documentation_url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation",
+        "query": {
+          "countries": [
+            "COL",
+            "ARG",
+            "BRA",
+            "CHL",
+            "MEX",
+            "PER",
+            "ECU",
+            "VEN",
+            "USA"
+          ],
+          "indicators": [
+            "NY.GDP.MKTP.KD.ZG",
+            "FP.CPI.TOTL.ZG",
+            "GC.DOD.TOTL.GD.ZS",
+            "GC.REV.XGRT.GD.ZS",
+            "GC.XPN.TOTL.GD.ZS"
+          ],
+          "years": "2000:2024"
+        },
+        "request_urls": [
+          "https://api.worldbank.org/v2/country/COL;ARG;BRA;CHL;MEX;PER;ECU;VEN;USA/indicator/NY.GDP.MKTP.KD.ZG?format=json&per_page=1000&date=2000%3A2024",
+          "https://api.worldbank.org/v2/country/COL;ARG;BRA;CHL;MEX;PER;ECU;VEN;USA/indicator/FP.CPI.TOTL.ZG?format=json&per_page=1000&date=2000%3A2024",
+          "https://api.worldbank.org/v2/country/COL;ARG;BRA;CHL;MEX;PER;ECU;VEN;USA/indicator/GC.DOD.TOTL.GD.ZS?format=json&per_page=1000&date=2000%3A2024",
+          "https://api.worldbank.org/v2/country/COL;ARG;BRA;CHL;MEX;PER;ECU;VEN;USA/indicator/GC.REV.XGRT.GD.ZS?format=json&per_page=1000&date=2000%3A2024",
+          "https://api.worldbank.org/v2/country/COL;ARG;BRA;CHL;MEX;PER;ECU;VEN;USA/indicator/GC.XPN.TOTL.GD.ZS?format=json&per_page=1000&date=2000%3A2024"
+        ],
+        "retrieved_at": "2026-12-21T23:16:23.069600+00:00",
+        "source_last_updated": [
+          "2026-12-16"
+        ],
+        "license": "Consult World Bank terms of use; no additional license is asserted.",
+        "transformation": "Normalización JSON a CSV; valores nulos conservados como missing; sin imputación."
+      },
+      "limitations": [
+        "Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.",
+        "La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.",
+        "Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales."
+      ],
+      "permitted_use": "DESCRIPTIVE_ONLY"
+    },
+    {
+      "id": "EMP-SECOP-001",
+      "evidence_class": "EMP",
+      "path": "harness/SPEC-004/data/inputs/empirical/secop/contracts_monthly.csv",
+      "sha256": "0070e21509cd48e881f856a05b75be3fc85e1631b98b1b1aea0c00e515f85fe2",
+      "rows": 13,
+      "variables": [
+        "month",
+        "modality",
+        "department",
+        "contracts",
+        "total_contract_value_cop",
+        "average_contract_value_cop",
+        "valued_contracts",
+        "direct_awards"
+      ],
+      "source": {
+        "publisher": "Agencia Nacional de Contratación Pública - Colombia Compra Eficiente",
+        "dataset": "SECOP II - Contratos Electrónicos",
+        "dataset_url": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+        "api_url": "https://www.datos.gov.co/resource/jbjy-vk9h.json",
+        "metadata_url": "https://www.datos.gov.co/api/views/jbjy-vk9h",
+        "query": {
+          "$select": "fecha_de_firma,modalidad_de_contratacion,departamento,valor_del_contrato",
+          "$where": "fecha_de_firma between '2024-01-01T00:00:00' and '2024-02-01T00:00:00'",
+          "$order": "fecha_de_firma",
+          "$limit": "500"
+        },
+        "request_url": "https://www.datos.gov.co/resource/jbjy-vk9h.json?%24select=fecha_de_firma%2Cmodalidad_de_contratacion%2Cdepartamento%2Cvalor_del_contrato&%24where=fecha_de_firma+between+%272024-01-01T00%3A00%3A00%27+and+%272024-02-01T00%3A00%3A00%27&%24order=fecha_de_firma&%24limit=500",
+        "retrieved_at": "2026-12-21T23:16:23.069600+00:00",
+        "source_last_updated": 1797845100,
+        "license": "Consultar términos del portal; no se afirma una licencia adicional.",
+        "transformation": "Muestra ordenada de 500 contratos de enero de 2024; agregación local por mes, modalidad y departamento. Se excluyeron proveedores, documentos, cuentas, nombres e identificadores.",
+        "source_row_count": 500,
+        "aggregate_row_count": 13,
+        "missing_contract_value_rows": 0
+      },
+      "limitations": [
+        "Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.",
+        "La agregación no reconstruye redes de beneficiarios ni conflictos de interés.",
+        "Los valores faltantes se excluyen del promedio y se contabilizan por separado."
+      ],
+      "permitted_use": "DESCRIPTIVE_ONLY"
+    }
+  ],
+  "research_notes": [
+    "Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.",
+    "La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.",
+    "OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada."
+  ]
+}
