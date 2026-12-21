@@ -8,12 +8,13 @@
 
 ## Formato de entrada
 
-- `anc/inputs/propuesta-anc.md` contiene el anteproyecto narrativo y los artículos A–R.
-- `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
+- `anc/inputs/propuesta-anc.md` contiene la versión canónica 0.2, que integra la adenda ANC-ARQ-004 0.4 y los artículos A–R más los artículos fiscales numerados y S–V.
+- `anc/inputs/propuesta-anc-v0.1.md` y `propuesta-anc-v0.1.model.json` conservan la versión basal para trazabilidad.
+- `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications`, `incentives` y `fiscal_architecture`.
 - El loader también admite un bloque `json` embebido en el Markdown o un archivo JSON puro.
 - Los valores numéricos del modelo lateral son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
 - Cada regla puede incluir `narrative` con la interpretación natural del problema, el mecanismo, los efectos y la corrección para ingeniería constitucional.
-- El loader extrae los bloques `Artículo A–R` del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
+- El loader extrae los bloques `Artículo A–R`, artículos numerados y `Artículo S–V` del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
 
 ## Ejecución
 
@@ -21,8 +22,12 @@
 python3 -B harness/SPEC-003/scripts/run_anc.py
 ```
 
-Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.json`, `security-report.md` y `summary.json`) y se consolidan en `harness/SPEC-003/reports/synthetic-report.md`.
+Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.json`, `security-report.md`, `fiscal-report.json`, `fiscal-report.md` y `summary.json`) y se consolidan en `harness/SPEC-003/reports/synthetic-report.md`.
 
 ## Interpretación
 
 El informe distingue **Input** (documento, modelo y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y recomendaciones). La tabla de recomendaciones usa lenguaje natural y las columnas `Hallazgo`, `Artículo/regla ANC`, `Problema`, `Mecanismo causal`, `Efectos no deseados` y `Corrección sugerida`. Los campos JSON y los identificadores técnicos se conservan solamente en `security-report.json` para procesamiento; no se muestran en el informe legible. El informe incluye además una tabla de texto exacto del input con la sección, la línea y el bloque original asociado a cada hallazgo. Las cadenas causales son hipótesis del modelo sintético, no evidencia de captura real.
+
+## Evaluación fiscal integrada
+
+El bloque `fiscal_architecture` del modelo define cinco criterios C1–C5, controles con estados `defined`, `partial` o `missing`, y ocho escenarios FIS-01 a FIS-08. `fiscal_engine.py` calcula estados `PASS_SYNTHETIC`, `PARTIAL` o `FAIL_SYNTHETIC` a partir de esos controles. `PASS_SYNTHETIC` no certifica operación jurídica ni resistencia real: `formal_spec004_executed` permanece en `false`, la revisión jurídica queda pendiente y la versión consolidada no se considera apta.

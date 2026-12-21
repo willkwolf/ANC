@@ -1,6 +1,6 @@
 # SPEC-003 Test Harness
 
-Harness versión `0.6.0`, en fase de diseño.
+Harness versión `0.6.1`, en fase de diseño.
 
 ## Estado
 
@@ -8,7 +8,7 @@ Harness versión `0.6.0`, en fase de diseño.
 - Ningún caso tiene evidencia empírica de ejecución.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - Hay datasets sintéticos y 12 modelos de juego sintéticos disponibles.
-- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee `anc/inputs/propuesta-anc.md` y su modelo `anc/inputs/propuesta-anc.model.json`, y genera `reports/anc/`.
+- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee la propuesta canónica v0.2 y su modelo, integra ANC-ARQ-004 y genera `reports/anc/security-report.*` y `reports/anc/fiscal-report.*` con cinco criterios y ocho escenarios FIS sintéticos.
 - `run_case.py` solo valida y prepara el caso; no contiene un motor empírico de simulación constitucional.
 
 ## Estructura
@@ -34,6 +34,6 @@ python3 -B harness/SPEC-003/scripts/run_synthetic.py
 python3 -B -m unittest discover -s tests -v
 ```
 
-El pipeline guarda el informe completo en `reports/research-report.md` y los reportes de casos en `reports/cases/`. `run_anc.py` genera el informe de seguridad ANC en `reports/anc/`; `run_synthetic.py` lo ejecuta y consolida sus métricas, fallas y cadenas causales en `reports/synthetic-report.md`, junto con resultados sintéticos, limitaciones y errores.
+El pipeline guarda el informe completo en `reports/research-report.md` y los reportes de casos en `reports/cases/`. `run_anc.py` genera el informe de seguridad ANC y el informe fiscal sintético en `reports/anc/`; `run_synthetic.py` lo ejecuta y consolida sus métricas, fallas, cadenas causales, criterios C1–C5 y escenarios FIS en `reports/synthetic-report.md`, junto con resultados sintéticos, limitaciones y errores. Los resultados FIS no equivalen a SPEC-004 formal.
 
 La validación comprueba estructura, índice, estados y corrección `PAR-PARTY-001`. No ejecuta simulaciones empíricas ni genera evidencia empírica. `run_synthetic.py` ejecuta datasets y modelos sintéticos y documenta sus limitaciones.

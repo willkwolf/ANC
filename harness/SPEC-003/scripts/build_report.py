@@ -9,6 +9,13 @@ def cell(value):
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
+def optional_json(path):
+    try:
+        return load_json(path)
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
 def main():
     try:
         manifest = load_json(MANIFEST_PATH)
@@ -16,6 +23,9 @@ def main():
     except (OSError, json.JSONDecodeError) as error:
         print(f"Error de lectura: {error}", file=sys.stderr)
         return 1
+
+    anc_summary = optional_json(HARNESS_ROOT / "reports" / "anc" / "summary.json")
+    fiscal = optional_json(HARNESS_ROOT / "reports" / "anc" / "fiscal-report.json")
 
     lines = [
         "# Informe de investigación SPEC-003",
@@ -27,7 +37,7 @@ def main():
         f"- Casos ejecutados: {validation.get('cases_executed', 0)}.",
         f"- Experimentos pendientes: {len(validation.get('experiments_pending', []))}.",
         "",
-        "> Este informe presenta resultados estructurales. No contiene resultados empíricos ni causales porque los datasets y el motor de simulación no están versionados.",
+        "> Este informe presenta estructura y enlaces a las capas sintéticas. Los resultados ANC y FIS son hipótesis de modelo, no evidencia empírica ni causal.",
         "",
         "## Pruebas del harness",
         "",
@@ -56,7 +66,7 @@ def main():
     ])
 
     for experiment in manifest.get("experiments", []):
-        result = "No ejecutado; faltan datasets y motor de simulación." if experiment.get("status") == "pending" else "Revisar evidencia versionada."
+        result = "No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado." if experiment.get("status") == "pending" else "Revisar evidencia versionada."
         lines.append(
             "| {id} | {status} | {data} | {result} |".format(
                 id=cell(experiment.get("id", "")),
@@ -65,6 +75,32 @@ def main():
                 result=cell(result),
             )
         )
+
+    lines.extend([
+        "",
+        "## Evaluación ANC y fiscal sintética",
+        "",
+    ])
+    if anc_summary.get("document_id"):
+        lines.append(f"- Documento evaluado: `{anc_summary['document_id']}`.")
+    else:
+        lines.append(f"- Documento evaluado: `{manifest.get('anc', {}).get('input', 'propuesta-anc.md')}`.")
+    if fiscal.get("criteria"):
+        lines.extend([
+            f"- Estado fiscal sintético: `{fiscal['status']}`; SPEC-004 formal ejecutado: {'sí' if fiscal.get('formal_spec004_executed') else 'no'}.",
+            "",
+            "| Criterio | Estado sintético |",
+            "|---|---|",
+        ])
+        for item in fiscal["criteria"]:
+            lines.append(f"| {item['id']} — {cell(item['name'])} | {item['status']} |")
+        lines.extend([
+            "",
+            f"- Escenarios FIS evaluados sintéticamente: {fiscal.get('summary', {}).get('scenarios_total', 0)}.",
+            "- [Informe ANC detallado](anc/security-report.md) y [informe fiscal](anc/fiscal-report.md).",
+        ])
+    else:
+        lines.append("- El reporte fiscal aún no está disponible; ejecute `run_anc.py` o `run_synthetic.py`.")
 
     if validation.get("errors"):
         lines.extend(["", "## Errores de validación", ""])
@@ -75,8 +111,11 @@ def main():
         "## Reproducción",
         "",
         "```bash",
+        "python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json",
         "python3 -B harness/SPEC-003/scripts/run_all.py",
         "python3 -B harness/SPEC-003/scripts/build_report.py",
+        "python3 -B harness/SPEC-003/scripts/run_anc.py",
+        "python3 -B harness/SPEC-003/scripts/run_synthetic.py",
         "python3 -B -m unittest discover -s tests -v",
         "```",
         "",

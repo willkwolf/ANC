@@ -28,18 +28,19 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 ## Fuentes de verdad
 
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
-- Propuesta ANC de entrada: `anc/inputs/propuesta-anc.md` y modelo sintético `anc/inputs/propuesta-anc.model.json`; formato y macro proceso en `anc/README.md`.
+- Propuesta ANC canónica: `anc/inputs/propuesta-anc.md` (versión 0.2, integra ANC-ARQ-004 0.4) y modelo `propuesta-anc.model.json`; la versión basal se conserva en `propuesta-anc-v0.1.md` y `propuesta-anc-v0.1.model.json`; formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
 - Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
 - Evidencia de ejecución: `harness/SPEC-003/data/evidence/` y `observed_evidence` de cada caso.
-- Evaluación ANC sintética: `harness/SPEC-003/reports/anc/security-report.md` y `security-report.json`.
+- Evaluación ANC sintética: `harness/SPEC-003/reports/anc/security-report.md` y `security-report.json`; evaluación fiscal C1–C5 y FIS-01–FIS-08 en `fiscal-report.md` y `fiscal-report.json`.
 - Catálogo de skills: `skills/README.md`.
 
 ## Estado conocido
 
-- SPEC-003 está en diseño, harness `0.6.0`.
+- SPEC-003 está en diseño, harness `0.6.1`.
 - Hay 17 casos indexados y ninguno tiene evidencia empírica de ejecución.
 - El pipeline sintético incluye la evaluación ANC secuencial de `anc/inputs/propuesta-anc.md`; sus resultados están en `reports/anc/` y se consolidan en `reports/synthetic-report.md`.
+- La propuesta canónica es `0.2` e integra ANC-ARQ-004 0.4; el reporte fiscal es sintético `PARTIAL`, con SPEC-004 formal no ejecutado y revisión jurídica pendiente.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
@@ -65,6 +66,7 @@ La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts
 - No inventar contenido de la línea base del SPEC-002.
 - No presentar resultados sintéticos como empíricos; documentar limitaciones y errores en `reports/synthetic-report.md`.
 - No presentar las cadenas causales ANC como pruebas de captura real; son hipótesis generadas por el modelo sintético.
+- No presentar `PASS_SYNTHETIC` o los escenarios FIS como superación formal de SPEC-004; la validación jurídica y empírica sigue pendiente.
 - No marcar un caso como ejecutado sin registros en `observed_evidence` y, cuando corresponda, en `data/evidence/`.
 - Mantener sincronizados el id, categoría, ruta y estado entre `manifest.json` y cada caso.
 - Al agregar un caso, indexarlo en el manifiesto y actualizar la especificación si cambia el catálogo.

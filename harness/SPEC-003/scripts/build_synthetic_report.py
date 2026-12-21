@@ -21,6 +21,10 @@ def unique(values):
     return list(dict.fromkeys(values))
 
 
+def cell(value):
+    return str(value).replace("|", "\\|").replace("\n", " ")
+
+
 ANC_METRIC_LABELS = {
     "rules_total": "Reglas evaluadas",
     "ambiguity_count": "Reglas ambiguas",
@@ -72,6 +76,12 @@ def main():
         anc_detail = load_json(anc_detail_path) if anc_detail_path.exists() and not anc.get("errors") else {}
     except (OSError, json.JSONDecodeError) as error:
         print(f"Error de lectura del detalle ANC: {error}", file=sys.stderr)
+        return 1
+    fiscal_detail_path = REPORTS_ROOT / "anc" / "fiscal-report.json"
+    try:
+        fiscal_detail = load_json(fiscal_detail_path) if fiscal_detail_path.exists() and not anc.get("errors") else {}
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"Error de lectura del detalle fiscal: {error}", file=sys.stderr)
         return 1
     limitations = unique(
         historical.get("limitations", [])
@@ -175,6 +185,32 @@ def main():
                 exact_text = recommendation["source_text"].replace("|", "\\|").replace("\n", " ")
                 lines.append(f"| {recommendation['finding']} | {recommendation['source_location']} | {exact_text} |")
 
+    if fiscal_detail.get("criteria"):
+        lines.extend([
+            "",
+            "## Evaluación fiscal ANC-ARQ-004 — capa sintética",
+            "",
+            "> Esta evaluación distingue controles declarados de validación formal. No equivale a SPEC-004 ni demuestra resistencia real.",
+            "",
+            f"- Estado: `{fiscal_detail.get('status')}`; SPEC-004 formal ejecutado: {'sí' if fiscal_detail.get('formal_spec004_executed') else 'no'}.",
+            "",
+            "| Criterio | Estado sintético | Controles parciales | Controles faltantes |",
+            "|---|---|---|---|",
+        ])
+        for item in fiscal_detail["criteria"]:
+            lines.append(
+                f"| {item['id']} — {cell(item['name'])} | {item['status']} | "
+                f"{cell(', '.join(item['partial_controls']) or 'ninguno')} | {cell(', '.join(item['missing_controls']) or 'ninguno')} |"
+            )
+        lines.extend([
+            "",
+            "| Escenario | Estado sintético | Vulnerabilidad | Salvaguarda |",
+            "|---|---|---|---|",
+        ])
+        for item in fiscal_detail.get("scenarios", []):
+            lines.append(f"| {item['id']} | {item['status']} | {cell(item['vulnerability'])} | {cell(item['safeguard'])} |")
+        lines.extend(["", "[Informe fiscal detallado](anc/fiscal-report.md).", ""])
+
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)
     lines.extend(["", "## Errores de ejecución", ""])
@@ -205,6 +241,7 @@ def main():
         "experiments": experiments,
         "anc": anc,
         "anc_report": anc_detail,
+        "fiscal_report": fiscal_detail,
         "limitations": limitations,
         "errors": errors,
     }

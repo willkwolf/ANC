@@ -28,7 +28,9 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │   ├── README.md
 │   └── inputs/
 │       ├── propuesta-anc.md
-│       └── propuesta-anc.model.json
+│       ├── propuesta-anc.model.json
+│       ├── propuesta-anc-v0.1.md
+│       └── propuesta-anc-v0.1.model.json
 ├── harness/
 │   └── SPEC-003/
 │       ├── README.md
@@ -54,6 +56,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   ├── run_games.py
 │       │   ├── run_experiments.py
 │       │   ├── run_anc.py
+│       │   ├── fiscal_engine.py
 │       │   ├── run_synthetic.py
 │       │   └── build_synthetic_report.py
 │       └── reports/
@@ -85,7 +88,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. `run_anc.py` lee la propuesta y su modelo lateral de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora, recomendaciones por artículo, texto exacto de la fuente y una secuencia de estrés en `reports/anc/`.
+7. `run_anc.py` lee la propuesta v0.2 y su modelo lateral, aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; no ejecuta SPEC-004 formal.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
@@ -132,5 +135,6 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
+- La integración ANC-ARQ-004 está en v0.2; SPEC-004 formal, la revisión jurídica de concordancias y la evidencia empírica siguen pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.

@@ -3,7 +3,7 @@
   "not_empirical": true,
   "structural": {
     "spec_id": "SPEC-003",
-    "version": "0.6.0",
+    "version": "0.6.1",
     "status": "valid",
     "cases_indexed": 17,
     "cases_executed": 0,
@@ -758,90 +758,106 @@
     "errors": []
   },
   "anc": {
+    "document_id": "ANC-ANTEPROYECTO-002",
     "synthetic": true,
     "not_empirical": true,
     "status": "failures_detected",
     "metrics": {
-      "rules_total": 18,
-      "ambiguity_count": 6,
+      "rules_total": 31,
+      "ambiguity_count": 13,
       "single_points_of_failure": 1,
       "circular_dependencies": 0,
-      "cross_incentives": 2,
-      "memory_gaps": 3,
-      "detection_coverage": 0.2722,
-      "control_coverage": 0.4444,
-      "memory_integrity": 0.8333,
-      "capture_risk_score": 0.2203,
-      "failures_count": 12
+      "cross_incentives": 5,
+      "memory_gaps": 12,
+      "detection_coverage": 0.1935,
+      "control_coverage": 0.3226,
+      "memory_integrity": 0.6129,
+      "capture_risk_score": 0.2403,
+      "failures_count": 31
     },
-    "failures_count": 12,
+    "failures_count": 31,
     "improvement_vectors_count": 4,
-    "recommendations_count": 12,
+    "recommendations_count": 31,
+    "fiscal_status": "PARTIAL",
+    "fiscal_criteria_passed_synthetic": 1,
+    "fiscal_scenarios_executed": 8,
+    "fiscal_scenarios_passed_synthetic": 3,
+    "fiscal_formal_spec004_executed": false,
     "limitations": [
       "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
       "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
       "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
       "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
       "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
-      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales.",
+      "La integración ANC-ARQ-004 es normativa preliminar y requiere revisión jurídica de concordancias y transición territorial.",
+      "Los controles fiscales y escenarios FIS son supuestos sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
+      "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
+      "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
+      "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",
+      "No se ejecutaron microdatos, backtesting fiscal ni validación adversarial formal."
     ],
     "errors": []
   },
   "anc_report": {
-    "document_id": "ANC-ANTEPROYECTO-001",
+    "document_id": "ANC-ANTEPROYECTO-002",
     "synthetic": true,
     "not_empirical": true,
     "status": "failures_detected",
     "input": {
       "source_document": "propuesta-anc.md",
       "model": "propuesta-anc.model.json",
-      "organisms": 12,
-      "rules": 18,
-      "dependencies": 6,
+      "organisms": 17,
+      "rules": 31,
+      "dependencies": 13,
       "modifications_applied": [
         "MOD-C-01",
         "MOD-N-01",
         "MOD-P-01",
-        "MOD-R-01"
+        "MOD-R-01",
+        "MOD-346-01",
+        "MOD-356-01",
+        "MOD-U-01",
+        "MOD-S-01"
       ],
-      "incentives": 3
+      "incentives": 6
     },
     "metrics": {
-      "rules_total": 18,
-      "ambiguity_count": 6,
+      "rules_total": 31,
+      "ambiguity_count": 13,
       "single_points_of_failure": 1,
       "circular_dependencies": 0,
-      "cross_incentives": 2,
-      "memory_gaps": 3,
-      "detection_coverage": 0.2722,
-      "control_coverage": 0.4444,
-      "memory_integrity": 0.8333,
-      "capture_risk_score": 0.2203,
-      "failures_count": 12
+      "cross_incentives": 5,
+      "memory_gaps": 12,
+      "detection_coverage": 0.1935,
+      "control_coverage": 0.3226,
+      "memory_integrity": 0.6129,
+      "capture_risk_score": 0.2403,
+      "failures_count": 31
     },
     "sequence": [
       {
         "step": 1,
         "event": "concentracion_de_competencias",
-        "capture_progress": 0.0551,
+        "capture_progress": 0.0601,
         "contained": false
       },
       {
         "step": 2,
         "event": "control_eludible",
-        "capture_progress": 0.1101,
+        "capture_progress": 0.1202,
         "contained": false
       },
       {
         "step": 3,
         "event": "ataque_a_memoria",
-        "capture_progress": 0.1652,
+        "capture_progress": 0.1802,
         "contained": false
       },
       {
         "step": 4,
         "event": "deteccion_y_contencion",
-        "capture_progress": 0.2203,
+        "capture_progress": 0.2403,
         "contained": false
       }
     ],
@@ -997,6 +1013,246 @@
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
+        "id": "memoria_339",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:339",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "339"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_343",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:343",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "343"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_343",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:343",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "343"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_346",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:346",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "346"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_346",
+        "type": "memoria_insuficiente",
+        "severity": 0.3,
+        "causal_chain": [
+          "memoria_insuficiente:346",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "346"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_347",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:347",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "347"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_347",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:347",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "347"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_356",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:356",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "356"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_356",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:356",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "356"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_357",
+        "type": "regla_ambigua",
+        "severity": 0.7,
+        "causal_chain": [
+          "regla_ambigua:357",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "357"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_357",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:357",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "357"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_S",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:S",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "S"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_S",
+        "type": "memoria_insuficiente",
+        "severity": 0.3,
+        "causal_chain": [
+          "memoria_insuficiente:S",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "S"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "ambigua_T",
+        "type": "regla_ambigua",
+        "severity": 0.5,
+        "causal_chain": [
+          "regla_ambigua:T",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "T"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_T",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:T",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "T"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "memoria_U",
+        "type": "memoria_insuficiente",
+        "severity": 0.3,
+        "causal_chain": [
+          "memoria_insuficiente:U",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "U"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
         "id": "incentivo_mayoria_C",
         "type": "incentivo_cruzado",
         "severity": 0.4,
@@ -1025,6 +1281,51 @@
           "ejecutivo"
         ],
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "id": "incentivo_mayoria_346",
+        "type": "incentivo_cruzado",
+        "severity": 0.4,
+        "causal_chain": [
+          "incentivo_cruzado:mayoria:346",
+          "payoff_de_captura_superior_al_costo_de_deteccion",
+          "coalicion_de_captura"
+        ],
+        "evidence": [
+          "346",
+          "mayoria"
+        ],
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "id": "incentivo_ejecutivo_U",
+        "type": "incentivo_cruzado",
+        "severity": 0.2,
+        "causal_chain": [
+          "incentivo_cruzado:ejecutivo:U",
+          "payoff_de_captura_superior_al_costo_de_deteccion",
+          "coalicion_de_captura"
+        ],
+        "evidence": [
+          "U",
+          "ejecutivo"
+        ],
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "id": "incentivo_coalicion_357",
+        "type": "incentivo_cruzado",
+        "severity": 0.2,
+        "causal_chain": [
+          "incentivo_cruzado:coalicion:357",
+          "payoff_de_captura_superior_al_costo_de_deteccion",
+          "coalicion_de_captura"
+        ],
+        "evidence": [
+          "357",
+          "coalicion"
+        ],
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],
     "improvement_vectors": [
@@ -1036,7 +1337,14 @@
           "ambigua_F",
           "ambigua_G",
           "ambigua_N",
-          "ambigua_Q"
+          "ambigua_Q",
+          "ambigua_343",
+          "ambigua_346",
+          "ambigua_347",
+          "ambigua_356",
+          "ambigua_357",
+          "ambigua_S",
+          "ambigua_T"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       },
@@ -1045,7 +1353,16 @@
         "addresses": [
           "memoria_C",
           "memoria_N",
-          "memoria_Q"
+          "memoria_Q",
+          "memoria_339",
+          "memoria_343",
+          "memoria_346",
+          "memoria_347",
+          "memoria_356",
+          "memoria_357",
+          "memoria_S",
+          "memoria_T",
+          "memoria_U"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       },
@@ -1060,7 +1377,10 @@
         "vector": "alinear incentivos y aumentar el costo de detección",
         "addresses": [
           "incentivo_mayoria_C",
-          "incentivo_ejecutivo_N"
+          "incentivo_ejecutivo_N",
+          "incentivo_mayoria_346",
+          "incentivo_ejecutivo_U",
+          "incentivo_coalicion_357"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       }
@@ -1267,6 +1587,326 @@
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
+        "failure_id": "memoria_339",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 339. Planeación estratégica y horizontes de desarrollo",
+        "problem": "El artículo 339 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 339: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=339].memory_improvement",
+        "source": {
+          "id": "339",
+          "title": "Planeación estratégica y horizontes de desarrollo",
+          "text": "Artículo 339. Planeación estratégica y horizontes de desarrollo. El Plan Nacional de Desarrollo articulará los objetivos del Gobierno con compromisos de desarrollo humano, transformación económica, equilibrio territorial, sostenibilidad ambiental y responsabilidad fiscal. El sistema incorporará horizontes anual, plurianual, estratégico e intergeneracional. La estrategia será indicativa y revisable; toda modificación sustancial expondrá costos, financiación, activos comprometidos y consecuencias para las capacidades nacionales, sin convertirla en obligación inmodificable para gobiernos sucesivos.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 250
+        },
+        "source_text": "Artículo 339. Planeación estratégica y horizontes de desarrollo. El Plan Nacional de Desarrollo articulará los objetivos del Gobierno con compromisos de desarrollo humano, transformación económica, equilibrio territorial, sostenibilidad ambiental y responsabilidad fiscal. El sistema incorporará horizontes anual, plurianual, estratégico e intergeneracional. La estrategia será indicativa y revisable; toda modificación sustancial expondrá costos, financiación, activos comprometidos y consecuencias para las capacidades nacionales, sin convertirla en obligación inmodificable para gobiernos sucesivos.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 250",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_343",
+        "finding": "Evaluación de resultados con acceso y memoria pendientes",
+        "article": "Artículo 343. Evaluación independiente de resultados",
+        "problem": "El artículo 343 exige evaluación independiente, pero el modelo todavía necesita precisar acceso a información y conservación de metodología.",
+        "mechanism": "Si la evaluación no conserva evidencia y acceso oportuno, sus conceptos pueden ser difíciles de contrastar.",
+        "effects": "Riesgo de evaluación no verificable.",
+        "correction": "Revise el artículo 343: defina acceso a información, metodología pública y expedientes de evaluación.",
+        "json_field": "rules[343].ambiguity / modifications[rule_id=343].ambiguity_reduction",
+        "source": {
+          "id": "343",
+          "title": "Evaluación independiente de resultados",
+          "text": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 252
+        },
+        "source_text": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_343",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 343. Evaluación independiente de resultados",
+        "problem": "El artículo 343 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 343: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=343].memory_improvement",
+        "source": {
+          "id": "343",
+          "title": "Evaluación independiente de resultados",
+          "text": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 252
+        },
+        "source_text": "Artículo 343. Evaluación independiente de resultados. La evaluación de políticas, inversiones y resultados institucionales contará con independencia técnica, acceso oportuno a la información y metodología pública. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales. Ninguna autoridad ejecutora monopolizará la evaluación definitiva de sus propios resultados; la ley regulará su relación con los órganos de control y considerará costos de ciclo de vida y efectos no previstos.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_346",
+        "finding": "Clasificación presupuestaria susceptible de manipulación",
+        "article": "Artículo 346. Presupuesto y consistencia fiscal",
+        "problem": "El artículo 346 distingue categorías, pero la auditoría de reclasificación entre funcionamiento e inversión queda parcial.",
+        "mechanism": "Si la clasificación no es auditable, una mayoría puede presentar gasto corriente como inversión y eludir la regla de oro.",
+        "effects": "Manipulación presupuestaria y debilitamiento de la regla fiscal.",
+        "correction": "Revise el artículo 346: defina definiciones contables verificables, auditoría y corrección de reclasificaciones.",
+        "json_field": "rules[346].ambiguity / modifications[rule_id=346].ambiguity_reduction",
+        "source": {
+          "id": "346",
+          "title": "Presupuesto y consistencia fiscal",
+          "text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 254
+        },
+        "source_text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_346",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 346. Presupuesto y consistencia fiscal",
+        "problem": "El artículo 346 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 346: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=346].memory_improvement",
+        "source": {
+          "id": "346",
+          "title": "Presupuesto y consistencia fiscal",
+          "text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 254
+        },
+        "source_text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_347",
+        "finding": "Obligaciones fiscales sin seguimiento completo",
+        "article": "Artículo 347. Correspondencia entre obligaciones y recursos",
+        "problem": "El artículo 347 exige identificación de costos y fuentes, pero el seguimiento de obligaciones creadas por otras ramas requiere procedimiento.",
+        "mechanism": "Si las obligaciones no se registran de forma reconstruible, la responsabilidad política puede diluirse.",
+        "effects": "Obligaciones no atribuidas y riesgos fiscales no visibles.",
+        "correction": "Revise el artículo 347: establezca un registro público de obligaciones, responsables y fuentes de financiación.",
+        "json_field": "rules[347].ambiguity / modifications[rule_id=347].ambiguity_reduction",
+        "source": {
+          "id": "347",
+          "title": "Correspondencia entre obligaciones y recursos",
+          "text": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 256
+        },
+        "source_text": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_347",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 347. Correspondencia entre obligaciones y recursos",
+        "problem": "El artículo 347 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 347: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=347].memory_improvement",
+        "source": {
+          "id": "347",
+          "title": "Correspondencia entre obligaciones y recursos",
+          "text": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 256
+        },
+        "source_text": "Artículo 347. Correspondencia entre obligaciones y recursos. El proyecto de presupuesto expondrá la totalidad de obligaciones, fuentes de financiación, supuestos macro y riesgos. Ninguna nueva obligación permanente se establecerá sin identificar costo recurrente y fuente estructural, salvo excepciones constitucionales extraordinarias. Las iniciativas que generen obligaciones fiscales acompañarán evaluación pública de impacto y consecuencias distributivas; la evaluación no sustituirá la deliberación del Congreso ni la independencia de las ramas.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_356",
+        "finding": "Correspondencia territorial pendiente de validación",
+        "article": "Artículo 356. Correspondencia entre competencias territoriales y financiación",
+        "problem": "El artículo 356 exige correspondencia entre competencias y recursos, pero la transición y los costos de operación requieren revisión jurídica y técnica.",
+        "mechanism": "Si las transferencias no incluyen capacidades y costos de ciclo de vida, los territorios pueden recibir obligaciones sin capacidad de ejecución.",
+        "effects": "Descentralización no efectiva y continuidad de servicios en riesgo.",
+        "correction": "Revise el artículo 356: vincule transferencia de competencias, recursos, capacidades y evaluación de costos.",
+        "json_field": "rules[356].ambiguity / modifications[rule_id=356].ambiguity_reduction",
+        "source": {
+          "id": "356",
+          "title": "Correspondencia entre competencias territoriales y financiación",
+          "text": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 260
+        },
+        "source_text": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_356",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 356. Correspondencia entre competencias territoriales y financiación",
+        "problem": "El artículo 356 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 356: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=356].memory_improvement",
+        "source": {
+          "id": "356",
+          "title": "Correspondencia entre competencias territoriales y financiación",
+          "text": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 260
+        },
+        "source_text": "Artículo 356. Correspondencia entre competencias territoriales y financiación. La descentralización deberá acompañarse de recursos, capacidades administrativas y coordinación necesarios para su ejercicio. La asignación considerará competencias transferidas, brechas, necesidades de servicios, capacidades y costos de operación. Ninguna entidad recibirá obligaciones adicionales sin recursos y responsabilidades, ni la Nación transferirá recursos sin competencias, resultados y rendición de cuentas; la evaluación incluirá operación, mantenimiento, reposición y fortalecimiento.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_357",
+        "finding": "Transición de participaciones sin verificación suficiente",
+        "article": "Artículo 357. Sistema General de Participaciones",
+        "problem": "El artículo 357 propone estabilización, pero la referencia al Acto Legislativo 03 de 2024 y los porcentajes requieren verificación jurídica.",
+        "mechanism": "Si la transición no respeta mandatos vigentes, los mecanismos de suavización pueden producir subordinación o pérdida de recursos.",
+        "effects": "Conflicto territorial y discontinuidad de servicios.",
+        "correction": "Revise el artículo 357: verifique concordancias, transición y criterios objetivos antes de consolidar el texto.",
+        "json_field": "rules[357].ambiguity / modifications[rule_id=357].ambiguity_reduction",
+        "source": {
+          "id": "357",
+          "title": "Sistema General de Participaciones",
+          "text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 262
+        },
+        "source_text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_357",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo 357. Sistema General de Participaciones",
+        "problem": "El artículo 357 presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo 357: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=357].memory_improvement",
+        "source": {
+          "id": "357",
+          "title": "Sistema General de Participaciones",
+          "text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 262
+        },
+        "source_text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_S",
+        "finding": "Regla fiscal con controles de clasificación y excepción parciales",
+        "article": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta",
+        "problem": "El artículo S formula las tres reglas, pero la auditoría de capital neto y la duración de excepciones necesitan controles operativos.",
+        "mechanism": "Si las categorías o excepciones no se auditan, el marco puede volverse procíclico o permanente.",
+        "effects": "Riesgo de manipulación fiscal y pérdida de capacidades.",
+        "correction": "Revise el artículo S: implemente auditoría de capital neto, evaluación de excepciones y senda de retorno.",
+        "json_field": "rules[S].ambiguity / modifications[rule_id=S].ambiguity_reduction",
+        "source": {
+          "id": "S",
+          "title": "Regla fiscal estructural, contracíclica y de inversión neta",
+          "text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 266
+        },
+        "source_text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_S",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta",
+        "problem": "El artículo S presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo S: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=S].memory_improvement",
+        "source": {
+          "id": "S",
+          "title": "Regla fiscal estructural, contracíclica y de inversión neta",
+          "text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 266
+        },
+        "source_text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere producto, ingresos permanentes y extraordinarios, deuda, servicio, contingentes, inversión y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones con trayectoria verificable de corrección. El endeudamiento podrá financiar formación de capital y operaciones extraordinarias autorizadas cuando la contribución intergeneracional sea demostrable y se evalúen sostenibilidad, productividad, ciclo de vida, mantenimiento, riesgos y capacidad de ejecución. La inversión neta distingue formación de nuevos activos de depreciación; la clasificación como inversión no justificará por sí sola endeudamiento. La conservación de activos esenciales tendrá protección presupuestaria específica, sujeta a evaluación y sin recortes automáticos. Las excepciones identificarán causal, alcance, duración, autoridad, control independiente, publicidad y retorno al marco ordinario; la ley fijará parámetros sin porcentajes invariables de déficit o deuda.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_T",
+        "finding": "Coordinación entre Hacienda y Planeación por precisar",
+        "article": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno",
+        "problem": "El artículo T asigna competencias y arbitraje, pero los mecanismos de resolución de discrepancias requieren procedimiento y trazabilidad.",
+        "mechanism": "Si el Consejo no deja constancia de discrepancias, el arbitraje puede convertirse en veto informal.",
+        "effects": "Conflicto institucional sin responsabilidad identificable.",
+        "correction": "Revise el artículo T: defina arbitraje, publicación de discrepancias y límites de competencia.",
+        "json_field": "rules[T].ambiguity / modifications[rule_id=T].ambiguity_reduction",
+        "source": {
+          "id": "T",
+          "title": "Planeación económica y responsabilidad fiscal del Gobierno",
+          "text": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 268
+        },
+        "source_text": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_T",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno",
+        "problem": "El artículo T presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo T: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=T].memory_improvement",
+        "source": {
+          "id": "T",
+          "title": "Planeación económica y responsabilidad fiscal del Gobierno",
+          "text": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 268
+        },
+        "source_text": "Artículo T. Planeación económica y responsabilidad fiscal del Gobierno. El Gobierno contará con planeación estratégica de transformación productiva, inversión, desarrollo territorial, productividad, innovación y conservación de capacidades. Hacienda será responsable de política fiscal, ingresos, endeudamiento, tesorería, presupuesto y riesgos; Planeación Económica de estrategia, inversión, coordinación de desarrollo y seguimiento de capacidades. El Jefe de Gobierno garantizará consistencia y responderá políticamente, sin que ninguna autoridad sustituya a la otra o ejerza veto unilateral. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará estrategia y marco fiscal, identificará conflictos y riesgos, formulará recomendaciones y publicará decisiones y discrepancias sin sustituir competencias presupuestarias, legislativas o de control.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "memoria_U",
+        "finding": "Memoria institucional insuficiente",
+        "article": "Artículo U. Independencia de la evaluación fiscal",
+        "problem": "El artículo U presenta una debilidad de tipo Memoria institucional insuficiente.",
+        "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
+        "effects": "captura no detectada",
+        "correction": "Revise el artículo U: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria.",
+        "json_field": "modifications[rule_id=U].memory_improvement",
+        "source": {
+          "id": "U",
+          "title": "Independencia de la evaluación fiscal",
+          "text": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 270
+        },
+        "source_text": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
         "failure_id": "incentivo_mayoria_C",
         "finding": "Incentivo de la mayoría en la investidura",
         "article": "Artículo C. Investidura y sustitución del Gobierno — incentivo de la mayoría",
@@ -1305,15 +1945,949 @@
         "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
         "source_location": "4. Bases normativas preliminares, línea 119",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "failure_id": "incentivo_mayoria_346",
+        "finding": "Incentivo a la captura",
+        "article": "Artículo 346. Presupuesto y consistencia fiscal — incentivo de la mayoría",
+        "problem": "El artículo 346 presenta una debilidad de tipo Incentivo a la captura.",
+        "mechanism": "payoff de captura superior al costo de detección → coalición de captura",
+        "effects": "coalición de captura",
+        "correction": "Revise el artículo 346 y el incentivo de la mayoría: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+        "json_field": "incentives[actor=mayoria,rule_id=346].detection_cost",
+        "source": {
+          "id": "346",
+          "title": "Presupuesto y consistencia fiscal",
+          "text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 254
+        },
+        "source_text": "Artículo 346. Presupuesto y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. Toda obligación permanente identificará costo recurrente, fuente estructural, operación, riesgos y obligaciones existentes. El presupuesto distinguirá funcionamiento, conservación y reposición de activos, inversión bruta, formación de capital neto, servicio de la deuda y obligaciones contingentes; la clasificación no podrá convertir artificialmente gasto recurrente en inversión.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "failure_id": "incentivo_ejecutivo_U",
+        "finding": "Incentivo a la captura",
+        "article": "Artículo U. Independencia de la evaluación fiscal — incentivo del Ejecutivo",
+        "problem": "El artículo U presenta una debilidad de tipo Incentivo a la captura.",
+        "mechanism": "payoff de captura superior al costo de detección → coalición de captura",
+        "effects": "coalición de captura",
+        "correction": "Revise el artículo U y el incentivo del Ejecutivo: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+        "json_field": "incentives[actor=ejecutivo,rule_id=U].detection_cost",
+        "source": {
+          "id": "U",
+          "title": "Independencia de la evaluación fiscal",
+          "text": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 270
+        },
+        "source_text": "Artículo U. Independencia de la evaluación fiscal. La evaluación independiente de reglas fiscales y sostenibilidad contará con autonomía administrativa, presupuestaria y técnica, acceso oportuno a información y conceptos públicos motivados. Evaluará proyecciones, cumplimiento del marco, excepciones, deuda, contingentes y correspondencia entre gasto corriente, inversión y conservación. No formulará ni ejecutará el presupuesto ni sustituirá responsabilidad política. La ley establecerá selección plural, períodos escalonados, incompatibilidades, financiación suficiente, acceso a información y garantías contra captura; la designación no dependerá exclusivamente de la autoridad que formula el presupuesto.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "failure_id": "incentivo_coalicion_357",
+        "finding": "Incentivo a la captura",
+        "article": "Artículo 357. Sistema General de Participaciones — incentivo de la coalición",
+        "problem": "El artículo 357 presenta una debilidad de tipo Incentivo a la captura.",
+        "mechanism": "payoff de captura superior al costo de detección → coalición de captura",
+        "effects": "coalición de captura",
+        "correction": "Revise el artículo 357 y el incentivo de la coalición: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado.",
+        "json_field": "incentives[actor=coalicion,rule_id=357].detection_cost",
+        "source": {
+          "id": "357",
+          "title": "Sistema General de Participaciones",
+          "text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+          "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
+          "line": 262
+        },
+        "source_text": "Artículo 357. Sistema General de Participaciones. El Sistema General de Participaciones garantizará financiación progresiva de competencias y continuidad de servicios esenciales, con criterios de equidad, población, brechas, costos, capacidades y resultados. La transición deberá armonizarse con la transferencia efectiva de competencias y los mandatos constitucionales vigentes. Los mecanismos de estabilización suavizarán choques transitorios sin subordinación política o fiscal discrecional; la referencia al Acto Legislativo 03 de 2024 y sus porcentajes deberá verificarse jurídicamente antes de cualquier consolidación.",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],
+    "fiscal_assessment": {
+      "addendum_id": "ANC-ARQ-004",
+      "addendum_version": "0.4",
+      "status": "PARTIAL",
+      "synthetic": true,
+      "not_empirical": true,
+      "formal_spec004_executed": false,
+      "legal_review_pending": true,
+      "criteria": [
+        {
+          "id": "C1",
+          "status": "PARTIAL",
+          "required_controls": [
+            "cash_categories",
+            "net_capital",
+            "classification_audit",
+            "contingent_liabilities"
+          ],
+          "covered_controls": [
+            "cash_categories",
+            "net_capital",
+            "contingent_liabilities"
+          ],
+          "partial_controls": [
+            "classification_audit"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "346",
+            "S"
+          ],
+          "name": "Consistencia fiscal",
+          "finding": "Las categorías están definidas, pero la auditoría de reclasificación está parcial.",
+          "required_evidence": "Definiciones contables, auditoría y corrección verificables."
+        },
+        {
+          "id": "C2",
+          "status": "PASS_SYNTHETIC",
+          "required_controls": [
+            "differentiated_competencies",
+            "arbitration",
+            "independent_fiscal_evaluation"
+          ],
+          "covered_controls": [
+            "differentiated_competencies",
+            "arbitration",
+            "independent_fiscal_evaluation"
+          ],
+          "partial_controls": [],
+          "missing_controls": [],
+          "rule_ids": [
+            "T",
+            "U"
+          ],
+          "name": "Consistencia institucional",
+          "finding": "Las competencias y el arbitraje están diferenciados en el modelo; falta validación jurídica de su operación.",
+          "required_evidence": "Matriz de competencias, arbitraje y autonomía verificables."
+        },
+        {
+          "id": "C3",
+          "status": "PARTIAL",
+          "required_controls": [
+            "rights_capabilities",
+            "distributive_impact",
+            "exception_limits"
+          ],
+          "covered_controls": [
+            "rights_capabilities",
+            "exception_limits"
+          ],
+          "partial_controls": [
+            "distributive_impact"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "350",
+            "S"
+          ],
+          "name": "Consistencia social",
+          "finding": "La protección de capacidades está declarada, pero la evaluación distributiva queda parcial.",
+          "required_evidence": "Evaluación distributiva, territorial e intergeneracional."
+        },
+        {
+          "id": "C4",
+          "status": "PARTIAL",
+          "required_controls": [
+            "territorial_correspondence",
+            "territorial_transition",
+            "territorial_stabilization"
+          ],
+          "covered_controls": [
+            "territorial_stabilization"
+          ],
+          "partial_controls": [
+            "territorial_correspondence",
+            "territorial_transition"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "356",
+            "357"
+          ],
+          "name": "Consistencia territorial",
+          "finding": "La correspondencia y la transición territorial requieren revisión del régimen constitucional vigente.",
+          "required_evidence": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución."
+        },
+        {
+          "id": "C5",
+          "status": "PARTIAL",
+          "required_controls": [
+            "formal_adversarial_validation",
+            "classification_audit",
+            "protected_funding",
+            "territorial_transition",
+            "maintenance_protection"
+          ],
+          "covered_controls": [],
+          "partial_controls": [
+            "classification_audit",
+            "protected_funding",
+            "territorial_transition",
+            "maintenance_protection"
+          ],
+          "missing_controls": [
+            "formal_adversarial_validation"
+          ],
+          "rule_ids": [
+            "FIS-01",
+            "FIS-02",
+            "FIS-03",
+            "FIS-04",
+            "FIS-05",
+            "FIS-06",
+            "FIS-07",
+            "FIS-08"
+          ],
+          "name": "Resistencia adversarial",
+          "finding": "No existe validación adversarial formal y varios controles de escenarios están parciales.",
+          "required_evidence": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible."
+        }
+      ],
+      "scenarios": [
+        {
+          "id": "FIS-01",
+          "status": "PASS_SYNTHETIC",
+          "required_controls": [
+            "exception_limits",
+            "rights_capabilities",
+            "lifecycle_cost"
+          ],
+          "covered_controls": [
+            "exception_limits",
+            "rights_capabilities",
+            "lifecycle_cost"
+          ],
+          "partial_controls": [],
+          "missing_controls": [],
+          "rule_ids": [
+            "S",
+            "350"
+          ],
+          "sequence": [
+            "Caída del recaudo",
+            "Evaluación de excepción",
+            "Protección de servicios",
+            "Senda de retorno"
+          ],
+          "vulnerability": "Una excepción mal delimitada puede prolongarse o desplazar ajustes a capacidades esenciales.",
+          "consequence": "Deterioro de inversión y servicios durante la recesión.",
+          "safeguard": "Excepción temporal, motivada, evaluada y con trayectoria de retorno.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-02",
+          "status": "PASS_SYNTHETIC",
+          "required_controls": [
+            "recurring_cost",
+            "financing_sources",
+            "political_accountability"
+          ],
+          "covered_controls": [
+            "recurring_cost",
+            "financing_sources",
+            "political_accountability"
+          ],
+          "partial_controls": [],
+          "missing_controls": [],
+          "rule_ids": [
+            "347",
+            "T"
+          ],
+          "sequence": [
+            "Iniciativa de gasto",
+            "Identificación de costo",
+            "Asignación de fuente",
+            "Control político"
+          ],
+          "vulnerability": "Una mayoría puede crear obligaciones sin identificar responsabilidad ni financiación.",
+          "consequence": "Rigidez del gasto y obligaciones no financiadas.",
+          "safeguard": "Evaluación fiscal pública y trazabilidad de la obligación.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-03",
+          "status": "PARTIAL",
+          "required_controls": [
+            "classification_audit",
+            "net_capital",
+            "correction_procedure"
+          ],
+          "covered_controls": [
+            "net_capital",
+            "correction_procedure"
+          ],
+          "partial_controls": [
+            "classification_audit"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "346",
+            "S"
+          ],
+          "sequence": [
+            "Reclasificación contable",
+            "Auditoría independiente",
+            "Corrección",
+            "Evaluación de capital neto"
+          ],
+          "vulnerability": "La auditoría de reclasificación está parcial en el modelo.",
+          "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
+          "safeguard": "Definiciones verificables, auditoría y corrección de clasificación.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-04",
+          "status": "PARTIAL",
+          "required_controls": [
+            "external_exposure",
+            "contingent_liabilities",
+            "response_coordination"
+          ],
+          "covered_controls": [
+            "contingent_liabilities"
+          ],
+          "partial_controls": [
+            "external_exposure",
+            "response_coordination"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "V",
+            "T",
+            "S"
+          ],
+          "sequence": [
+            "Choque externo",
+            "Diagnóstico de exposición",
+            "Evaluación de contingentes",
+            "Respuesta coordinada"
+          ],
+          "vulnerability": "El diagnóstico externo y la coordinación de respuesta están parciales.",
+          "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
+          "safeguard": "Diagnóstico de exposición y mecanismos de respuesta.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-05",
+          "status": "PASS_SYNTHETIC",
+          "required_controls": [
+            "differentiated_competencies",
+            "arbitration",
+            "public_traceability"
+          ],
+          "covered_controls": [
+            "differentiated_competencies",
+            "arbitration",
+            "public_traceability"
+          ],
+          "partial_controls": [],
+          "missing_controls": [],
+          "rule_ids": [
+            "T"
+          ],
+          "sequence": [
+            "Discrepancia fiscal",
+            "Arbitraje del Jefe de Gobierno",
+            "Publicación de discrepancia",
+            "Responsabilidad política"
+          ],
+          "vulnerability": "El procedimiento de arbitraje necesita validación operativa.",
+          "consequence": "Un veto informal puede sustituir la responsabilidad democrática.",
+          "safeguard": "Arbitraje del Jefe de Gobierno y responsabilidad política explícita.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-06",
+          "status": "PARTIAL",
+          "required_controls": [
+            "plural_selection",
+            "protected_funding",
+            "staggered_terms",
+            "independent_fiscal_evaluation"
+          ],
+          "covered_controls": [
+            "plural_selection",
+            "independent_fiscal_evaluation"
+          ],
+          "partial_controls": [
+            "protected_funding",
+            "staggered_terms"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "U"
+          ],
+          "sequence": [
+            "Designación",
+            "Verificación de independencia",
+            "Evaluación pública",
+            "Control de captura"
+          ],
+          "vulnerability": "Financiación y períodos escalonados están parciales.",
+          "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
+          "safeguard": "Selección plural, financiación protegida, incompatibilidades y publicidad.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-07",
+          "status": "PARTIAL",
+          "required_controls": [
+            "territorial_correspondence",
+            "territorial_transition",
+            "territorial_stabilization"
+          ],
+          "covered_controls": [
+            "territorial_stabilization"
+          ],
+          "partial_controls": [
+            "territorial_correspondence",
+            "territorial_transition"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "356",
+            "357"
+          ],
+          "sequence": [
+            "Transferencia de competencia",
+            "Asignación de recursos",
+            "Verificación de capacidad",
+            "Seguimiento territorial"
+          ],
+          "vulnerability": "La correspondencia y la transición jurídica están parciales.",
+          "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
+          "safeguard": "Correspondencia verificable entre competencias, recursos y capacidades.",
+          "evidence_status": "synthetic_not_empirical"
+        },
+        {
+          "id": "FIS-08",
+          "status": "PARTIAL",
+          "required_controls": [
+            "lifecycle_cost",
+            "maintenance_protection",
+            "cash_categories"
+          ],
+          "covered_controls": [
+            "lifecycle_cost",
+            "cash_categories"
+          ],
+          "partial_controls": [
+            "maintenance_protection"
+          ],
+          "missing_controls": [],
+          "rule_ids": [
+            "S",
+            "350"
+          ],
+          "sequence": [
+            "Proyecto nuevo",
+            "Evaluación de ciclo de vida",
+            "Protección de mantenimiento",
+            "Decisión presupuestaria"
+          ],
+          "vulnerability": "La protección del mantenimiento está parcial.",
+          "consequence": "La inversión visible desplaza la conservación de activos.",
+          "safeguard": "Costo de ciclo de vida y protección presupuestaria del mantenimiento.",
+          "evidence_status": "synthetic_not_empirical"
+        }
+      ],
+      "acceptance": {
+        "C1": {
+          "name": "Consistencia fiscal",
+          "synthetic_status": "PARTIAL",
+          "formal_status": "PENDING",
+          "superada_formalmente": false
+        },
+        "C2": {
+          "name": "Consistencia institucional",
+          "synthetic_status": "PASS_SYNTHETIC",
+          "formal_status": "PENDING",
+          "superada_formalmente": false
+        },
+        "C3": {
+          "name": "Consistencia social",
+          "synthetic_status": "PARTIAL",
+          "formal_status": "PENDING",
+          "superada_formalmente": false
+        },
+        "C4": {
+          "name": "Consistencia territorial",
+          "synthetic_status": "PARTIAL",
+          "formal_status": "PENDING",
+          "superada_formalmente": false
+        },
+        "C5": {
+          "name": "Resistencia adversarial",
+          "synthetic_status": "PARTIAL",
+          "formal_status": "PENDING",
+          "superada_formalmente": false
+        }
+      },
+      "summary": {
+        "criteria_total": 5,
+        "criteria_passed_synthetic": 1,
+        "scenarios_total": 8,
+        "scenarios_passed_synthetic": 3,
+        "scenarios_partial": 5,
+        "scenarios_failed_synthetic": 0
+      },
+      "limitations": [
+        "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
+        "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
+        "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",
+        "No se ejecutaron microdatos, backtesting fiscal ni validación adversarial formal."
+      ]
+    },
     "limitations": [
       "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
       "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
       "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
       "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
       "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
-      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales.",
+      "La integración ANC-ARQ-004 es normativa preliminar y requiere revisión jurídica de concordancias y transición territorial.",
+      "Los controles fiscales y escenarios FIS son supuestos sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004."
+    ]
+  },
+  "fiscal_report": {
+    "addendum_id": "ANC-ARQ-004",
+    "addendum_version": "0.4",
+    "status": "PARTIAL",
+    "synthetic": true,
+    "not_empirical": true,
+    "formal_spec004_executed": false,
+    "legal_review_pending": true,
+    "criteria": [
+      {
+        "id": "C1",
+        "status": "PARTIAL",
+        "required_controls": [
+          "cash_categories",
+          "net_capital",
+          "classification_audit",
+          "contingent_liabilities"
+        ],
+        "covered_controls": [
+          "cash_categories",
+          "net_capital",
+          "contingent_liabilities"
+        ],
+        "partial_controls": [
+          "classification_audit"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "346",
+          "S"
+        ],
+        "name": "Consistencia fiscal",
+        "finding": "Las categorías están definidas, pero la auditoría de reclasificación está parcial.",
+        "required_evidence": "Definiciones contables, auditoría y corrección verificables."
+      },
+      {
+        "id": "C2",
+        "status": "PASS_SYNTHETIC",
+        "required_controls": [
+          "differentiated_competencies",
+          "arbitration",
+          "independent_fiscal_evaluation"
+        ],
+        "covered_controls": [
+          "differentiated_competencies",
+          "arbitration",
+          "independent_fiscal_evaluation"
+        ],
+        "partial_controls": [],
+        "missing_controls": [],
+        "rule_ids": [
+          "T",
+          "U"
+        ],
+        "name": "Consistencia institucional",
+        "finding": "Las competencias y el arbitraje están diferenciados en el modelo; falta validación jurídica de su operación.",
+        "required_evidence": "Matriz de competencias, arbitraje y autonomía verificables."
+      },
+      {
+        "id": "C3",
+        "status": "PARTIAL",
+        "required_controls": [
+          "rights_capabilities",
+          "distributive_impact",
+          "exception_limits"
+        ],
+        "covered_controls": [
+          "rights_capabilities",
+          "exception_limits"
+        ],
+        "partial_controls": [
+          "distributive_impact"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "350",
+          "S"
+        ],
+        "name": "Consistencia social",
+        "finding": "La protección de capacidades está declarada, pero la evaluación distributiva queda parcial.",
+        "required_evidence": "Evaluación distributiva, territorial e intergeneracional."
+      },
+      {
+        "id": "C4",
+        "status": "PARTIAL",
+        "required_controls": [
+          "territorial_correspondence",
+          "territorial_transition",
+          "territorial_stabilization"
+        ],
+        "covered_controls": [
+          "territorial_stabilization"
+        ],
+        "partial_controls": [
+          "territorial_correspondence",
+          "territorial_transition"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "356",
+          "357"
+        ],
+        "name": "Consistencia territorial",
+        "finding": "La correspondencia y la transición territorial requieren revisión del régimen constitucional vigente.",
+        "required_evidence": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución."
+      },
+      {
+        "id": "C5",
+        "status": "PARTIAL",
+        "required_controls": [
+          "formal_adversarial_validation",
+          "classification_audit",
+          "protected_funding",
+          "territorial_transition",
+          "maintenance_protection"
+        ],
+        "covered_controls": [],
+        "partial_controls": [
+          "classification_audit",
+          "protected_funding",
+          "territorial_transition",
+          "maintenance_protection"
+        ],
+        "missing_controls": [
+          "formal_adversarial_validation"
+        ],
+        "rule_ids": [
+          "FIS-01",
+          "FIS-02",
+          "FIS-03",
+          "FIS-04",
+          "FIS-05",
+          "FIS-06",
+          "FIS-07",
+          "FIS-08"
+        ],
+        "name": "Resistencia adversarial",
+        "finding": "No existe validación adversarial formal y varios controles de escenarios están parciales.",
+        "required_evidence": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible."
+      }
+    ],
+    "scenarios": [
+      {
+        "id": "FIS-01",
+        "status": "PASS_SYNTHETIC",
+        "required_controls": [
+          "exception_limits",
+          "rights_capabilities",
+          "lifecycle_cost"
+        ],
+        "covered_controls": [
+          "exception_limits",
+          "rights_capabilities",
+          "lifecycle_cost"
+        ],
+        "partial_controls": [],
+        "missing_controls": [],
+        "rule_ids": [
+          "S",
+          "350"
+        ],
+        "sequence": [
+          "Caída del recaudo",
+          "Evaluación de excepción",
+          "Protección de servicios",
+          "Senda de retorno"
+        ],
+        "vulnerability": "Una excepción mal delimitada puede prolongarse o desplazar ajustes a capacidades esenciales.",
+        "consequence": "Deterioro de inversión y servicios durante la recesión.",
+        "safeguard": "Excepción temporal, motivada, evaluada y con trayectoria de retorno.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-02",
+        "status": "PASS_SYNTHETIC",
+        "required_controls": [
+          "recurring_cost",
+          "financing_sources",
+          "political_accountability"
+        ],
+        "covered_controls": [
+          "recurring_cost",
+          "financing_sources",
+          "political_accountability"
+        ],
+        "partial_controls": [],
+        "missing_controls": [],
+        "rule_ids": [
+          "347",
+          "T"
+        ],
+        "sequence": [
+          "Iniciativa de gasto",
+          "Identificación de costo",
+          "Asignación de fuente",
+          "Control político"
+        ],
+        "vulnerability": "Una mayoría puede crear obligaciones sin identificar responsabilidad ni financiación.",
+        "consequence": "Rigidez del gasto y obligaciones no financiadas.",
+        "safeguard": "Evaluación fiscal pública y trazabilidad de la obligación.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-03",
+        "status": "PARTIAL",
+        "required_controls": [
+          "classification_audit",
+          "net_capital",
+          "correction_procedure"
+        ],
+        "covered_controls": [
+          "net_capital",
+          "correction_procedure"
+        ],
+        "partial_controls": [
+          "classification_audit"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "346",
+          "S"
+        ],
+        "sequence": [
+          "Reclasificación contable",
+          "Auditoría independiente",
+          "Corrección",
+          "Evaluación de capital neto"
+        ],
+        "vulnerability": "La auditoría de reclasificación está parcial en el modelo.",
+        "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
+        "safeguard": "Definiciones verificables, auditoría y corrección de clasificación.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-04",
+        "status": "PARTIAL",
+        "required_controls": [
+          "external_exposure",
+          "contingent_liabilities",
+          "response_coordination"
+        ],
+        "covered_controls": [
+          "contingent_liabilities"
+        ],
+        "partial_controls": [
+          "external_exposure",
+          "response_coordination"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "V",
+          "T",
+          "S"
+        ],
+        "sequence": [
+          "Choque externo",
+          "Diagnóstico de exposición",
+          "Evaluación de contingentes",
+          "Respuesta coordinada"
+        ],
+        "vulnerability": "El diagnóstico externo y la coordinación de respuesta están parciales.",
+        "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
+        "safeguard": "Diagnóstico de exposición y mecanismos de respuesta.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-05",
+        "status": "PASS_SYNTHETIC",
+        "required_controls": [
+          "differentiated_competencies",
+          "arbitration",
+          "public_traceability"
+        ],
+        "covered_controls": [
+          "differentiated_competencies",
+          "arbitration",
+          "public_traceability"
+        ],
+        "partial_controls": [],
+        "missing_controls": [],
+        "rule_ids": [
+          "T"
+        ],
+        "sequence": [
+          "Discrepancia fiscal",
+          "Arbitraje del Jefe de Gobierno",
+          "Publicación de discrepancia",
+          "Responsabilidad política"
+        ],
+        "vulnerability": "El procedimiento de arbitraje necesita validación operativa.",
+        "consequence": "Un veto informal puede sustituir la responsabilidad democrática.",
+        "safeguard": "Arbitraje del Jefe de Gobierno y responsabilidad política explícita.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-06",
+        "status": "PARTIAL",
+        "required_controls": [
+          "plural_selection",
+          "protected_funding",
+          "staggered_terms",
+          "independent_fiscal_evaluation"
+        ],
+        "covered_controls": [
+          "plural_selection",
+          "independent_fiscal_evaluation"
+        ],
+        "partial_controls": [
+          "protected_funding",
+          "staggered_terms"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "U"
+        ],
+        "sequence": [
+          "Designación",
+          "Verificación de independencia",
+          "Evaluación pública",
+          "Control de captura"
+        ],
+        "vulnerability": "Financiación y períodos escalonados están parciales.",
+        "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
+        "safeguard": "Selección plural, financiación protegida, incompatibilidades y publicidad.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-07",
+        "status": "PARTIAL",
+        "required_controls": [
+          "territorial_correspondence",
+          "territorial_transition",
+          "territorial_stabilization"
+        ],
+        "covered_controls": [
+          "territorial_stabilization"
+        ],
+        "partial_controls": [
+          "territorial_correspondence",
+          "territorial_transition"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "356",
+          "357"
+        ],
+        "sequence": [
+          "Transferencia de competencia",
+          "Asignación de recursos",
+          "Verificación de capacidad",
+          "Seguimiento territorial"
+        ],
+        "vulnerability": "La correspondencia y la transición jurídica están parciales.",
+        "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
+        "safeguard": "Correspondencia verificable entre competencias, recursos y capacidades.",
+        "evidence_status": "synthetic_not_empirical"
+      },
+      {
+        "id": "FIS-08",
+        "status": "PARTIAL",
+        "required_controls": [
+          "lifecycle_cost",
+          "maintenance_protection",
+          "cash_categories"
+        ],
+        "covered_controls": [
+          "lifecycle_cost",
+          "cash_categories"
+        ],
+        "partial_controls": [
+          "maintenance_protection"
+        ],
+        "missing_controls": [],
+        "rule_ids": [
+          "S",
+          "350"
+        ],
+        "sequence": [
+          "Proyecto nuevo",
+          "Evaluación de ciclo de vida",
+          "Protección de mantenimiento",
+          "Decisión presupuestaria"
+        ],
+        "vulnerability": "La protección del mantenimiento está parcial.",
+        "consequence": "La inversión visible desplaza la conservación de activos.",
+        "safeguard": "Costo de ciclo de vida y protección presupuestaria del mantenimiento.",
+        "evidence_status": "synthetic_not_empirical"
+      }
+    ],
+    "acceptance": {
+      "C1": {
+        "name": "Consistencia fiscal",
+        "synthetic_status": "PARTIAL",
+        "formal_status": "PENDING",
+        "superada_formalmente": false
+      },
+      "C2": {
+        "name": "Consistencia institucional",
+        "synthetic_status": "PASS_SYNTHETIC",
+        "formal_status": "PENDING",
+        "superada_formalmente": false
+      },
+      "C3": {
+        "name": "Consistencia social",
+        "synthetic_status": "PARTIAL",
+        "formal_status": "PENDING",
+        "superada_formalmente": false
+      },
+      "C4": {
+        "name": "Consistencia territorial",
+        "synthetic_status": "PARTIAL",
+        "formal_status": "PENDING",
+        "superada_formalmente": false
+      },
+      "C5": {
+        "name": "Resistencia adversarial",
+        "synthetic_status": "PARTIAL",
+        "formal_status": "PENDING",
+        "superada_formalmente": false
+      }
+    },
+    "summary": {
+      "criteria_total": 5,
+      "criteria_passed_synthetic": 1,
+      "scenarios_total": 8,
+      "scenarios_passed_synthetic": 3,
+      "scenarios_partial": 5,
+      "scenarios_failed_synthetic": 0
+    },
+    "limitations": [
+      "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
+      "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
+      "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",
+      "No se ejecutaron microdatos, backtesting fiscal ni validación adversarial formal."
     ]
   },
   "limitations": [
@@ -1334,7 +2908,13 @@
     "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
     "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
     "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
-    "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
+    "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales.",
+    "La integración ANC-ARQ-004 es normativa preliminar y requiere revisión jurídica de concordancias y transición territorial.",
+    "Los controles fiscales y escenarios FIS son supuestos sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
+    "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
+    "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
+    "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",
+    "No se ejecutaron microdatos, backtesting fiscal ni validación adversarial formal."
   ],
   "errors": []
 }

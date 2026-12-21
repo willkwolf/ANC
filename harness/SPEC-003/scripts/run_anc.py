@@ -5,6 +5,8 @@ import re
 import sys
 from pathlib import Path
 
+from fiscal_engine import build_fiscal_markdown, evaluate_fiscal_architecture
+
 SCRIPT_DIR = Path(__file__).resolve().parent
 HARNESS_ROOT = SCRIPT_DIR.parent
 REPO_ROOT = HARNESS_ROOT.parent.parent
@@ -61,7 +63,7 @@ def extract_source_blocks(path):
         line = lines[index]
         if line.startswith("## "):
             section = line[3:].strip()
-        match = re.match(r"^Artículo\s+([A-Z])\.\s+(.+)$", line)
+        match = re.match(r"^Artículo\s+([A-Z]|\d+)\.\s+(.+)$", line)
         if not match:
             index += 1
             continue
@@ -70,7 +72,7 @@ def extract_source_blocks(path):
         end = index + 1
         while end < len(lines):
             next_line = lines[end]
-            if not next_line.strip() or next_line.startswith("## ") or re.match(r"^Artículo\s+[A-Z]\.", next_line):
+            if not next_line.strip() or next_line.startswith("## ") or re.match(r"^Artículo\s+(?:[A-Z]|\d+)\.", next_line):
                 break
             block_lines.append(next_line)
             end += 1
@@ -186,7 +188,7 @@ def compute_metrics(rules, failures, incentives):
     circular_count = sum(failure["type"] == "dependencia_circular" for failure in failures)
     cross_incentives = sum(failure["type"] == "incentivo_cruzado" for failure in failures)
     memory_gaps = sum(failure["type"] == "memoria_insuficiente" for failure in failures)
-    controlled = [rule for rule in rules if rule.get("competency") in {"control", "revision", "auditoria"}]
+    controlled = [rule for rule in rules if rule.get("competency") in {"control", "revision", "auditoria", "evaluacion_fiscal"}]
     detection_coverage = round(sum(1 - rule.get("ambiguity", 0) for rule in controlled) / total, 4) if total else 0
     memory_integrity = round(1 - memory_gaps / total, 4) if total else 0
     ambiguity_factor = sum(rule.get("ambiguity", 0) for rule in rules) / total if total else 0
@@ -375,6 +377,7 @@ def build_markdown(report):
         "",
         f"- Documento: `{report['document_id']}`.",
         f"- Input: `{report.get('input', {}).get('source_document', 'propuesta-anc.md')}`.",
+        f"- Evaluación fiscal ANC-ARQ-004: [informe sintético](fiscal-report.md); SPEC-004 formal {'ejecutado' if report['fiscal_assessment']['formal_spec004_executed'] else 'no ejecutado'}.",
         f"- Tipo de insumo: {'sintético' if report['synthetic'] else 'documento de revisión'}.",
         f"- Estado: {status_labels.get(report['status'], report['status'])}.",
         "",
@@ -455,6 +458,7 @@ def main():
         metrics = compute_metrics(rules, failures, proposal["incentives"])
         vectors = build_vectors(failures)
         recommendations = build_recommendations(proposal, rules, failures)
+        fiscal_assessment = evaluate_fiscal_architecture(proposal)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
         errors.append(f"{type(error).__name__}: {error}")
         write_json(REPORTS_DIR / "summary.json", {"synthetic": True, "not_empirical": True, "errors": errors, "limitations": []})
@@ -480,6 +484,7 @@ def main():
         "failures": failures,
         "improvement_vectors": vectors,
         "recommendations": recommendations,
+        "fiscal_assessment": fiscal_assessment,
         "limitations": [
             "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
             "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
@@ -489,7 +494,10 @@ def main():
     }
     write_json(REPORTS_DIR / "security-report.json", report)
     (REPORTS_DIR / "security-report.md").write_text(build_markdown(report), encoding="utf-8")
+    write_json(REPORTS_DIR / "fiscal-report.json", fiscal_assessment)
+    (REPORTS_DIR / "fiscal-report.md").write_text(build_fiscal_markdown(fiscal_assessment), encoding="utf-8")
     summary = {
+        "document_id": proposal["document_id"],
         "synthetic": True,
         "not_empirical": True,
         "status": report["status"],
@@ -497,7 +505,12 @@ def main():
         "failures_count": len(failures),
         "improvement_vectors_count": len(vectors),
         "recommendations_count": len(recommendations),
-        "limitations": report["limitations"],
+        "fiscal_status": fiscal_assessment["status"],
+        "fiscal_criteria_passed_synthetic": fiscal_assessment.get("summary", {}).get("criteria_passed_synthetic", 0),
+        "fiscal_scenarios_executed": fiscal_assessment.get("summary", {}).get("scenarios_total", 0),
+        "fiscal_scenarios_passed_synthetic": fiscal_assessment.get("summary", {}).get("scenarios_passed_synthetic", 0),
+        "fiscal_formal_spec004_executed": fiscal_assessment["formal_spec004_executed"],
+        "limitations": report["limitations"] + fiscal_assessment.get("limitations", []),
         "errors": errors,
     }
     write_json(REPORTS_DIR / "summary.json", summary)
