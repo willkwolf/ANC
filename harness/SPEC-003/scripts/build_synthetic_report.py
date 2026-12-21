@@ -41,28 +41,37 @@ def main():
         historical = load_json(REPORTS_ROOT / "historical" / "summary.json")
         games = load_json(REPORTS_ROOT / "games" / "summary.json")
         experiments = load_json(REPORTS_ROOT / "experiments" / "summary.json")
+        anc = load_json(REPORTS_ROOT / "anc" / "summary.json")
     except (OSError, json.JSONDecodeError) as error:
         print(f"Error de lectura: {error}", file=sys.stderr)
         return 1
 
     pipeline_errors_path = REPORTS_ROOT / "synthetic" / "pipeline-errors.json"
     pipeline_errors = load_json(pipeline_errors_path) if pipeline_errors_path.exists() else []
+    anc_detail_path = REPORTS_ROOT / "anc" / "security-report.json"
+    try:
+        anc_detail = load_json(anc_detail_path) if anc_detail_path.exists() and not anc.get("errors") else {}
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"Error de lectura del detalle ANC: {error}", file=sys.stderr)
+        return 1
     limitations = unique(
         historical.get("limitations", [])
         + games.get("limitations", [])
         + experiments.get("limitations", [])
+        + anc.get("limitations", [])
     )
     errors = unique(
         historical.get("errors", [])
         + games.get("errors", [])
         + experiments.get("errors", [])
+        + anc.get("errors", [])
         + pipeline_errors
     )
 
     lines = [
         "# Informe sintético SPEC-003",
         "",
-        "> ADVERTENCIA: todos los datasets, replays y modelos de juego de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.",
+        "> ADVERTENCIA: todos los datasets, replays, modelos de juego y evaluaciones ANC de esta versión son sintéticos. Los resultados demuestran ejecución del pipeline, no evidencia empírica ni causal.",
         "",
         "## Resumen estructural",
         "",
@@ -103,6 +112,35 @@ def main():
     for experiment in experiments.get("experiments", []):
         lines.append(f"| {experiment['id']} | {experiment['status']} | {experiment_summary(experiment['id'], experiment['metrics'])} |")
 
+    lines.extend([
+        "",
+        "## Evaluación de seguridad ANC",
+        "",
+        "> Entrada y resultados ANC sintéticos; las cadenas causales son hipotéticas y no prueban captura real.",
+        "",
+        f"- Estado: `{anc.get('status')}`.",
+        f"- Fallas detectadas: {anc.get('failures_count', 0)}.",
+        f"- Vectores de mejora: {anc.get('improvement_vectors_count', 0)}.",
+        "",
+        "[Informe ANC detallado](anc/security-report.md).",
+        "",
+    ])
+    anc_metrics = anc.get("metrics", {})
+    if anc_metrics:
+        lines.extend(["| Métrica | Valor |", "|---|---:|"])
+        for key, value in anc_metrics.items():
+            lines.append(f"| {key} | {value} |")
+    if anc_detail.get("failures"):
+        lines.extend([
+            "",
+            "### Fallas y cadenas causales",
+            "",
+            "| Falla | Tipo | Severidad | Cadena causal |",
+            "|---|---|---:|---|",
+        ])
+        for failure in anc_detail["failures"]:
+            lines.append(f"| {failure['id']} | {failure['type']} | {failure['severity']} | {' → '.join(failure['causal_chain'])} |")
+
     lines.extend(["", "## Limitaciones acumuladas", ""])
     lines.extend(f"- {limitation}" for limitation in limitations)
     lines.extend(["", "## Errores de ejecución", ""])
@@ -131,6 +169,8 @@ def main():
         "historical": historical,
         "games": games,
         "experiments": experiments,
+        "anc": anc,
+        "anc_report": anc_detail,
         "limitations": limitations,
         "errors": errors,
     }

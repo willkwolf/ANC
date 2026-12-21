@@ -9,6 +9,7 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 ## Contenido
 
 - [SPEC-003](specs/SPEC-003/specification.md): especificación normativa.
+- [ANC — Input, Process y Outcome](anc/README.md): propuesta de arquitectura y evaluación de seguridad soberana.
 - [Harness SPEC-003](harness/SPEC-003/README.md): manifiesto, casos, scripts y reportes.
 - [Requisitos](requirements/README.md): correcciones versionadas del SPEC-002.
 - [Skills](skills/README.md): catálogo de acciones para agentes.
