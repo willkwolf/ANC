@@ -21,6 +21,25 @@ def unique(values):
     return list(dict.fromkeys(values))
 
 
+ANC_METRIC_LABELS = {
+    "rules_total": "Reglas evaluadas",
+    "ambiguity_count": "Reglas ambiguas",
+    "single_points_of_failure": "Puntos únicos de fallo",
+    "circular_dependencies": "Dependencias circulares",
+    "cross_incentives": "Incentivos cruzados",
+    "memory_gaps": "Brechas de memoria",
+    "detection_coverage": "Cobertura de detección",
+    "control_coverage": "Cobertura de control",
+    "memory_integrity": "Integridad de la memoria",
+    "capture_risk_score": "Riesgo de captura en el modelo",
+    "failures_count": "Fallas detectadas",
+}
+ANC_STATUS_LABELS = {
+    "failures_detected": "Fallas detectadas",
+    "no_failures_detected": "Sin fallas detectadas",
+}
+
+
 def experiment_summary(experiment_id, metrics):
     if experiment_id == "EXP-01":
         return f"ENP promedio={metrics.get('average_effective_number_of_parties')}; duración promedio de coalición={metrics.get('average_coalition_duration_years')} años."
@@ -116,9 +135,9 @@ def main():
         "",
         "## Evaluación de seguridad ANC",
         "",
-        "> Entrada y resultados ANC sintéticos; las cadenas causales son hipotéticas y no prueban captura real.",
+        "> Resultados sintéticos orientados a lectura jurídica; no prueban captura real.",
         "",
-        f"- Estado: `{anc.get('status')}`.",
+        f"- Estado: {ANC_STATUS_LABELS.get(anc.get('status'), anc.get('status'))}.",
         f"- Fallas detectadas: {anc.get('failures_count', 0)}.",
         f"- Vectores de mejora: {anc.get('improvement_vectors_count', 0)}.",
         "",
@@ -127,30 +146,20 @@ def main():
     ])
     anc_metrics = anc.get("metrics", {})
     if anc_metrics:
-        lines.extend(["| Métrica | Valor |", "|---|---:|"])
+        lines.extend(["| Indicador | Valor |", "|---|---:|"])
         for key, value in anc_metrics.items():
-            lines.append(f"| {key} | {value} |")
-    if anc_detail.get("failures"):
-        lines.extend([
-            "",
-            "### Fallas y cadenas causales",
-            "",
-            "| Falla | Tipo | Severidad | Cadena causal |",
-            "|---|---|---:|---|",
-        ])
-        for failure in anc_detail["failures"]:
-            lines.append(f"| {failure['id']} | {failure['type']} | {failure['severity']} | {' → '.join(failure['causal_chain'])} |")
+            lines.append(f"| {ANC_METRIC_LABELS.get(key, key)} | {value} |")
     if anc_detail.get("recommendations"):
         lines.extend([
             "",
-            "### Recomendaciones sobre el input ANC",
+            "### Recomendaciones para ingeniería constitucional",
             "",
             "| Hallazgo | Artículo/regla ANC | Problema | Mecanismo causal | Efectos no deseados | Corrección sugerida |",
             "|---|---|---|---|---|---|",
         ])
         for recommendation in anc_detail["recommendations"]:
             lines.append(
-                f"| {recommendation['failure_id']} | {recommendation['article']} | {recommendation['problem']} | "
+                f"| {recommendation['finding']} | {recommendation['article']} | {recommendation['problem']} | "
                 f"{recommendation['mechanism']} | {recommendation['effects']} | {recommendation['correction']} |"
             )
 

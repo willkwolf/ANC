@@ -279,99 +279,135 @@
   "recommendations": [
     {
       "failure_id": "ambigua_A",
+      "finding": "Competencias ejecutivas pendientes",
       "article": "A — Separación de funciones ejecutivas",
-      "problem": "Ambigüedad sintética de 0.6 en A.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[A].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction`."
+      "problem": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
+      "mechanism": "Si las competencias no están delimitadas, el Ejecutivo puede concentrar funciones y el control parlamentario puede volverse eludible.",
+      "effects": "Riesgo de captura institucional.",
+      "correction": "Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada.",
+      "json_field": "rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "ambigua_C",
+      "finding": "Investidura y censura con reglas abiertas",
       "article": "C — Investidura y sustitución del Gobierno",
-      "problem": "Ambigüedad sintética de 0.6 en C.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[C].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction`."
+      "problem": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
+      "mechanism": "Si las reglas de investidura y sustitución no están delimitadas, una mayoría puede usar el procedimiento para concentrar el Gobierno o bloquear la alternancia.",
+      "effects": "Control parlamentario eludible y riesgo de captura.",
+      "correction": "Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas.",
+      "json_field": "rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "memoria_C",
+      "finding": "Memoria de las decisiones de gobierno",
       "article": "C — Investidura y sustitución del Gobierno",
-      "problem": "Memoria requerida sin mejora suficiente en C.",
-      "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
-      "effects": "captura no detectada",
-      "correction": "Agregar trazabilidad versionada y elevar o crear modifications[rule_id=C].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=C].memory_improvement`."
+      "problem": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones.",
+      "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "effects": "Captura no detectada.",
+      "correction": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+      "json_field": "modifications[rule_id=C].memory_improvement",
+      "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
     },
     {
       "failure_id": "ambigua_F",
+      "finding": "Disciplina de bancada sin límites completos",
       "article": "F — Disciplina de bancadas con garantías",
-      "problem": "Ambigüedad sintética de 0.6 en F.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[F].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction`."
+      "problem": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
+      "mechanism": "Si la disciplina no está tipificada y limitada, puede convertir el control político o el disenso legítimo en infracción.",
+      "effects": "Pérdida de fiscalización y riesgo de captura.",
+      "correction": "Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia.",
+      "json_field": "rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "ambigua_G",
+      "finding": "Formato electoral todavía abierto",
       "article": "G — Neutralidad constitucional del formato de listas",
-      "problem": "Ambigüedad sintética de 0.8 en G.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[G].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction`."
+      "problem": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
+      "mechanism": "Si el formato electoral se confunde con la disciplina de Gobierno, la reforma puede alterar la representación sin resolver la responsabilidad de las coaliciones.",
+      "effects": "Riesgo de captura y de una representación incapaz de controlar al Gobierno.",
+      "correction": "Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa.",
+      "json_field": "rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "ambigua_N",
+      "finding": "Selección de autoridades de control pendiente",
       "article": "N — Selección independiente de autoridades de control",
-      "problem": "Ambigüedad sintética de 0.6 en N.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[N].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction`."
+      "problem": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
+      "mechanism": "Si la nominación depende de quien será investigado, el control de conflictos puede volverse eludible.",
+      "effects": "Captura de autoridades de control y riesgo de captura.",
+      "correction": "Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones.",
+      "json_field": "rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "memoria_N",
+      "finding": "Memoria de las selecciones de control",
       "article": "N — Selección independiente de autoridades de control",
-      "problem": "Memoria requerida sin mejora suficiente en N.",
-      "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
-      "effects": "captura no detectada",
-      "correction": "Agregar trazabilidad versionada y elevar o crear modifications[rule_id=N].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=N].memory_improvement`."
+      "problem": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección.",
+      "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "effects": "Captura no detectada.",
+      "correction": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+      "json_field": "modifications[rule_id=N].memory_improvement",
+      "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
     },
     {
       "failure_id": "punto_unico_P",
+      "finding": "Dependencia de la infraestructura digital",
       "article": "P — Interoperabilidad y soberanía digital",
-      "problem": "Punto único residual con severidad 0.5 en P.",
-      "mechanism": "punto único de fallo → pérdida de memoria → captura no detectada",
-      "effects": "captura no detectada",
-      "correction": "Separar administración y custodia, implementar copias independientes y llevar modifications[rule_id=P].single_point_of_failure_reduction a 1.0; el ajuste actual de 0.5 solo reduce la severidad. Campo JSON: `rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction`."
+      "problem": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma.",
+      "mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
+      "effects": "Pérdida de memoria institucional y captura no detectada.",
+      "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+      "json_field": "rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction",
+      "improvement_vector": "separar administración y custodia; copias independientes"
     },
     {
       "failure_id": "ambigua_Q",
+      "finding": "Excepciones y seguridad por precisar",
       "article": "Q — Control de excepciones y seguridad",
-      "problem": "Ambigüedad sintética de 0.6 en Q.",
-      "mechanism": "concentración de competencias → control eludible → riesgo de captura",
-      "effects": "riesgo de captura",
-      "correction": "Precisar competencia, alcance y responsabilidad y llevar rules[Q].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction`."
+      "problem": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",
+      "mechanism": "Si la reserva de seguridad impide reconstruir decisiones y recursos, el control puede volverse eludible.",
+      "effects": "Riesgo de normalización de poderes extraordinarios.",
+      "correction": "Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos.",
+      "json_field": "rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction",
+      "improvement_vector": "precisar competencia, alcance y responsabilidad"
     },
     {
       "failure_id": "memoria_Q",
+      "finding": "Memoria de las decisiones de emergencia",
       "article": "Q — Control de excepciones y seguridad",
-      "problem": "Memoria requerida sin mejora suficiente en Q.",
-      "mechanism": "matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada",
-      "effects": "captura no detectada",
-      "correction": "Agregar trazabilidad versionada y elevar o crear modifications[rule_id=Q].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=Q].memory_improvement`."
+      "problem": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados.",
+      "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+      "effects": "Captura no detectada.",
+      "correction": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+      "json_field": "modifications[rule_id=Q].memory_improvement",
+      "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
     },
     {
       "failure_id": "incentivo_mayoria_C",
-      "article": "C — Investidura y sustitución del Gobierno / actor mayoria",
-      "problem": "Payoff de captura superior al costo de detección para mayoria.",
-      "mechanism": "payoff de captura superior al costo de detección → coalición de captura",
-      "effects": "coalición de captura",
-      "correction": "Alinear el mecanismo de detección y ajustar justificadamente incentives[actor=mayoria,rule_id=C].detection_cost hasta capture_payoff <= detection_cost; no basta con cambiar el valor. Campo JSON: `incentives[actor=mayoria,rule_id=C].detection_cost`."
+      "finding": "Incentivo de la mayoría en la investidura",
+      "article": "C — Investidura y sustitución del Gobierno — incentivo de la mayoría",
+      "problem": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada.",
+      "mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
+      "effects": "Coalición de captura.",
+      "correction": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+      "json_field": "incentives[actor=mayoria,rule_id=C].detection_cost",
+      "improvement_vector": "alinear incentivos y aumentar el costo de detección"
     },
     {
       "failure_id": "incentivo_ejecutivo_N",
-      "article": "N — Selección independiente de autoridades de control / actor ejecutivo",
-      "problem": "Payoff de captura superior al costo de detección para ejecutivo.",
-      "mechanism": "payoff de captura superior al costo de detección → coalición de captura",
-      "effects": "coalición de captura",
-      "correction": "Alinear el mecanismo de detección y ajustar justificadamente incentives[actor=ejecutivo,rule_id=N].detection_cost hasta capture_payoff <= detection_cost; no basta con cambiar el valor. Campo JSON: `incentives[actor=ejecutivo,rule_id=N].detection_cost`."
+      "finding": "Incentivo del Ejecutivo sobre autoridades de control",
+      "article": "N — Selección independiente de autoridades de control — incentivo del Ejecutivo",
+      "problem": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado.",
+      "mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
+      "effects": "Coalición de captura.",
+      "correction": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+      "json_field": "incentives[actor=ejecutivo,rule_id=N].detection_cost",
+      "improvement_vector": "alinear incentivos y aumentar el costo de detección"
     }
   ],
   "limitations": [
@@ -379,7 +415,7 @@
     "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
     "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
     "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
-    "El artículo P se modela con un punto único inicial como caso de estrés; MOD-P-01 representa la custodia distribuida prevista en el texto y solo reduce la severidad a 0.5.",
+    "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
     "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
   ]
 }

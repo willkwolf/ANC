@@ -12,6 +12,7 @@
 - `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
 - El loader también admite un bloque `json` embebido en el Markdown o un archivo JSON puro.
 - Los valores numéricos del modelo lateral son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
+- Cada regla puede incluir `narrative` con la interpretación natural del problema, el mecanismo, los efectos y la corrección para ingeniería constitucional.
 
 ## Ejecución
 
@@ -23,4 +24,4 @@ Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.j
 
 ## Interpretación
 
-El informe distingue **Input** (documento, modelo y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y recomendaciones). La tabla de recomendaciones usa las columnas `Hallazgo`, `Artículo/regla ANC`, `Problema`, `Mecanismo causal`, `Efectos no deseados` y `Corrección sugerida`, e indica el campo JSON que debe modificarse cuando es posible. Las cadenas causales son hipótesis del modelo sintético, no evidencia de captura real.
+El informe distingue **Input** (documento, modelo y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y recomendaciones). La tabla de recomendaciones usa lenguaje natural y las columnas `Hallazgo`, `Artículo/regla ANC`, `Problema`, `Mecanismo causal`, `Efectos no deseados` y `Corrección sugerida`. Los campos JSON y los identificadores técnicos se conservan solamente en `security-report.json` para procesamiento; no se muestran en el informe legible. Las cadenas causales son hipótesis del modelo sintético, no evidencia de captura real.

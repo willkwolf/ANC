@@ -52,61 +52,44 @@
 
 ## Evaluación de seguridad ANC
 
-> Entrada y resultados ANC sintéticos; las cadenas causales son hipotéticas y no prueban captura real.
+> Resultados sintéticos orientados a lectura jurídica; no prueban captura real.
 
-- Estado: `failures_detected`.
+- Estado: Fallas detectadas.
 - Fallas detectadas: 12.
 - Vectores de mejora: 4.
 
 [Informe ANC detallado](anc/security-report.md).
 
-| Métrica | Valor |
+| Indicador | Valor |
 |---|---:|
-| rules_total | 18 |
-| ambiguity_count | 6 |
-| single_points_of_failure | 1 |
-| circular_dependencies | 0 |
-| cross_incentives | 2 |
-| memory_gaps | 3 |
-| detection_coverage | 0.2722 |
-| control_coverage | 0.4444 |
-| memory_integrity | 0.8333 |
-| capture_risk_score | 0.2203 |
-| failures_count | 12 |
+| Reglas evaluadas | 18 |
+| Reglas ambiguas | 6 |
+| Puntos únicos de fallo | 1 |
+| Dependencias circulares | 0 |
+| Incentivos cruzados | 2 |
+| Brechas de memoria | 3 |
+| Cobertura de detección | 0.2722 |
+| Cobertura de control | 0.4444 |
+| Integridad de la memoria | 0.8333 |
+| Riesgo de captura en el modelo | 0.2203 |
+| Fallas detectadas | 12 |
 
-### Fallas y cadenas causales
-
-| Falla | Tipo | Severidad | Cadena causal |
-|---|---|---:|---|
-| ambigua_A | regla_ambigua | 0.6 | regla_ambigua:A → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| ambigua_C | regla_ambigua | 0.6 | regla_ambigua:C → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| memoria_C | memoria_insuficiente | 0.5 | memoria_insuficiente:C → matriz_de_payoffs_desactualizada → decision_con_informacion_obsoleta → captura_no_detectada |
-| ambigua_F | regla_ambigua | 0.6 | regla_ambigua:F → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| ambigua_G | regla_ambigua | 0.8 | regla_ambigua:G → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| ambigua_N | regla_ambigua | 0.6 | regla_ambigua:N → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| memoria_N | memoria_insuficiente | 0.5 | memoria_insuficiente:N → matriz_de_payoffs_desactualizada → decision_con_informacion_obsoleta → captura_no_detectada |
-| punto_unico_P | punto_unico_de_fallo | 0.5 | dependencia_unica:P → punto_unico_de_fallo → perdida_de_memoria → captura_no_detectada |
-| ambigua_Q | regla_ambigua | 0.6 | regla_ambigua:Q → concentracion_de_competencias → control_eludible → riesgo_de_captura |
-| memoria_Q | memoria_insuficiente | 0.5 | memoria_insuficiente:Q → matriz_de_payoffs_desactualizada → decision_con_informacion_obsoleta → captura_no_detectada |
-| incentivo_mayoria_C | incentivo_cruzado | 0.4 | incentivo_cruzado:mayoria:C → payoff_de_captura_superior_al_costo_de_deteccion → coalicion_de_captura |
-| incentivo_ejecutivo_N | incentivo_cruzado | 0.4 | incentivo_cruzado:ejecutivo:N → payoff_de_captura_superior_al_costo_de_deteccion → coalicion_de_captura |
-
-### Recomendaciones sobre el input ANC
+### Recomendaciones para ingeniería constitucional
 
 | Hallazgo | Artículo/regla ANC | Problema | Mecanismo causal | Efectos no deseados | Corrección sugerida |
 |---|---|---|---|---|---|
-| ambigua_A | A — Separación de funciones ejecutivas | Ambigüedad sintética de 0.6 en A. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[A].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction`. |
-| ambigua_C | C — Investidura y sustitución del Gobierno | Ambigüedad sintética de 0.6 en C. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[C].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction`. |
-| memoria_C | C — Investidura y sustitución del Gobierno | Memoria requerida sin mejora suficiente en C. | matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada | captura no detectada | Agregar trazabilidad versionada y elevar o crear modifications[rule_id=C].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=C].memory_improvement`. |
-| ambigua_F | F — Disciplina de bancadas con garantías | Ambigüedad sintética de 0.6 en F. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[F].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction`. |
-| ambigua_G | G — Neutralidad constitucional del formato de listas | Ambigüedad sintética de 0.8 en G. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[G].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction`. |
-| ambigua_N | N — Selección independiente de autoridades de control | Ambigüedad sintética de 0.6 en N. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[N].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction`. |
-| memoria_N | N — Selección independiente de autoridades de control | Memoria requerida sin mejora suficiente en N. | matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada | captura no detectada | Agregar trazabilidad versionada y elevar o crear modifications[rule_id=N].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=N].memory_improvement`. |
-| punto_unico_P | P — Interoperabilidad y soberanía digital | Punto único residual con severidad 0.5 en P. | punto único de fallo → pérdida de memoria → captura no detectada | captura no detectada | Separar administración y custodia, implementar copias independientes y llevar modifications[rule_id=P].single_point_of_failure_reduction a 1.0; el ajuste actual de 0.5 solo reduce la severidad. Campo JSON: `rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction`. |
-| ambigua_Q | Q — Control de excepciones y seguridad | Ambigüedad sintética de 0.6 en Q. | concentración de competencias → control eludible → riesgo de captura | riesgo de captura | Precisar competencia, alcance y responsabilidad y llevar rules[Q].ambiguity por debajo de 0.5; esto elimina la falla. Campo JSON: `rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction`. |
-| memoria_Q | Q — Control de excepciones y seguridad | Memoria requerida sin mejora suficiente en Q. | matriz de payoffs desactualizada → decisión con información obsoleta → captura no detectada | captura no detectada | Agregar trazabilidad versionada y elevar o crear modifications[rule_id=Q].memory_improvement a 0.5 o más; esto elimina la brecha. Campo JSON: `modifications[rule_id=Q].memory_improvement`. |
-| incentivo_mayoria_C | C — Investidura y sustitución del Gobierno / actor mayoria | Payoff de captura superior al costo de detección para mayoria. | payoff de captura superior al costo de detección → coalición de captura | coalición de captura | Alinear el mecanismo de detección y ajustar justificadamente incentives[actor=mayoria,rule_id=C].detection_cost hasta capture_payoff <= detection_cost; no basta con cambiar el valor. Campo JSON: `incentives[actor=mayoria,rule_id=C].detection_cost`. |
-| incentivo_ejecutivo_N | N — Selección independiente de autoridades de control / actor ejecutivo | Payoff de captura superior al costo de detección para ejecutivo. | payoff de captura superior al costo de detección → coalición de captura | coalición de captura | Alinear el mecanismo de detección y ajustar justificadamente incentives[actor=ejecutivo,rule_id=N].detection_cost hasta capture_payoff <= detection_cost; no basta con cambiar el valor. Campo JSON: `incentives[actor=ejecutivo,rule_id=N].detection_cost`. |
+| Competencias ejecutivas pendientes | A — Separación de funciones ejecutivas | El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades. | Si las competencias no están delimitadas, el Ejecutivo puede concentrar funciones y el control parlamentario puede volverse eludible. | Riesgo de captura institucional. | Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada. |
+| Investidura y censura con reglas abiertas | C — Investidura y sustitución del Gobierno | El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo. | Si las reglas de investidura y sustitución no están delimitadas, una mayoría puede usar el procedimiento para concentrar el Gobierno o bloquear la alternancia. | Control parlamentario eludible y riesgo de captura. | Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas. |
+| Memoria de las decisiones de gobierno | C — Investidura y sustitución del Gobierno | El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones. | Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada. | Captura no detectada. | Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados. |
+| Disciplina de bancada sin límites completos | F — Disciplina de bancadas con garantías | El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición. | Si la disciplina no está tipificada y limitada, puede convertir el control político o el disenso legítimo en infracción. | Pérdida de fiscalización y riesgo de captura. | Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia. |
+| Formato electoral todavía abierto | G — Neutralidad constitucional del formato de listas | El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas. | Si el formato electoral se confunde con la disciplina de Gobierno, la reforma puede alterar la representación sin resolver la responsabilidad de las coaliciones. | Riesgo de captura y de una representación incapaz de controlar al Gobierno. | Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa. |
+| Selección de autoridades de control pendiente | N — Selección independiente de autoridades de control | El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto. | Si la nominación depende de quien será investigado, el control de conflictos puede volverse eludible. | Captura de autoridades de control y riesgo de captura. | Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones. |
+| Memoria de las selecciones de control | N — Selección independiente de autoridades de control | El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección. | Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada. | Captura no detectada. | Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos. |
+| Dependencia de la infraestructura digital | P — Interoperabilidad y soberanía digital | El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma. | Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles. | Pérdida de memoria institucional y captura no detectada. | Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real. |
+| Excepciones y seguridad por precisar | Q — Control de excepciones y seguridad | El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión. | Si la reserva de seguridad impide reconstruir decisiones y recursos, el control puede volverse eludible. | Riesgo de normalización de poderes extraordinarios. | Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos. |
+| Memoria de las decisiones de emergencia | Q — Control de excepciones y seguridad | El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados. | Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada. | Captura no detectada. | Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados. |
+| Incentivo de la mayoría en la investidura | C — Investidura y sustitución del Gobierno — incentivo de la mayoría | El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada. | Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar. | Coalición de captura. | Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado. |
+| Incentivo del Ejecutivo sobre autoridades de control | N — Selección independiente de autoridades de control — incentivo del Ejecutivo | El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado. | Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia. | Coalición de captura. | Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control. |
 
 ## Limitaciones acumuladas
 
@@ -126,7 +109,7 @@
 - El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.
 - Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.
 - Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.
-- El artículo P se modela con un punto único inicial como caso de estrés; MOD-P-01 representa la custodia distribuida prevista en el texto y solo reduce la severidad a 0.5.
+- El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.
 - Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales.
 
 ## Errores de ejecución

@@ -23,7 +23,7 @@
     "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
     "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
     "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
-    "El artículo P se modela con un punto único inicial como caso de estrés; MOD-P-01 representa la custodia distribuida prevista en el texto y solo reduce la severidad a 0.5.",
+    "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
     "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
   ],
   "errors": []
