@@ -1,0 +1,297 @@
+#!/usr/bin/env python3
+import copy
+import json
+import re
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+HARNESS_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = HARNESS_ROOT.parent.parent
+INPUT_PATH = REPO_ROOT / "anc" / "inputs" / "propuesta-anc.md"
+REPORTS_DIR = HARNESS_ROOT / "reports" / "anc"
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_proposal(path):
+    text = path.read_text(encoding="utf-8")
+    match = re.search(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if match:
+        proposal = json.loads(match.group(1))
+    else:
+        proposal = json.loads(text)
+    required = {"document_id", "organisms", "rules", "dependencies", "modifications"}
+    missing = required - proposal.keys()
+    if missing:
+        raise ValueError(f"Faltan campos en la propuesta: {sorted(missing)}")
+    organism_ids = {organism["id"] for organism in proposal["organisms"]}
+    rule_ids = [rule["id"] for rule in proposal["rules"]]
+    if len(rule_ids) != len(set(rule_ids)):
+        raise ValueError("Los identificadores de reglas deben ser únicos.")
+    for rule in proposal["rules"]:
+        if rule.get("organism") not in organism_ids:
+            raise ValueError(f"La regla {rule['id']} referencia un organismo inexistente.")
+    proposal.setdefault("incentives", [])
+    proposal.setdefault("synthetic", True)
+    return proposal
+
+
+def apply_modifications(proposal):
+    rules = copy.deepcopy(proposal["rules"])
+    rules_by_id = {rule["id"]: rule for rule in rules}
+    applied = []
+    for modification in proposal.get("modifications", []):
+        rule = rules_by_id.get(modification.get("rule_id"))
+        if rule is None:
+            raise ValueError(f"Modificación referencia una regla inexistente: {modification.get('rule_id')}")
+        rule["ambiguity"] = max(0.0, rule.get("ambiguity", 0) - modification.get("ambiguity_reduction", 0))
+        reduction = modification.get("single_point_of_failure_reduction", 0)
+        rule["single_point_of_failure_reduction"] = rule.get("single_point_of_failure_reduction", 0) + reduction
+        if rule["single_point_of_failure_reduction"] >= 1:
+            rule["single_point_of_failure"] = False
+        rule["memory_improvement"] = rule.get("memory_improvement", 0) + modification.get("memory_improvement", 0)
+        applied.append(modification["id"])
+    return rules, applied
+
+
+def find_cycles(graph):
+    cycles = set()
+
+    def visit(node, path):
+        if node in path:
+            cycle = path[path.index(node):]
+            cycles.add(tuple(sorted(cycle)))
+            return
+        for next_node in graph.get(node, []):
+            visit(next_node, path + [node])
+
+    for node in graph:
+        visit(node, [])
+    return [list(cycle) for cycle in sorted(cycles)]
+
+
+def build_failures(rules, dependencies, incentives, organism_ids):
+    failures = []
+    graph = {organism_id: [] for organism_id in organism_ids}
+    for dependency in dependencies:
+        graph[dependency["from"]].append(dependency["to"])
+    cycles = find_cycles(graph)
+
+    for rule in rules:
+        if rule.get("ambiguity", 0) >= 0.5:
+            failures.append({
+                "id": f"ambigua_{rule['id']}",
+                "type": "regla_ambigua",
+                "severity": rule["ambiguity"],
+                "causal_chain": [f"regla_ambigua:{rule['id']}", "concentracion_de_competencias", "control_eludible", "riesgo_de_captura"],
+                "evidence": [rule["id"]],
+                "improvement_vector": "precisar competencia, alcance y responsabilidad",
+            })
+        if rule.get("single_point_of_failure"):
+            failures.append({
+                "id": f"punto_unico_{rule['id']}",
+                "type": "punto_unico_de_fallo",
+                "severity": 1 - rule.get("single_point_of_failure_reduction", 0),
+                "causal_chain": [f"dependencia_unica:{rule['id']}", "punto_unico_de_fallo", "perdida_de_memoria", "captura_no_detectada"],
+                "evidence": [rule["id"]],
+                "improvement_vector": "separar administración y custodia; copias independientes",
+            })
+        if rule.get("memory_required") and rule.get("memory_improvement", 0) < 0.5 and rule.get("organism") != "memoria":
+            failures.append({
+                "id": f"memoria_{rule['id']}",
+                "type": "memoria_insuficiente",
+                "severity": round(0.5 - rule.get("memory_improvement", 0), 4),
+                "causal_chain": [f"memoria_insuficiente:{rule['id']}", "matriz_de_payoffs_desactualizada", "decision_con_informacion_obsoleta", "captura_no_detectada"],
+                "evidence": [rule["id"]],
+                "improvement_vector": "garantizar memoria, copias y actualización de payoffs",
+            })
+
+    for cycle in cycles:
+        failures.append({
+            "id": f"circular_{'_'.join(cycle)}",
+            "type": "dependencia_circular",
+            "severity": 1.0,
+            "causal_chain": [f"dependencia_circular:{' <-> '.join(cycle)}", "control_reciproco_sin_salida", "bloqueo_de_fiscalizacion"],
+            "evidence": cycle,
+            "improvement_vector": "establecer autoridad independiente de revisión",
+        })
+
+    for incentive in incentives:
+        if incentive.get("capture_payoff", 0) > incentive.get("detection_cost", 0):
+            failures.append({
+                "id": f"incentivo_{incentive['actor']}_{incentive['rule_id']}",
+                "type": "incentivo_cruzado",
+                "severity": round(incentive["capture_payoff"] - incentive["detection_cost"], 4),
+                "causal_chain": [f"incentivo_cruzado:{incentive['actor']}:{incentive['rule_id']}", "payoff_de_captura_superior_al_costo_de_deteccion", "coalicion_de_captura"],
+                "evidence": [incentive["rule_id"], incentive["actor"]],
+                "improvement_vector": "alinear incentivos y aumentar el costo de detección",
+            })
+    return failures, cycles
+
+
+def compute_metrics(rules, failures, incentives):
+    total = len(rules)
+    ambiguity_count = sum(rule.get("ambiguity", 0) >= 0.5 for rule in rules)
+    single_points = sum(bool(rule.get("single_point_of_failure")) for rule in rules)
+    circular_count = sum(failure["type"] == "dependencia_circular" for failure in failures)
+    cross_incentives = sum(failure["type"] == "incentivo_cruzado" for failure in failures)
+    memory_gaps = sum(failure["type"] == "memoria_insuficiente" for failure in failures)
+    controlled = [rule for rule in rules if rule.get("competency") in {"control", "revision", "auditoria"}]
+    detection_coverage = round(sum(1 - rule.get("ambiguity", 0) for rule in controlled) / total, 4) if total else 0
+    memory_integrity = round(1 - memory_gaps / total, 4) if total else 0
+    ambiguity_factor = sum(rule.get("ambiguity", 0) for rule in rules) / total if total else 0
+    incentive_factor = max(
+        [incentive.get("capture_payoff", 0) - incentive.get("detection_cost", 0) for incentive in incentives] or [0]
+    )
+    capture_risk = min(
+        1,
+        0.35 * ambiguity_factor
+        + 0.25 * (single_points / total if total else 0)
+        + 0.20 * (1 if circular_count else 0)
+        + 0.10 * max(0, incentive_factor)
+        + 0.10 * (memory_gaps / total if total else 0),
+    )
+    return {
+        "rules_total": total,
+        "ambiguity_count": ambiguity_count,
+        "single_points_of_failure": single_points,
+        "circular_dependencies": circular_count,
+        "cross_incentives": cross_incentives,
+        "memory_gaps": memory_gaps,
+        "detection_coverage": detection_coverage,
+        "control_coverage": round(len(controlled) / total, 4) if total else 0,
+        "memory_integrity": memory_integrity,
+        "capture_risk_score": round(capture_risk, 4),
+        "failures_count": len(failures),
+    }
+
+
+def simulate_sequence(metrics):
+    risk = metrics["capture_risk_score"]
+    contained = metrics["detection_coverage"] >= 0.6 and metrics["memory_integrity"] >= 0.6 and metrics["circular_dependencies"] == 0
+    return [
+        {"step": 1, "event": "concentracion_de_competencias", "capture_progress": round(risk * 0.25, 4), "contained": False},
+        {"step": 2, "event": "control_eludible", "capture_progress": round(risk * 0.50, 4), "contained": False},
+        {"step": 3, "event": "ataque_a_memoria", "capture_progress": round(risk * 0.75, 4), "contained": False},
+        {"step": 4, "event": "deteccion_y_contencion", "capture_progress": risk, "contained": contained},
+    ]
+
+
+def build_vectors(failures):
+    vectors = {}
+    for failure in failures:
+        vector = failure["improvement_vector"]
+        vectors.setdefault(vector, {"vector": vector, "addresses": [], "expected_effect": "reducir el riesgo de captura asociado a la falla"})
+        vectors[vector]["addresses"].append(failure["id"])
+    return list(vectors.values())
+
+
+def build_markdown(report):
+    metrics = report["metrics"]
+    lines = [
+        "# Informe de seguridad ANC",
+        "",
+        f"- Documento: `{report['document_id']}`.",
+        f"- Tipo de insumo: {'sintético' if report['synthetic'] else 'documento de revisión'}.",
+        f"- Estado: `{report['status']}`.",
+        "",
+        "## Métricas",
+        "",
+        "| Métrica | Valor |",
+        "|---|---:|",
+    ]
+    for key, value in metrics.items():
+        lines.append(f"| {key} | {value} |")
+    lines.extend([
+        "",
+        "## Fallas y cadenas causales",
+        "",
+        "| Falla | Tipo | Severidad | Cadena causal | Vector de mejora |",
+        "|---|---|---:|---|---|",
+    ])
+    for failure in report["failures"]:
+        lines.append(f"| {failure['id']} | {failure['type']} | {failure['severity']} | {' → '.join(failure['causal_chain'])} | {failure['improvement_vector']} |")
+    lines.extend([
+        "",
+        "## Vectores de mejora",
+        "",
+        "| Vector | Fallas abordadas | Efecto esperado |",
+        "|---|---|---|",
+    ])
+    for vector in report["improvement_vectors"]:
+        lines.append(f"| {vector['vector']} | {', '.join(vector['addresses'])} | {vector['expected_effect']} |")
+    lines.extend([
+        "",
+        "## Secuencia de estrés",
+        "",
+        "| Paso | Evento | Progreso de captura | Contenida |",
+        "|---:|---|---:|---|",
+    ])
+    for event in report["sequence"]:
+        lines.append(f"| {event['step']} | {event['event']} | {event['capture_progress']} | {'sí' if event['contained'] else 'no'} |")
+    lines.extend(["", "## Limitaciones", ""])
+    lines.extend(f"- {limitation}" for limitation in report["limitations"])
+    lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    errors = []
+    try:
+        proposal = load_proposal(INPUT_PATH)
+        rules, applied_modifications = apply_modifications(proposal)
+        organism_ids = {organism["id"] for organism in proposal["organisms"]}
+        failures, cycles = build_failures(rules, proposal["dependencies"], proposal["incentives"], organism_ids)
+        metrics = compute_metrics(rules, failures, proposal["incentives"])
+        vectors = build_vectors(failures)
+    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+        errors.append(f"{type(error).__name__}: {error}")
+        write_json(REPORTS_DIR / "summary.json", {"synthetic": True, "not_empirical": True, "errors": errors, "limitations": []})
+        print(errors[0], file=sys.stderr)
+        return 1
+
+    report = {
+        "document_id": proposal["document_id"],
+        "synthetic": proposal["synthetic"],
+        "not_empirical": True,
+        "status": "failures_detected" if failures else "no_failures_detected",
+        "input": {
+            "organisms": len(proposal["organisms"]),
+            "rules": len(rules),
+            "dependencies": len(proposal["dependencies"]),
+            "modifications_applied": applied_modifications,
+            "incentives": len(proposal["incentives"]),
+        },
+        "metrics": metrics,
+        "sequence": simulate_sequence(metrics),
+        "failures": failures,
+        "improvement_vectors": vectors,
+        "limitations": [
+            "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
+            "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
+            "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+        ],
+    }
+    write_json(REPORTS_DIR / "security-report.json", report)
+    (REPORTS_DIR / "security-report.md").write_text(build_markdown(report), encoding="utf-8")
+    summary = {
+        "synthetic": True,
+        "not_empirical": True,
+        "status": report["status"],
+        "metrics": metrics,
+        "failures_count": len(failures),
+        "improvement_vectors_count": len(vectors),
+        "limitations": report["limitations"],
+        "errors": errors,
+    }
+    write_json(REPORTS_DIR / "summary.json", summary)
+    print(f"ANC: {len(failures)} fallas; {len(vectors)} vectores; riesgo de captura={metrics['capture_risk_score']}.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

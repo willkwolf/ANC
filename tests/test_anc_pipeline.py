@@ -1,0 +1,46 @@
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class AncPipelineTests(unittest.TestCase):
+    def test_anc_security_report_is_consolidated(self):
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "harness" / "SPEC-003" / "scripts" / "run_synthetic.py")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+
+        reports = ROOT / "harness" / "SPEC-003" / "reports"
+        anc = json.loads((reports / "anc" / "security-report.json").read_text(encoding="utf-8"))
+        self.assertTrue(anc["synthetic"])
+        self.assertTrue(anc["not_empirical"])
+        self.assertEqual(anc["status"], "failures_detected")
+        self.assertEqual(anc["metrics"]["failures_count"], len(anc["failures"]))
+        self.assertGreater(len(anc["failures"]), 0)
+        self.assertGreater(len(anc["improvement_vectors"]), 0)
+        for failure in anc["failures"]:
+            self.assertGreaterEqual(len(failure["causal_chain"]), 2)
+            self.assertTrue(failure["improvement_vector"])
+
+        single_point = next(failure for failure in anc["failures"] if failure["id"] == "punto_unico_REG-004")
+        self.assertEqual(single_point["severity"], 0.5)
+
+        synthetic_report = (reports / "synthetic-report.md").read_text(encoding="utf-8")
+        self.assertIn("Evaluación de seguridad ANC", synthetic_report)
+        self.assertIn("Fallas y cadenas causales", synthetic_report)
+        aggregated = json.loads((reports / "synthetic-results.json").read_text(encoding="utf-8"))
+        self.assertTrue(aggregated["not_empirical"])
+        self.assertIn("anc", aggregated)
+        self.assertEqual(aggregated["anc"]["failures_count"], len(anc["failures"]))
+        self.assertIn("anc_report", aggregated)
+
+
+if __name__ == "__main__":
+    unittest.main()

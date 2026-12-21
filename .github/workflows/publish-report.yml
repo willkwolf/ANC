@@ -7,6 +7,7 @@ on:
     paths:
       - ".github/workflows/publish-report.yml"
       - "harness/SPEC-003/scripts/**"
+      - "anc/**"
       - "harness/SPEC-003/manifest.json"
       - "harness/SPEC-003/cases/**"
       - "harness/SPEC-003/data/inputs/synthetic/**"

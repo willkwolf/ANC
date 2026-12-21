@@ -13,6 +13,7 @@ PIPELINE_SCRIPTS = [
     "run_historical.py",
     "run_games.py",
     "run_experiments.py",
+    "run_anc.py",
 ]
 
 

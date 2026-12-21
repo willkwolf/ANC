@@ -24,6 +24,10 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │   ├── README.md
 │   └── SPEC-002/
 │       └── corrections.json
+├── anc/
+│   ├── README.md
+│   └── inputs/
+│       └── propuesta-anc.md
 ├── harness/
 │   └── SPEC-003/
 │       ├── README.md
@@ -48,9 +52,11 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │       │   ├── run_historical.py
 │       │   ├── run_games.py
 │       │   ├── run_experiments.py
+│       │   ├── run_anc.py
 │       │   ├── run_synthetic.py
 │       │   └── build_synthetic_report.py
 │       └── reports/
+│           └── anc/
 ├── skills/
 │   ├── README.md
 │   └── <skill-id>/
@@ -64,6 +70,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
+- `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
@@ -77,7 +84,8 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`.
-7. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+7. `run_anc.py` lee la propuesta de `anc/inputs/`, aplica modificaciones y genera fallas, cadenas causales, vectores de mejora y una secuencia de estrés en `reports/anc/`.
+8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
 
@@ -109,7 +117,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 ## Continuidad para un agente nuevo
 
 1. Leer `AGENTS.md` y este documento.
-2. Leer el manifiesto y el registro de correcciones.
+2. Si la tarea pasa por una propuesta ANC, leer `anc/README.md` y el informe de `reports/anc/`; luego leer el manifiesto y el registro de correcciones.
 3. Revisar el estado de Git y la rama.
 4. Identificar la fuente canónica de la tarea.
 5. Ejecutar el validador antes de cambiar.
@@ -123,4 +131,5 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
+- La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
