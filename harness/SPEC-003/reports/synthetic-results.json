@@ -3,7 +3,7 @@
   "not_empirical": true,
   "structural": {
     "spec_id": "SPEC-003",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "status": "valid",
     "cases_indexed": 17,
     "cases_executed": 0,
@@ -762,264 +762,558 @@
     "not_empirical": true,
     "status": "failures_detected",
     "metrics": {
-      "rules_total": 5,
-      "ambiguity_count": 1,
+      "rules_total": 18,
+      "ambiguity_count": 6,
       "single_points_of_failure": 1,
-      "circular_dependencies": 1,
+      "circular_dependencies": 0,
       "cross_incentives": 2,
-      "memory_gaps": 4,
-      "detection_coverage": 0.42,
-      "control_coverage": 0.6,
-      "memory_integrity": 0.2,
-      "capture_risk_score": 0.554,
-      "failures_count": 9
+      "memory_gaps": 3,
+      "detection_coverage": 0.2722,
+      "control_coverage": 0.4444,
+      "memory_integrity": 0.8333,
+      "capture_risk_score": 0.2203,
+      "failures_count": 12
     },
-    "failures_count": 9,
-    "improvement_vectors_count": 5,
+    "failures_count": 12,
+    "improvement_vectors_count": 4,
+    "recommendations_count": 12,
     "limitations": [
       "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
       "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
-      "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas."
+      "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+      "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+      "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
     ],
     "errors": []
   },
   "anc_report": {
-    "document_id": "ANC-SINTETICO-001",
+    "document_id": "ANC-ANTEPROYECTO-001",
     "synthetic": true,
     "not_empirical": true,
     "status": "failures_detected",
     "input": {
-      "organisms": 5,
-      "rules": 5,
-      "dependencies": 4,
+      "source_document": "propuesta-anc.md",
+      "model": "propuesta-anc.model.json",
+      "organisms": 12,
+      "rules": 18,
+      "dependencies": 6,
       "modifications_applied": [
-        "MOD-001",
-        "MOD-002",
-        "MOD-003"
+        "MOD-C-01",
+        "MOD-N-01",
+        "MOD-P-01",
+        "MOD-R-01"
       ],
       "incentives": 3
     },
     "metrics": {
-      "rules_total": 5,
-      "ambiguity_count": 1,
+      "rules_total": 18,
+      "ambiguity_count": 6,
       "single_points_of_failure": 1,
-      "circular_dependencies": 1,
+      "circular_dependencies": 0,
       "cross_incentives": 2,
-      "memory_gaps": 4,
-      "detection_coverage": 0.42,
-      "control_coverage": 0.6,
-      "memory_integrity": 0.2,
-      "capture_risk_score": 0.554,
-      "failures_count": 9
+      "memory_gaps": 3,
+      "detection_coverage": 0.2722,
+      "control_coverage": 0.4444,
+      "memory_integrity": 0.8333,
+      "capture_risk_score": 0.2203,
+      "failures_count": 12
     },
     "sequence": [
       {
         "step": 1,
         "event": "concentracion_de_competencias",
-        "capture_progress": 0.1385,
+        "capture_progress": 0.0551,
         "contained": false
       },
       {
         "step": 2,
         "event": "control_eludible",
-        "capture_progress": 0.277,
+        "capture_progress": 0.1101,
         "contained": false
       },
       {
         "step": 3,
         "event": "ataque_a_memoria",
-        "capture_progress": 0.4155,
+        "capture_progress": 0.1652,
         "contained": false
       },
       {
         "step": 4,
         "event": "deteccion_y_contencion",
-        "capture_progress": 0.554,
+        "capture_progress": 0.2203,
         "contained": false
       }
     ],
     "failures": [
       {
-        "id": "memoria_REG-001",
-        "type": "memoria_insuficiente",
-        "severity": 0.3,
-        "causal_chain": [
-          "memoria_insuficiente:REG-001",
-          "matriz_de_payoffs_desactualizada",
-          "decision_con_informacion_obsoleta",
-          "captura_no_detectada"
-        ],
-        "evidence": [
-          "REG-001"
-        ],
-        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
-      },
-      {
-        "id": "memoria_REG-002",
-        "type": "memoria_insuficiente",
-        "severity": 0.5,
-        "causal_chain": [
-          "memoria_insuficiente:REG-002",
-          "matriz_de_payoffs_desactualizada",
-          "decision_con_informacion_obsoleta",
-          "captura_no_detectada"
-        ],
-        "evidence": [
-          "REG-002"
-        ],
-        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
-      },
-      {
-        "id": "memoria_REG-003",
-        "type": "memoria_insuficiente",
-        "severity": 0.5,
-        "causal_chain": [
-          "memoria_insuficiente:REG-003",
-          "matriz_de_payoffs_desactualizada",
-          "decision_con_informacion_obsoleta",
-          "captura_no_detectada"
-        ],
-        "evidence": [
-          "REG-003"
-        ],
-        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
-      },
-      {
-        "id": "ambigua_REG-004",
+        "id": "ambigua_A",
         "type": "regla_ambigua",
-        "severity": 0.9,
+        "severity": 0.6,
         "causal_chain": [
-          "regla_ambigua:REG-004",
+          "regla_ambigua:A",
           "concentracion_de_competencias",
           "control_eludible",
           "riesgo_de_captura"
         ],
         "evidence": [
-          "REG-004"
+          "A"
         ],
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
-        "id": "punto_unico_REG-004",
-        "type": "punto_unico_de_fallo",
-        "severity": 0.5,
+        "id": "ambigua_C",
+        "type": "regla_ambigua",
+        "severity": 0.6,
         "causal_chain": [
-          "dependencia_unica:REG-004",
-          "punto_unico_de_fallo",
-          "perdida_de_memoria",
-          "captura_no_detectada"
+          "regla_ambigua:C",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
         ],
         "evidence": [
-          "REG-004"
+          "C"
         ],
-        "improvement_vector": "separar administración y custodia; copias independientes"
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
-        "id": "memoria_REG-005",
+        "id": "memoria_C",
         "type": "memoria_insuficiente",
         "severity": 0.5,
         "causal_chain": [
-          "memoria_insuficiente:REG-005",
+          "memoria_insuficiente:C",
           "matriz_de_payoffs_desactualizada",
           "decision_con_informacion_obsoleta",
           "captura_no_detectada"
         ],
         "evidence": [
-          "REG-005"
+          "C"
         ],
         "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
       },
       {
-        "id": "circular_control_memoria",
-        "type": "dependencia_circular",
-        "severity": 1.0,
+        "id": "ambigua_F",
+        "type": "regla_ambigua",
+        "severity": 0.6,
         "causal_chain": [
-          "dependencia_circular:control <-> memoria",
-          "control_reciproco_sin_salida",
-          "bloqueo_de_fiscalizacion"
+          "regla_ambigua:F",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
         ],
         "evidence": [
-          "control",
-          "memoria"
+          "F"
         ],
-        "improvement_vector": "establecer autoridad independiente de revisión"
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
-        "id": "incentivo_mayoria_REG-002",
-        "type": "incentivo_cruzado",
-        "severity": 0.7,
+        "id": "ambigua_G",
+        "type": "regla_ambigua",
+        "severity": 0.8,
         "causal_chain": [
-          "incentivo_cruzado:mayoria:REG-002",
+          "regla_ambigua:G",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "G"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "ambigua_N",
+        "type": "regla_ambigua",
+        "severity": 0.6,
+        "causal_chain": [
+          "regla_ambigua:N",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "N"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_N",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:N",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "N"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "punto_unico_P",
+        "type": "punto_unico_de_fallo",
+        "severity": 0.5,
+        "causal_chain": [
+          "dependencia_unica:P",
+          "punto_unico_de_fallo",
+          "perdida_de_memoria",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "P"
+        ],
+        "improvement_vector": "separar administración y custodia; copias independientes"
+      },
+      {
+        "id": "ambigua_Q",
+        "type": "regla_ambigua",
+        "severity": 0.6,
+        "causal_chain": [
+          "regla_ambigua:Q",
+          "concentracion_de_competencias",
+          "control_eludible",
+          "riesgo_de_captura"
+        ],
+        "evidence": [
+          "Q"
+        ],
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "id": "memoria_Q",
+        "type": "memoria_insuficiente",
+        "severity": 0.5,
+        "causal_chain": [
+          "memoria_insuficiente:Q",
+          "matriz_de_payoffs_desactualizada",
+          "decision_con_informacion_obsoleta",
+          "captura_no_detectada"
+        ],
+        "evidence": [
+          "Q"
+        ],
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "id": "incentivo_mayoria_C",
+        "type": "incentivo_cruzado",
+        "severity": 0.4,
+        "causal_chain": [
+          "incentivo_cruzado:mayoria:C",
           "payoff_de_captura_superior_al_costo_de_deteccion",
           "coalicion_de_captura"
         ],
         "evidence": [
-          "REG-002",
+          "C",
           "mayoria"
         ],
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
-        "id": "incentivo_coalicion_REG-004",
+        "id": "incentivo_ejecutivo_N",
         "type": "incentivo_cruzado",
-        "severity": 0.1,
+        "severity": 0.4,
         "causal_chain": [
-          "incentivo_cruzado:coalicion:REG-004",
+          "incentivo_cruzado:ejecutivo:N",
           "payoff_de_captura_superior_al_costo_de_deteccion",
           "coalicion_de_captura"
         ],
         "evidence": [
-          "REG-004",
-          "coalicion"
+          "N",
+          "ejecutivo"
         ],
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],
     "improvement_vectors": [
       {
-        "vector": "garantizar memoria, copias y actualización de payoffs",
+        "vector": "precisar competencia, alcance y responsabilidad",
         "addresses": [
-          "memoria_REG-001",
-          "memoria_REG-002",
-          "memoria_REG-003",
-          "memoria_REG-005"
+          "ambigua_A",
+          "ambigua_C",
+          "ambigua_F",
+          "ambigua_G",
+          "ambigua_N",
+          "ambigua_Q"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       },
       {
-        "vector": "precisar competencia, alcance y responsabilidad",
+        "vector": "garantizar memoria, copias y actualización de payoffs",
         "addresses": [
-          "ambigua_REG-004"
+          "memoria_C",
+          "memoria_N",
+          "memoria_Q"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       },
       {
         "vector": "separar administración y custodia; copias independientes",
         "addresses": [
-          "punto_unico_REG-004"
-        ],
-        "expected_effect": "reducir el riesgo de captura asociado a la falla"
-      },
-      {
-        "vector": "establecer autoridad independiente de revisión",
-        "addresses": [
-          "circular_control_memoria"
+          "punto_unico_P"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
       },
       {
         "vector": "alinear incentivos y aumentar el costo de detección",
         "addresses": [
-          "incentivo_mayoria_REG-002",
-          "incentivo_coalicion_REG-004"
+          "incentivo_mayoria_C",
+          "incentivo_ejecutivo_N"
         ],
         "expected_effect": "reducir el riesgo de captura asociado a la falla"
+      }
+    ],
+    "recommendations": [
+      {
+        "failure_id": "ambigua_A",
+        "finding": "Competencias ejecutivas pendientes",
+        "article": "Artículo A. Separación de funciones ejecutivas",
+        "problem": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
+        "mechanism": "Si las competencias no están delimitadas, el Ejecutivo puede concentrar funciones y el control parlamentario puede volverse eludible.",
+        "effects": "Riesgo de captura institucional.",
+        "correction": "Revise el artículo A: defina las facultades del Presidente, los límites de la Jefatura de Gobierno y la relación entre ambas, sin presentar el método de elección como una decisión cerrada.",
+        "json_field": "rules[A].ambiguity / modifications[rule_id=A].ambiguity_reduction",
+        "source": {
+          "id": "A",
+          "title": "Separación de funciones ejecutivas",
+          "text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+          "section": "4. Bases normativas preliminares",
+          "line": 93
+        },
+        "source_text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
+        "source_location": "4. Bases normativas preliminares, línea 93",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "ambigua_C",
+        "finding": "Investidura y censura con reglas abiertas",
+        "article": "Artículo C. Investidura y sustitución del Gobierno",
+        "problem": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
+        "mechanism": "Si las reglas de investidura y sustitución no están delimitadas, una mayoría puede usar el procedimiento para concentrar el Gobierno o bloquear la alternancia.",
+        "effects": "Control parlamentario eludible y riesgo de captura.",
+        "correction": "Revise el artículo C: defina mayorías, plazos, candidato sucesor y límites a las mociones repetidas.",
+        "json_field": "rules[C].ambiguity / modifications[rule_id=C].ambiguity_reduction",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_C",
+        "finding": "Memoria de las decisiones de gobierno",
+        "article": "Artículo C. Investidura y sustitución del Gobierno",
+        "problem": "El artículo C requiere decisiones de investidura y sustitución, pero no desarrolla la trazabilidad de esas decisiones.",
+        "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+        "effects": "Captura no detectada.",
+        "correction": "Revise el artículo C: agregue expedientes versionados de investidura, censura y sustitución, con responsables, fundamentos y resultados.",
+        "json_field": "modifications[rule_id=C].memory_improvement",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "ambigua_F",
+        "finding": "Disciplina de bancada sin límites completos",
+        "article": "Artículo F. Disciplina de bancadas con garantías",
+        "problem": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
+        "mechanism": "Si la disciplina no está tipificada y limitada, puede convertir el control político o el disenso legítimo en infracción.",
+        "effects": "Pérdida de fiscalización y riesgo de captura.",
+        "correction": "Revise el artículo F: defina sanciones previas, tipificadas, proporcionales, recurribles y compatibles con el debido proceso y los asuntos de conciencia.",
+        "json_field": "rules[F].ambiguity / modifications[rule_id=F].ambiguity_reduction",
+        "source": {
+          "id": "F",
+          "title": "Disciplina de bancadas con garantías",
+          "text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 103
+        },
+        "source_text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
+        "source_location": "4. Bases normativas preliminares, línea 103",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "ambigua_G",
+        "finding": "Formato electoral todavía abierto",
+        "article": "Artículo G. Neutralidad constitucional del formato de listas",
+        "problem": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
+        "mechanism": "Si el formato electoral se confunde con la disciplina de Gobierno, la reforma puede alterar la representación sin resolver la responsabilidad de las coaliciones.",
+        "effects": "Riesgo de captura y de una representación incapaz de controlar al Gobierno.",
+        "correction": "Revise el artículo G: mantenga la neutralidad del formato, defina principios de pluralismo, democracia interna y transparencia, y deje la modalidad electoral para evaluación legislativa.",
+        "json_field": "rules[G].ambiguity / modifications[rule_id=G].ambiguity_reduction",
+        "source": {
+          "id": "G",
+          "title": "Neutralidad constitucional del formato de listas",
+          "text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+          "section": "4. Bases normativas preliminares",
+          "line": 105
+        },
+        "source_text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
+        "source_location": "4. Bases normativas preliminares, línea 105",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "ambigua_N",
+        "finding": "Selección de autoridades de control pendiente",
+        "article": "Artículo N. Selección independiente de autoridades de control",
+        "problem": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
+        "mechanism": "Si la nominación depende de quien será investigado, el control de conflictos puede volverse eludible.",
+        "effects": "Captura de autoridades de control y riesgo de captura.",
+        "correction": "Revise el artículo N: defina convocatoria pública, evaluación plural, declaraciones de intereses y control de conflictos, sin copiar mecánicamente un procedimiento para ambas instituciones.",
+        "json_field": "rules[N].ambiguity / modifications[rule_id=N].ambiguity_reduction",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_N",
+        "finding": "Memoria de las selecciones de control",
+        "article": "Artículo N. Selección independiente de autoridades de control",
+        "problem": "El artículo N no desarrolla la trazabilidad de las convocatorias, evaluaciones y decisiones de selección.",
+        "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+        "effects": "Captura no detectada.",
+        "correction": "Revise el artículo N: agregue expedientes versionados de las convocatorias, evaluaciones y decisiones, con responsables y motivos.",
+        "json_field": "modifications[rule_id=N].memory_improvement",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "punto_unico_P",
+        "finding": "Dependencia de la infraestructura digital",
+        "article": "Artículo P. Interoperabilidad y soberanía digital",
+        "problem": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma.",
+        "mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
+        "effects": "Pérdida de memoria institucional y captura no detectada.",
+        "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real.",
+        "json_field": "rules[P].single_point_of_failure / modifications[rule_id=P].single_point_of_failure_reduction",
+        "source": {
+          "id": "P",
+          "title": "Interoperabilidad y soberanía digital",
+          "text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+          "section": "4. Bases normativas preliminares",
+          "line": 123
+        },
+        "source_text": "Artículo P. Interoperabilidad y soberanía digital. Los sistemas públicos interoperarán mediante estándares documentados, control de acceso, portabilidad, continuidad y auditoría. Ningún proveedor o administrador de infraestructura podrá adquirir atribuciones públicas por el control técnico de plataformas o registros.",
+        "source_location": "4. Bases normativas preliminares, línea 123",
+        "improvement_vector": "separar administración y custodia; copias independientes"
+      },
+      {
+        "failure_id": "ambigua_Q",
+        "finding": "Excepciones y seguridad por precisar",
+        "article": "Artículo Q. Control de excepciones y seguridad",
+        "problem": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",
+        "mechanism": "Si la reserva de seguridad impide reconstruir decisiones y recursos, el control puede volverse eludible.",
+        "effects": "Riesgo de normalización de poderes extraordinarios.",
+        "correction": "Revise el artículo Q: defina causal, duración, terminación y auditoría de recursos, preservando la protección de fuentes y métodos.",
+        "json_field": "rules[Q].ambiguity / modifications[rule_id=Q].ambiguity_reduction",
+        "source": {
+          "id": "Q",
+          "title": "Control de excepciones y seguridad",
+          "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "section": "4. Bases normativas preliminares",
+          "line": 125
+        },
+        "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "source_location": "4. Bases normativas preliminares, línea 125",
+        "improvement_vector": "precisar competencia, alcance y responsabilidad"
+      },
+      {
+        "failure_id": "memoria_Q",
+        "finding": "Memoria de las decisiones de emergencia",
+        "article": "Artículo Q. Control de excepciones y seguridad",
+        "problem": "El artículo Q no desarrolla la trazabilidad de las medidas excepcionales y de los recursos utilizados.",
+        "mechanism": "Si no queda registro de las decisiones y sus fundamentos, las autoridades pueden actuar con información desactualizada.",
+        "effects": "Captura no detectada.",
+        "correction": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados.",
+        "json_field": "modifications[rule_id=Q].memory_improvement",
+        "source": {
+          "id": "Q",
+          "title": "Control de excepciones y seguridad",
+          "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+          "section": "4. Bases normativas preliminares",
+          "line": 125
+        },
+        "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
+        "source_location": "4. Bases normativas preliminares, línea 125",
+        "improvement_vector": "garantizar memoria, copias y actualización de payoffs"
+      },
+      {
+        "failure_id": "incentivo_mayoria_C",
+        "finding": "Incentivo de la mayoría en la investidura",
+        "article": "Artículo C. Investidura y sustitución del Gobierno — incentivo de la mayoría",
+        "problem": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada.",
+        "mechanism": "Si el beneficio de controlar el Gobierno supera el costo de detección, la mayoría puede debilitar los controles que debería respetar.",
+        "effects": "Coalición de captura.",
+        "correction": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado.",
+        "json_field": "incentives[actor=mayoria,rule_id=C].detection_cost",
+        "source": {
+          "id": "C",
+          "title": "Investidura y sustitución del Gobierno",
+          "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+          "section": "4. Bases normativas preliminares",
+          "line": 97
+        },
+        "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
+        "source_location": "4. Bases normativas preliminares, línea 97",
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
+      },
+      {
+        "failure_id": "incentivo_ejecutivo_N",
+        "finding": "Incentivo del Ejecutivo sobre autoridades de control",
+        "article": "Artículo N. Selección independiente de autoridades de control — incentivo del Ejecutivo",
+        "problem": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado.",
+        "mechanism": "Si el Ejecutivo puede beneficiar a quienes vigila sin un costo suficiente de detección, puede debilitar su independencia.",
+        "effects": "Coalición de captura.",
+        "correction": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control.",
+        "json_field": "incentives[actor=ejecutivo,rule_id=N].detection_cost",
+        "source": {
+          "id": "N",
+          "title": "Selección independiente de autoridades de control",
+          "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+          "section": "4. Bases normativas preliminares",
+          "line": 119
+        },
+        "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
+        "source_location": "4. Bases normativas preliminares, línea 119",
+        "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],
     "limitations": [
       "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
       "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
-      "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas."
+      "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+      "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+      "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+      "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
     ]
   },
   "limitations": [
@@ -1037,7 +1331,10 @@
     "No hay telemetría ni pruebas de carga; los resultados son ilustrativos.",
     "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
     "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
-    "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas."
+    "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+    "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto.",
+    "El artículo P se modela con una dependencia única inicial como caso de estrés; la custodia distribuida prevista en el texto solo reduce la severidad a 0.5.",
+    "Las dependencias y los incentivos son hipotéticos y no describen operaciones de Estados reales."
   ],
   "errors": []
 }

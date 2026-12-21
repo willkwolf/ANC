@@ -23,7 +23,19 @@ def load_proposal(path):
     if match:
         proposal = json.loads(match.group(1))
     else:
-        proposal = json.loads(text)
+        try:
+            proposal = json.loads(text)
+        except json.JSONDecodeError:
+            model_path = path.with_name(f"{path.stem}.model.json")
+            if not model_path.is_file():
+                raise ValueError(
+                    f"El documento {path.name} no contiene JSON ni el modelo lateral {model_path.name}."
+                )
+            proposal = json.loads(model_path.read_text(encoding="utf-8"))
+            proposal["model_path"] = model_path.name
+    if not isinstance(proposal, dict):
+        raise ValueError("La propuesta debe ser un objeto JSON.")
+    proposal.setdefault("source_document", path.name)
     required = {"document_id", "organisms", "rules", "dependencies", "modifications"}
     missing = required - proposal.keys()
     if missing:
@@ -40,6 +52,40 @@ def load_proposal(path):
     return proposal
 
 
+def extract_source_blocks(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    blocks = {}
+    section = ""
+    index = 0
+    while index < len(lines):
+        line = lines[index]
+        if line.startswith("## "):
+            section = line[3:].strip()
+        match = re.match(r"^Artículo\s+([A-Z])\.\s+(.+)$", line)
+        if not match:
+            index += 1
+            continue
+        article_id = match.group(1)
+        block_lines = [line]
+        end = index + 1
+        while end < len(lines):
+            next_line = lines[end]
+            if not next_line.strip() or next_line.startswith("## ") or re.match(r"^Artículo\s+[A-Z]\.", next_line):
+                break
+            block_lines.append(next_line)
+            end += 1
+        title = match.group(2).split(". ", 1)[0].rstrip(".")
+        blocks[article_id] = {
+            "id": article_id,
+            "title": title,
+            "text": "\n".join(block_lines).strip(),
+            "section": section,
+            "line": index + 1,
+        }
+        index = end
+    return blocks
+
+
 def apply_modifications(proposal):
     rules = copy.deepcopy(proposal["rules"])
     rules_by_id = {rule["id"]: rule for rule in rules}
@@ -48,7 +94,7 @@ def apply_modifications(proposal):
         rule = rules_by_id.get(modification.get("rule_id"))
         if rule is None:
             raise ValueError(f"Modificación referencia una regla inexistente: {modification.get('rule_id')}")
-        rule["ambiguity"] = max(0.0, rule.get("ambiguity", 0) - modification.get("ambiguity_reduction", 0))
+        rule["ambiguity"] = round(max(0.0, rule.get("ambiguity", 0) - modification.get("ambiguity_reduction", 0)), 4)
         reduction = modification.get("single_point_of_failure_reduction", 0)
         rule["single_point_of_failure_reduction"] = rule.get("single_point_of_failure_reduction", 0) + reduction
         if rule["single_point_of_failure_reduction"] >= 1:
@@ -86,7 +132,7 @@ def build_failures(rules, dependencies, incentives, organism_ids):
             failures.append({
                 "id": f"ambigua_{rule['id']}",
                 "type": "regla_ambigua",
-                "severity": rule["ambiguity"],
+                "severity": round(rule["ambiguity"], 4),
                 "causal_chain": [f"regla_ambigua:{rule['id']}", "concentracion_de_competencias", "control_eludible", "riesgo_de_captura"],
                 "evidence": [rule["id"]],
                 "improvement_vector": "precisar competencia, alcance y responsabilidad",
@@ -190,49 +236,204 @@ def build_vectors(failures):
     return list(vectors.values())
 
 
+def natural_label(value):
+    labels = {
+        "concentracion_de_competencias": "concentración de competencias",
+        "control_eludible": "control eludible",
+        "riesgo_de_captura": "riesgo de captura",
+        "matriz_de_payoffs_desactualizada": "matriz de payoffs desactualizada",
+        "decision_con_informacion_obsoleta": "decisión con información obsoleta",
+        "captura_no_detectada": "captura no detectada",
+        "punto_unico_de_fallo": "punto único de fallo",
+        "perdida_de_memoria": "pérdida de memoria",
+        "payoff_de_captura_superior_al_costo_de_deteccion": "payoff de captura superior al costo de detección",
+        "coalicion_de_captura": "coalición de captura",
+        "control_reciproco_sin_salida": "control recíproco sin salida",
+        "bloqueo_de_fiscalizacion": "bloqueo de fiscalización",
+        "ataque_a_memoria": "ataque a la memoria institucional",
+        "deteccion_y_contencion": "detección y contención",
+    }
+    return labels.get(value, value.replace("_", " "))
+
+
+def build_recommendations(proposal, rules, failures):
+    rules_by_id = {rule["id"]: rule for rule in rules}
+    organism_ids = {organism["id"] for organism in proposal["organisms"]}
+    independent_reviewer = "Corte Constitucional" if "corte" in organism_ids else "un organismo independiente existente"
+    finding_labels = {
+        "regla_ambigua": "Regla ambigua",
+        "memoria_insuficiente": "Memoria institucional insuficiente",
+        "punto_unico_de_fallo": "Dependencia única",
+        "dependencia_circular": "Dependencia circular",
+        "incentivo_cruzado": "Incentivo a la captura",
+    }
+    actor_labels = {
+        "mayoria": "la mayoría",
+        "ejecutivo": "el Ejecutivo",
+        "coalicion": "la coalición",
+        "proveedor": "el proveedor",
+    }
+    recommendations = []
+    for failure in failures:
+        failure_type = failure["type"]
+        evidence = failure["evidence"]
+        rule_id = evidence[0] if evidence and evidence[0] in rules_by_id else None
+        rule = rules_by_id.get(rule_id)
+        source = rule.get("source") if rule else None
+        narrative = (rule or {}).get("narrative", {}).get(failure_type, {})
+        natural_mechanism = " → ".join(natural_label(item) for item in failure["causal_chain"][1:])
+        natural_effect = natural_label(failure["causal_chain"][-1])
+        if failure_type == "dependencia_circular":
+            article = " / ".join(evidence) + " (dependencias)"
+            finding = "Dependencia circular entre instituciones"
+            problem = f"Las instituciones {', '.join(evidence)} se necesitan mutuamente para controlarse."
+            mechanism = natural_mechanism
+            effects = natural_effect
+            correction = f"Elimine una de las dependencias recíprocas y asigne la revisión a {independent_reviewer} para recuperar una salida independiente."
+            json_field = "dependencies[]"
+        else:
+            if rule is None:
+                rule_id = evidence[0] if evidence else "desconocida"
+                article = rule_id
+            else:
+                if source:
+                    article = f"Artículo {source['id']}. {source['title']}"
+                else:
+                    article = f"{rule['id']} — {rule.get('name', rule['id'])}"
+            actor = evidence[1] if failure_type == "incentivo_cruzado" and len(evidence) > 1 else None
+            actor_label = actor_labels.get(actor, actor) if actor else None
+            actor_phrase = f"de {actor_label}".replace("de el ", "del ") if actor_label else ""
+            if actor_phrase:
+                article = f"{article} — incentivo {actor_phrase}"
+            finding = narrative.get("finding", finding_labels.get(failure_type, failure_type))
+            problem = narrative.get("problem")
+            mechanism = narrative.get("mechanism", natural_mechanism)
+            effects = narrative.get("effects", natural_effect)
+            correction = narrative.get("correction")
+            if failure_type == "incentivo_cruzado":
+                json_field = f"incentives[actor={actor},rule_id={rule_id}].detection_cost"
+                if not correction:
+                    correction = f"Revise el artículo {rule_id} y el incentivo {actor_phrase}: fortalezca la detección independiente para que el beneficio de captura no supere el costo de ser detectado."
+            elif failure_type == "regla_ambigua":
+                json_field = f"rules[{rule_id}].ambiguity / modifications[rule_id={rule_id}].ambiguity_reduction"
+                if not correction:
+                    correction = f"Revise el artículo {rule_id}: precise competencia, alcance y responsabilidad para eliminar la ambigüedad."
+            elif failure_type == "punto_unico_de_fallo":
+                reduction = rule.get("single_point_of_failure_reduction", 0) if rule else 0
+                json_field = f"rules[{rule_id}].single_point_of_failure / modifications[rule_id={rule_id}].single_point_of_failure_reduction"
+                if not correction:
+                    correction = f"Revise el artículo {rule_id}: separe administración y custodia e implemente copias independientes. El ajuste actual de {reduction} solo reduce la severidad; para eliminar el punto único se necesita una alternativa operativa real."
+            elif failure_type == "memoria_insuficiente":
+                json_field = f"modifications[rule_id={rule_id}].memory_improvement"
+                if not correction:
+                    correction = f"Revise el artículo {rule_id}: agregue trazabilidad versionada y copias de evidencia para cerrar la brecha de memoria."
+            else:
+                json_field = "revisar el modelo de la propuesta"
+                if not correction:
+                    correction = failure["improvement_vector"]
+            if not problem:
+                problem = f"El artículo {rule_id} presenta una debilidad de tipo {finding_labels.get(failure_type, failure_type)}."
+        recommendations.append({
+            "failure_id": failure["id"],
+            "finding": finding,
+            "article": article,
+            "problem": problem,
+            "mechanism": mechanism,
+            "effects": effects,
+            "correction": correction,
+            "json_field": json_field,
+            "source": source,
+            "source_text": source["text"] if source else "",
+            "source_location": f"{source['section']}, línea {source['line']}" if source else "",
+            "improvement_vector": failure["improvement_vector"],
+        })
+    return recommendations
+
+
 def build_markdown(report):
     metrics = report["metrics"]
+    metric_labels = {
+        "rules_total": "Reglas evaluadas",
+        "ambiguity_count": "Reglas ambiguas",
+        "single_points_of_failure": "Puntos únicos de fallo",
+        "circular_dependencies": "Dependencias circulares",
+        "cross_incentives": "Incentivos cruzados",
+        "memory_gaps": "Brechas de memoria",
+        "detection_coverage": "Cobertura de detección",
+        "control_coverage": "Cobertura de control",
+        "memory_integrity": "Integridad de la memoria",
+        "capture_risk_score": "Riesgo de captura en el modelo",
+        "failures_count": "Fallas detectadas",
+    }
+    status_labels = {
+        "failures_detected": "Fallas detectadas",
+        "no_failures_detected": "Sin fallas detectadas",
+    }
+    recommendations = report.get("recommendations", [])
     lines = [
         "# Informe de seguridad ANC",
         "",
         f"- Documento: `{report['document_id']}`.",
+        f"- Input: `{report.get('input', {}).get('source_document', 'propuesta-anc.md')}`.",
         f"- Tipo de insumo: {'sintético' if report['synthetic'] else 'documento de revisión'}.",
-        f"- Estado: `{report['status']}`.",
+        f"- Estado: {status_labels.get(report['status'], report['status'])}.",
+        "",
+        "> Informe orientado a lectura jurídica. El detalle técnico se conserva en `security-report.json`.",
         "",
         "## Métricas",
         "",
-        "| Métrica | Valor |",
+        "| Indicador | Valor |",
         "|---|---:|",
     ]
     for key, value in metrics.items():
-        lines.append(f"| {key} | {value} |")
+        lines.append(f"| {metric_labels.get(key, key)} | {value} |")
     lines.extend([
         "",
-        "## Fallas y cadenas causales",
+        "## Recomendaciones para ingeniería constitucional",
         "",
-        "| Falla | Tipo | Severidad | Cadena causal | Vector de mejora |",
-        "|---|---|---:|---|---|",
+        "| Hallazgo | Artículo/regla ANC | Problema | Mecanismo causal | Efectos no deseados | Corrección sugerida |",
+        "|---|---|---|---|---|---|",
     ])
-    for failure in report["failures"]:
-        lines.append(f"| {failure['id']} | {failure['type']} | {failure['severity']} | {' → '.join(failure['causal_chain'])} | {failure['improvement_vector']} |")
+    for recommendation in recommendations:
+        lines.append(
+            f"| {recommendation['finding']} | {recommendation['article']} | {recommendation['problem']} | "
+            f"{recommendation['mechanism']} | {recommendation['effects']} | {recommendation['correction']} |"
+        )
+    source_recommendations = [recommendation for recommendation in recommendations if recommendation.get("source_text")]
+    if source_recommendations:
+        lines.extend([
+            "",
+            "## Texto exacto del input asociado a los hallazgos",
+            "",
+            "| Hallazgo | Ubicación en el input | Texto exacto del bloque |",
+            "|---|---|---|",
+        ])
+        for recommendation in source_recommendations:
+            exact_text = recommendation["source_text"].replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {recommendation['finding']} | {recommendation['source_location']} | {exact_text} |")
     lines.extend([
         "",
         "## Vectores de mejora",
         "",
-        "| Vector | Fallas abordadas | Efecto esperado |",
+        "| Vector | Hallazgos abordados | Efecto esperado |",
         "|---|---|---|",
     ])
     for vector in report["improvement_vectors"]:
-        lines.append(f"| {vector['vector']} | {', '.join(vector['addresses'])} | {vector['expected_effect']} |")
+        addresses = [
+            recommendation["finding"]
+            for recommendation in recommendations
+            if recommendation["failure_id"] in vector["addresses"]
+        ]
+        lines.append(f"| {vector['vector']} | {', '.join(addresses)} | {vector['expected_effect']} |")
     lines.extend([
         "",
         "## Secuencia de estrés",
         "",
-        "| Paso | Evento | Progreso de captura | Contenida |",
+        "| Paso | Evento | Avance de captura | Contenida |",
         "|---:|---|---:|---|",
     ])
     for event in report["sequence"]:
-        lines.append(f"| {event['step']} | {event['event']} | {event['capture_progress']} | {'sí' if event['contained'] else 'no'} |")
+        lines.append(f"| {event['step']} | {natural_label(event['event'])} | {event['capture_progress']} | {'sí' if event['contained'] else 'no'} |")
     lines.extend(["", "## Limitaciones", ""])
     lines.extend(f"- {limitation}" for limitation in report["limitations"])
     lines.append("")
@@ -243,11 +444,17 @@ def main():
     errors = []
     try:
         proposal = load_proposal(INPUT_PATH)
+        source_blocks = extract_source_blocks(INPUT_PATH)
+        for rule in proposal["rules"]:
+            source = source_blocks.get(rule["id"])
+            if source:
+                rule["source"] = source
         rules, applied_modifications = apply_modifications(proposal)
         organism_ids = {organism["id"] for organism in proposal["organisms"]}
         failures, cycles = build_failures(rules, proposal["dependencies"], proposal["incentives"], organism_ids)
         metrics = compute_metrics(rules, failures, proposal["incentives"])
         vectors = build_vectors(failures)
+        recommendations = build_recommendations(proposal, rules, failures)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
         errors.append(f"{type(error).__name__}: {error}")
         write_json(REPORTS_DIR / "summary.json", {"synthetic": True, "not_empirical": True, "errors": errors, "limitations": []})
@@ -260,6 +467,8 @@ def main():
         "not_empirical": True,
         "status": "failures_detected" if failures else "no_failures_detected",
         "input": {
+            "source_document": proposal.get("source_document", INPUT_PATH.name),
+            "model": proposal.get("model_path", "bloque JSON embebido"),
             "organisms": len(proposal["organisms"]),
             "rules": len(rules),
             "dependencies": len(proposal["dependencies"]),
@@ -270,10 +479,12 @@ def main():
         "sequence": simulate_sequence(metrics),
         "failures": failures,
         "improvement_vectors": vectors,
+        "recommendations": recommendations,
         "limitations": [
             "Evaluación basada en un documento sintético; no constituye evidencia empírica de captura real.",
             "El modelo secuencial es una aproximación defensiva y no modela operaciones de Estados reales.",
             "Los vectores de mejora son exploraciones, no recomendaciones jurídicas definitivas.",
+            *proposal.get("model_assumptions", []),
         ],
     }
     write_json(REPORTS_DIR / "security-report.json", report)
@@ -285,6 +496,7 @@ def main():
         "metrics": metrics,
         "failures_count": len(failures),
         "improvement_vectors_count": len(vectors),
+        "recommendations_count": len(recommendations),
         "limitations": report["limitations"],
         "errors": errors,
     }

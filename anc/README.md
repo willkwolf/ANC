@@ -2,13 +2,18 @@
 
 ## Macro proceso
 
-- **Input:** documento con la propuesta de una Asamblea Constituyente, reglas, organismos, dependencias, modificaciones e incentivos.
+- **Input:** anteproyecto de arquitectura constitucional y su modelo estructurado sintético.
 - **Process:** el harness somete la propuesta a estrés de seguridad soberana mediante un modelo secuencial de agentes, memoria y trazabilidad.
-- **Outcome:** informe de seguridad con fallas, vectores de mejora y cadenas causales que relacionan reglas ambiguas, incentivos cruzados, dependencias circulares y pérdida de memoria con riesgo de captura.
+- **Outcome:** informe de seguridad con fallas, cadenas causales, vectores de mejora y recomendaciones que vinculan cada mecanismo con los artículos o reglas del input.
 
 ## Formato de entrada
 
-El documento puede incluir narración libre y un bloque `json` con la estructura `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
+- `anc/inputs/propuesta-anc.md` contiene el anteproyecto narrativo y los artículos A–R.
+- `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications` e `incentives`.
+- El loader también admite un bloque `json` embebido en el Markdown o un archivo JSON puro.
+- Los valores numéricos del modelo lateral son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
+- Cada regla puede incluir `narrative` con la interpretación natural del problema, el mecanismo, los efectos y la corrección para ingeniería constitucional.
+- El loader extrae los bloques `Artículo A–R` del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
 
 ## Ejecución
 
@@ -20,4 +25,4 @@ Los resultados se guardan en `harness/SPEC-003/reports/anc/` (`security-report.j
 
 ## Interpretación
 
-El informe distingue **Input** (propuesta y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y vectores de mejora). La entrada actual es sintética: las cadenas causales son hipótesis del modelo, no evidencia de captura real.
+El informe distingue **Input** (documento, modelo y modificaciones), **Process** (detección de ambigüedad, puntos únicos, dependencias circulares, incentivos y memoria) y **Outcome** (métricas, fallas, cadenas causales y recomendaciones). La tabla de recomendaciones usa lenguaje natural y las columnas `Hallazgo`, `Artículo/regla ANC`, `Problema`, `Mecanismo causal`, `Efectos no deseados` y `Corrección sugerida`. Los campos JSON y los identificadores técnicos se conservan solamente en `security-report.json` para procesamiento; no se muestran en el informe legible. El informe incluye además una tabla de texto exacto del input con la sección, la línea y el bloque original asociado a cada hallazgo. Las cadenas causales son hipótesis del modelo sintético, no evidencia de captura real.

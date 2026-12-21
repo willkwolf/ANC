@@ -28,7 +28,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 ## Fuentes de verdad
 
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
-- Propuesta ANC de entrada: `anc/inputs/propuesta-anc.md`; formato y macro proceso en `anc/README.md`.
+- Propuesta ANC de entrada: `anc/inputs/propuesta-anc.md` y modelo sintético `anc/inputs/propuesta-anc.model.json`; formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
 - Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
 - Evidencia de ejecución: `harness/SPEC-003/data/evidence/` y `observed_evidence` de cada caso.
@@ -37,7 +37,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 ## Estado conocido
 
-- SPEC-003 está en diseño, harness `0.5.0`.
+- SPEC-003 está en diseño, harness `0.6.0`.
 - Hay 17 casos indexados y ninguno tiene evidencia empírica de ejecución.
 - El pipeline sintético incluye la evaluación ANC secuencial de `anc/inputs/propuesta-anc.md`; sus resultados están en `reports/anc/` y se consolidan en `reports/synthetic-report.md`.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.

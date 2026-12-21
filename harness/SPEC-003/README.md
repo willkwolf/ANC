@@ -1,6 +1,6 @@
 # SPEC-003 Test Harness
 
-Harness versión `0.5.0`, en fase de diseño.
+Harness versión `0.6.0`, en fase de diseño.
 
 ## Estado
 
@@ -8,7 +8,7 @@ Harness versión `0.5.0`, en fase de diseño.
 - Ningún caso tiene evidencia empírica de ejecución.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - Hay datasets sintéticos y 12 modelos de juego sintéticos disponibles.
-- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee `anc/inputs/propuesta-anc.md` y genera `reports/anc/`.
+- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee `anc/inputs/propuesta-anc.md` y su modelo `anc/inputs/propuesta-anc.model.json`, y genera `reports/anc/`.
 - `run_case.py` solo valida y prepara el caso; no contiene un motor empírico de simulación constitucional.
 
 ## Estructura
