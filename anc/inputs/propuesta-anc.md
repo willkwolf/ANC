@@ -721,7 +721,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "problem": "El artículo P exige interoperabilidad y soberanía digital, pero el modelo de estrés todavía identifica una dependencia única de la plataforma.",
           "mechanism": "Si un administrador central controla credenciales o registros, puede alterar la evidencia o suspender el acceso de los controles.",
           "effects": "Pérdida de memoria institucional y captura no detectada.",
-          "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real."
+          "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El modelo sintético representa la separación de custodia como control estructural; la recuperación real sigue pendiente de una prueba con infraestructura y custodios independientes."
         }
       },
       "memory_improvement": 0
