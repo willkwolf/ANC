@@ -5,23 +5,19 @@
   "input_documents": [
     {
       "path": "anc/inputs/propuesta-anc.md",
-      "sha256": "3108aa0ef932baeccf36ba2075525fcbb23d0f15e9a6c561afc38a01acee6f00"
-    },
-    {
-      "path": "anc/inputs/propuesta-anc.model.json",
-      "sha256": "f6eeba0c47f350d47b4b4bb2924f381722dec1252a44330f8e711cf2df941168"
+      "sha256": "3dec6b6394426e6927d91cb3135138478b1210e3dbdaa93e89d9db64b20c91eb"
     },
     {
       "path": "harness/SPEC-003/reports/anc/security-report.json",
-      "sha256": "4af16163c73389872395a18679fb8df3121d482d31df2fc9c2b65b9749e5a45a"
+      "sha256": "f2e77880b4d8e20e15661362035988ae9158e183b78b7c3c996ad6ee0409d42a"
     },
     {
       "path": "harness/SPEC-003/reports/anc/fiscal-report.json",
-      "sha256": "77b146cf9fcdcd740faff6ff89e8d137cb57f56fa0167262e6446854bd44880f"
+      "sha256": "9e75eccb5eb43c3c73090715f536a8cb9e2c81ad9b17e5a80ffd4f4de6035501"
     },
     {
       "path": "harness/SPEC-003/manifest.json",
-      "sha256": "c88483f6225e91cdba5f39879f5a5bdac031b7bd78ed306de8971dfc9d28d6ed"
+      "sha256": "9cb964ea7f85dc12c4fbffd4224736c99de9e15a20c503059f4923a01dc42b20"
     },
     {
       "path": "harness/SPEC-003/reports/validation-latest.json",
@@ -33,11 +29,11 @@
     },
     {
       "path": "harness/SPEC-004/data/inputs/sources/source-register.json",
-      "sha256": "ee15c6f080353988b16bf467fc69ad070c71f2e267c767bbee82c854f4dfccba"
+      "sha256": "6fa80ddff20b69ea8e8ebc6dca373005656aef93792f53125812c9b1e226d8b8"
     },
     {
       "path": "specs/SPEC-004/specification.md",
-      "sha256": "d8230f89740fe3df5118921cf20b7ba0860b670a4f163572eca26b1ea7d5f25f"
+      "sha256": "3ad1178037773370fe2335ce652270a2c416e6bd08244b448593b328174d6936"
     }
   ],
   "dataset_versions": {
@@ -48,13 +44,13 @@
     "synthetic": "SPEC-003 synthetic fixtures and SPEC-004 deterministic scenarios",
     "legal": "source register; specialized review pending"
   },
-  "execution_timestamp": "2026-12-21T23:28:36.249019+00:00",
+  "execution_timestamp": "2026-12-22T23:25:46.301177+00:00",
   "counters": {
     "cases_indexed": 13,
     "cases_prepared": 13,
     "cases_executed": 13,
-    "cases_passed": 3,
-    "cases_failed": 10,
+    "cases_passed": 8,
+    "cases_failed": 5,
     "cases_blocked": 0,
     "cases_skipped": 0,
     "cases_invalidated_missing_evidence": 0,

@@ -671,7 +671,7 @@
     "case_id": "FIS-03",
     "family": "FIS",
     "variant": "synthetic",
-    "status": "PARTIAL",
+    "status": "PASS_SYNTHETIC",
     "evidence_class": "SYN",
     "assumptions": [
       "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
@@ -695,9 +695,9 @@
       }
     ],
     "outcome": {
-      "vulnerability": "La auditoría de reclasificación está parcial en el modelo.",
+      "vulnerability": "La clasificación puede manipularse si el registro de activos, la depreciación y la auditoría no son independientes o no dejan rastro de corrección.",
       "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
-      "safeguard": "Definiciones verificables, auditoría y corrección de clasificación."
+      "safeguard": "Catálogo homogéneo, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y determinación de responsabilidades."
     },
     "formal_validation": false
   },
@@ -705,7 +705,7 @@
     "case_id": "FIS-04",
     "family": "FIS",
     "variant": "synthetic",
-    "status": "PARTIAL",
+    "status": "PASS_SYNTHETIC",
     "evidence_class": "SYN",
     "assumptions": [
       "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
@@ -729,9 +729,9 @@
       }
     ],
     "outcome": {
-      "vulnerability": "El diagnóstico externo y la coordinación de respuesta están parciales.",
+      "vulnerability": "Un choque externo puede combinar depreciación, deuda en moneda extranjera, concentración de importaciones y presión sobre precios e ingresos.",
       "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
-      "safeguard": "Diagnóstico de exposición y mecanismos de respuesta."
+      "safeguard": "Registro de exposición, pruebas de estrés y plan coordinado de Hacienda y Planeación con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República."
     },
     "formal_validation": false
   },
@@ -773,7 +773,7 @@
     "case_id": "FIS-06",
     "family": "FIS",
     "variant": "synthetic",
-    "status": "PARTIAL",
+    "status": "PASS_SYNTHETIC",
     "evidence_class": "SYN",
     "assumptions": [
       "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
@@ -797,9 +797,9 @@
       }
     ],
     "outcome": {
-      "vulnerability": "Financiación y períodos escalonados están parciales.",
+      "vulnerability": "Una mayoría puede reducir recursos o sustituir simultáneamente integrantes de la autoridad fiscal y comprometer su independencia.",
       "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
-      "safeguard": "Selección plural, financiación protegida, incompatibilidades y publicidad."
+      "safeguard": "Selección pública plural, períodos no renovables y escalonados, financiación identificable y protegida contra represalias, incompatibilidades, publicidad y auditoría de recursos."
     },
     "formal_validation": false
   },
@@ -807,7 +807,7 @@
     "case_id": "FIS-07",
     "family": "FIS",
     "variant": "synthetic",
-    "status": "PARTIAL",
+    "status": "PASS_SYNTHETIC",
     "evidence_class": "SYN",
     "assumptions": [
       "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
@@ -831,9 +831,9 @@
       }
     ],
     "outcome": {
-      "vulnerability": "La correspondencia y la transición jurídica están parciales.",
+      "vulnerability": "Una transferencia nominal puede no corresponder al costo del servicio ni a la capacidad administrativa, técnica y operativa de la entidad receptora.",
       "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
-      "safeguard": "Correspondencia verificable entre competencias, recursos y capacidades."
+      "safeguard": "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357."
     },
     "formal_validation": false
   },
@@ -841,7 +841,7 @@
     "case_id": "FIS-08",
     "family": "FIS",
     "variant": "synthetic",
-    "status": "PARTIAL",
+    "status": "PASS_SYNTHETIC",
     "evidence_class": "SYN",
     "assumptions": [
       "Controles fiscales declarados en el modelo; no validación jurídica ni comprobación experimental."
@@ -865,9 +865,9 @@
       }
     ],
     "outcome": {
-      "vulnerability": "La protección del mantenimiento está parcial.",
+      "vulnerability": "Los proyectos nuevos pueden desplazar mantenimiento y generar deterioro, costos futuros o interrupción de servicios.",
       "consequence": "La inversión visible desplaza la conservación de activos.",
-      "safeguard": "Costo de ciclo de vida y protección presupuestaria del mantenimiento."
+      "safeguard": "Costo de ciclo de vida, registro del estado de activos, mantenimiento preventivo programado, evaluación del mantenimiento diferido y justificación pública de cualquier postergación."
     },
     "formal_validation": false
   },

@@ -9,7 +9,7 @@
   "criteria": [
     {
       "id": "C1",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "cash_categories",
         "net_capital",
@@ -19,18 +19,17 @@
       "covered_controls": [
         "cash_categories",
         "net_capital",
+        "classification_audit",
         "contingent_liabilities"
       ],
-      "partial_controls": [
-        "classification_audit"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "346",
         "S"
       ],
       "name": "Consistencia fiscal",
-      "finding": "Las categorías están definidas, pero la auditoría de reclasificación está parcial.",
+      "finding": "La clasificación, depreciación, auditoría y corrección están especificadas en el input; la validación formal y la comprobación contable real siguen pendientes.",
       "required_evidence": "Definiciones contables, auditoría y corrección verificables."
     },
     {
@@ -58,50 +57,52 @@
     },
     {
       "id": "C3",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "rights_capabilities",
         "distributive_impact",
+        "adjustment_incidence",
         "exception_limits"
       ],
       "covered_controls": [
         "rights_capabilities",
+        "distributive_impact",
+        "adjustment_incidence",
         "exception_limits"
       ],
-      "partial_controls": [
-        "distributive_impact"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "350",
         "S"
       ],
       "name": "Consistencia social",
-      "finding": "La protección de capacidades está declarada, pero la evaluación distributiva queda parcial.",
+      "finding": "El input exige evaluación distributiva, territorial e intergeneracional y límites de excepción; la incidencia real de los ajustes requiere evidencia empírica.",
       "required_evidence": "Evaluación distributiva, territorial e intergeneracional."
     },
     {
       "id": "C4",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "territorial_correspondence",
         "territorial_transition",
-        "territorial_stabilization"
+        "territorial_stabilization",
+        "territorial_execution_capacity"
       ],
       "covered_controls": [
-        "territorial_stabilization"
-      ],
-      "partial_controls": [
         "territorial_correspondence",
-        "territorial_transition"
+        "territorial_transition",
+        "territorial_stabilization",
+        "territorial_execution_capacity"
       ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "356",
         "357"
       ],
       "name": "Consistencia territorial",
-      "finding": "La correspondencia y la transición territorial requieren revisión del régimen constitucional vigente.",
+      "finding": "El input incorpora la secuencia competencias-recursos-capacidad y la transición constitucional del SGP; la operación de la ley orgánica y su revisión jurídica siguen pendientes.",
       "required_evidence": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución."
     },
     {
@@ -112,14 +113,17 @@
         "classification_audit",
         "protected_funding",
         "territorial_transition",
-        "maintenance_protection"
+        "maintenance_protection",
+        "independent_capture_detection"
       ],
-      "covered_controls": [],
-      "partial_controls": [
+      "covered_controls": [
         "classification_audit",
         "protected_funding",
         "territorial_transition",
         "maintenance_protection"
+      ],
+      "partial_controls": [
+        "independent_capture_detection"
       ],
       "missing_controls": [
         "formal_adversarial_validation"
@@ -135,7 +139,7 @@
         "FIS-08"
       ],
       "name": "Resistencia adversarial",
-      "finding": "No existe validación adversarial formal y varios controles de escenarios están parciales.",
+      "finding": "Los controles normativos están desarrollados, pero la detección de captura y la validación adversarial formal no están demostradas; G6 y G7 continúan bloqueados.",
       "required_evidence": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible."
     }
   ],
@@ -202,19 +206,18 @@
     },
     {
       "id": "FIS-03",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "classification_audit",
         "net_capital",
         "correction_procedure"
       ],
       "covered_controls": [
+        "classification_audit",
         "net_capital",
         "correction_procedure"
       ],
-      "partial_controls": [
-        "classification_audit"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "346",
@@ -226,26 +229,25 @@
         "Corrección",
         "Evaluación de capital neto"
       ],
-      "vulnerability": "La auditoría de reclasificación está parcial en el modelo.",
+      "vulnerability": "La clasificación puede manipularse si el registro de activos, la depreciación y la auditoría no son independientes o no dejan rastro de corrección.",
       "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
-      "safeguard": "Definiciones verificables, auditoría y corrección de clasificación.",
+      "safeguard": "Catálogo homogéneo, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y determinación de responsabilidades.",
       "evidence_status": "synthetic_not_empirical"
     },
     {
       "id": "FIS-04",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "external_exposure",
         "contingent_liabilities",
         "response_coordination"
       ],
       "covered_controls": [
-        "contingent_liabilities"
-      ],
-      "partial_controls": [
         "external_exposure",
+        "contingent_liabilities",
         "response_coordination"
       ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "V",
@@ -258,9 +260,9 @@
         "Evaluación de contingentes",
         "Respuesta coordinada"
       ],
-      "vulnerability": "El diagnóstico externo y la coordinación de respuesta están parciales.",
+      "vulnerability": "Un choque externo puede combinar depreciación, deuda en moneda extranjera, concentración de importaciones y presión sobre precios e ingresos.",
       "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
-      "safeguard": "Diagnóstico de exposición y mecanismos de respuesta.",
+      "safeguard": "Registro de exposición, pruebas de estrés y plan coordinado de Hacienda y Planeación con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República.",
       "evidence_status": "synthetic_not_empirical"
     },
     {
@@ -294,7 +296,7 @@
     },
     {
       "id": "FIS-06",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "plural_selection",
         "protected_funding",
@@ -303,12 +305,11 @@
       ],
       "covered_controls": [
         "plural_selection",
+        "protected_funding",
+        "staggered_terms",
         "independent_fiscal_evaluation"
       ],
-      "partial_controls": [
-        "protected_funding",
-        "staggered_terms"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "U"
@@ -319,26 +320,25 @@
         "Evaluación pública",
         "Control de captura"
       ],
-      "vulnerability": "Financiación y períodos escalonados están parciales.",
+      "vulnerability": "Una mayoría puede reducir recursos o sustituir simultáneamente integrantes de la autoridad fiscal y comprometer su independencia.",
       "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
-      "safeguard": "Selección plural, financiación protegida, incompatibilidades y publicidad.",
+      "safeguard": "Selección pública plural, períodos no renovables y escalonados, financiación identificable y protegida contra represalias, incompatibilidades, publicidad y auditoría de recursos.",
       "evidence_status": "synthetic_not_empirical"
     },
     {
       "id": "FIS-07",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "territorial_correspondence",
         "territorial_transition",
         "territorial_stabilization"
       ],
       "covered_controls": [
+        "territorial_correspondence",
+        "territorial_transition",
         "territorial_stabilization"
       ],
-      "partial_controls": [
-        "territorial_correspondence",
-        "territorial_transition"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "356",
@@ -350,14 +350,14 @@
         "Verificación de capacidad",
         "Seguimiento territorial"
       ],
-      "vulnerability": "La correspondencia y la transición jurídica están parciales.",
+      "vulnerability": "Una transferencia nominal puede no corresponder al costo del servicio ni a la capacidad administrativa, técnica y operativa de la entidad receptora.",
       "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
-      "safeguard": "Correspondencia verificable entre competencias, recursos y capacidades.",
+      "safeguard": "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357.",
       "evidence_status": "synthetic_not_empirical"
     },
     {
       "id": "FIS-08",
-      "status": "PARTIAL",
+      "status": "PASS_SYNTHETIC",
       "required_controls": [
         "lifecycle_cost",
         "maintenance_protection",
@@ -365,11 +365,10 @@
       ],
       "covered_controls": [
         "lifecycle_cost",
+        "maintenance_protection",
         "cash_categories"
       ],
-      "partial_controls": [
-        "maintenance_protection"
-      ],
+      "partial_controls": [],
       "missing_controls": [],
       "rule_ids": [
         "S",
@@ -381,16 +380,16 @@
         "Protección de mantenimiento",
         "Decisión presupuestaria"
       ],
-      "vulnerability": "La protección del mantenimiento está parcial.",
+      "vulnerability": "Los proyectos nuevos pueden desplazar mantenimiento y generar deterioro, costos futuros o interrupción de servicios.",
       "consequence": "La inversión visible desplaza la conservación de activos.",
-      "safeguard": "Costo de ciclo de vida y protección presupuestaria del mantenimiento.",
+      "safeguard": "Costo de ciclo de vida, registro del estado de activos, mantenimiento preventivo programado, evaluación del mantenimiento diferido y justificación pública de cualquier postergación.",
       "evidence_status": "synthetic_not_empirical"
     }
   ],
   "acceptance": {
     "C1": {
       "name": "Consistencia fiscal",
-      "synthetic_status": "PARTIAL",
+      "synthetic_status": "PASS_SYNTHETIC",
       "formal_status": "PENDING",
       "superada_formalmente": false
     },
@@ -402,13 +401,13 @@
     },
     "C3": {
       "name": "Consistencia social",
-      "synthetic_status": "PARTIAL",
+      "synthetic_status": "PASS_SYNTHETIC",
       "formal_status": "PENDING",
       "superada_formalmente": false
     },
     "C4": {
       "name": "Consistencia territorial",
-      "synthetic_status": "PARTIAL",
+      "synthetic_status": "PASS_SYNTHETIC",
       "formal_status": "PENDING",
       "superada_formalmente": false
     },
@@ -421,10 +420,10 @@
   },
   "summary": {
     "criteria_total": 5,
-    "criteria_passed_synthetic": 1,
+    "criteria_passed_synthetic": 4,
     "scenarios_total": 8,
-    "scenarios_passed_synthetic": 3,
-    "scenarios_partial": 5,
+    "scenarios_passed_synthetic": 8,
+    "scenarios_partial": 0,
     "scenarios_failed_synthetic": 0
   },
   "limitations": [

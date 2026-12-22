@@ -2,7 +2,7 @@
   {
     "id": "C1",
     "name": "Consistencia fiscal",
-    "synthetic_status": "PARTIAL",
+    "synthetic_status": "PASS_SYNTHETIC",
     "formal_status": "PENDING",
     "superada_formalmente": false,
     "operational_distinction": "Gasto corriente permanente, conservación/mantenimiento, inversión bruta, formación de capital neto y obligaciones contingentes se evalúan por separado.",
@@ -15,19 +15,18 @@
     "covered_controls": [
       "cash_categories",
       "net_capital",
+      "classification_audit",
       "contingent_liabilities"
     ],
-    "partial_controls": [
-      "classification_audit"
-    ],
+    "partial_controls": [],
     "missing_controls": [],
     "linked_scenarios": [
       "FIS-03",
       "FIS-08"
     ],
     "scenario_statuses": {
-      "FIS-03": "PARTIAL",
-      "FIS-08": "PARTIAL"
+      "FIS-03": "PASS_SYNTHETIC",
+      "FIS-08": "PASS_SYNTHETIC"
     },
     "required_evidence": "Definiciones contables, auditoría y corrección verificables."
   },
@@ -61,22 +60,23 @@
   {
     "id": "C3",
     "name": "Consistencia social",
-    "synthetic_status": "PARTIAL",
+    "synthetic_status": "PASS_SYNTHETIC",
     "formal_status": "PENDING",
     "superada_formalmente": false,
     "operational_distinction": "Capacidades habilitantes y derechos se protegen con evaluación distributiva, territorial e intergeneracional; las excepciones tienen límites y retorno.",
     "required_controls": [
       "rights_capabilities",
       "distributive_impact",
+      "adjustment_incidence",
       "exception_limits"
     ],
     "covered_controls": [
       "rights_capabilities",
+      "distributive_impact",
+      "adjustment_incidence",
       "exception_limits"
     ],
-    "partial_controls": [
-      "distributive_impact"
-    ],
+    "partial_controls": [],
     "missing_controls": [],
     "linked_scenarios": [
       "FIS-01"
@@ -89,28 +89,29 @@
   {
     "id": "C4",
     "name": "Consistencia territorial",
-    "synthetic_status": "PARTIAL",
+    "synthetic_status": "PASS_SYNTHETIC",
     "formal_status": "PENDING",
     "superada_formalmente": false,
     "operational_distinction": "Competencias, recursos, capacidades de ejecución y estabilización territorial se relacionan sin desconocer el régimen constitucional vigente.",
     "required_controls": [
       "territorial_correspondence",
       "territorial_transition",
-      "territorial_stabilization"
+      "territorial_stabilization",
+      "territorial_execution_capacity"
     ],
     "covered_controls": [
-      "territorial_stabilization"
-    ],
-    "partial_controls": [
       "territorial_correspondence",
-      "territorial_transition"
+      "territorial_transition",
+      "territorial_stabilization",
+      "territorial_execution_capacity"
     ],
+    "partial_controls": [],
     "missing_controls": [],
     "linked_scenarios": [
       "FIS-07"
     ],
     "scenario_statuses": {
-      "FIS-07": "PARTIAL"
+      "FIS-07": "PASS_SYNTHETIC"
     },
     "required_evidence": "Concordancia con transferencias, Acto Legislativo 03 de 2024 y capacidades de ejecución."
   },
@@ -126,14 +127,17 @@
       "classification_audit",
       "protected_funding",
       "territorial_transition",
-      "maintenance_protection"
+      "maintenance_protection",
+      "independent_capture_detection"
     ],
-    "covered_controls": [],
-    "partial_controls": [
+    "covered_controls": [
       "classification_audit",
       "protected_funding",
       "territorial_transition",
       "maintenance_protection"
+    ],
+    "partial_controls": [
+      "independent_capture_detection"
     ],
     "missing_controls": [
       "formal_adversarial_validation"
@@ -151,12 +155,12 @@
     "scenario_statuses": {
       "FIS-01": "PASS_SYNTHETIC",
       "FIS-02": "PASS_SYNTHETIC",
-      "FIS-03": "PARTIAL",
-      "FIS-04": "PARTIAL",
+      "FIS-03": "PASS_SYNTHETIC",
+      "FIS-04": "PASS_SYNTHETIC",
       "FIS-05": "PASS_SYNTHETIC",
-      "FIS-06": "PARTIAL",
-      "FIS-07": "PARTIAL",
-      "FIS-08": "PARTIAL"
+      "FIS-06": "PASS_SYNTHETIC",
+      "FIS-07": "PASS_SYNTHETIC",
+      "FIS-08": "PASS_SYNTHETIC"
     },
     "required_evidence": "Ejecución formal FIS-01 a FIS-08 con evidencia reproducible."
   }

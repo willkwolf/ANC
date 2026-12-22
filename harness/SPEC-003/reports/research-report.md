@@ -48,10 +48,10 @@
 
 | Criterio | Estado sintético |
 |---|---|
-| C1 — Consistencia fiscal | PARTIAL |
+| C1 — Consistencia fiscal | PASS_SYNTHETIC |
 | C2 — Consistencia institucional | PASS_SYNTHETIC |
-| C3 — Consistencia social | PARTIAL |
-| C4 — Consistencia territorial | PARTIAL |
+| C3 — Consistencia social | PASS_SYNTHETIC |
+| C4 — Consistencia territorial | PASS_SYNTHETIC |
 | C5 — Resistencia adversarial | PARTIAL |
 
 - Escenarios FIS evaluados sintéticamente: 8.
@@ -65,10 +65,10 @@
 
 | Criterio | Estado sintético | Estado formal |
 |---|---|---|
-| C1 — Consistencia fiscal | PARTIAL | PENDING |
+| C1 — Consistencia fiscal | PASS_SYNTHETIC | PENDING |
 | C2 — Consistencia institucional | PASS_SYNTHETIC | PENDING |
-| C3 — Consistencia social | PARTIAL | PENDING |
-| C4 — Consistencia territorial | PARTIAL | PENDING |
+| C3 — Consistencia social | PASS_SYNTHETIC | PENDING |
+| C4 — Consistencia territorial | PASS_SYNTHETIC | PENDING |
 | C5 — Resistencia adversarial | PARTIAL | PENDING |
 
 - Escenarios sintéticos ejecutados: 30.
