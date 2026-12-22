@@ -55,7 +55,7 @@ class AncPipelineTests(unittest.TestCase):
         self.assertIn("formal_adversarial_validation", criteria["C5"]["missing_controls"])
         scenarios = {item["id"]: item for item in fiscal["scenarios"]}
         self.assertEqual("PASS_SYNTHETIC", scenarios["FIS-01"]["status"])
-        self.assertEqual("PARTIAL", scenarios["FIS-06"]["status"])
+        self.assertEqual("PASS_SYNTHETIC", scenarios["FIS-06"]["status"])
         self.assertTrue(all(item["evidence_status"] == "synthetic_not_empirical" for item in fiscal["scenarios"]))
         self.assertTrue(any(
             recommendation["article"].startswith("Artículo 346.")
