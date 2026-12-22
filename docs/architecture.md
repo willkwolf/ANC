@@ -149,3 +149,8 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - La integración ANC-ARQ-004 está en v0.2; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
+
+
+## Invariante del input ANC
+
+`anc/inputs/` debe contener exactamente un archivo fuente: `propuesta-anc.md`. El articulado y el modelo JSON se versionan juntos dentro del mismo Markdown; las versiones anteriores se recuperan desde el historial Git. Los scripts deben rechazar dependencias a modelos laterales.
