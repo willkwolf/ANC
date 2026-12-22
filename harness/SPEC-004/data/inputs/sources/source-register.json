@@ -17,12 +17,12 @@
       "id": "LEG-ACT-003-2024",
       "evidence_class": "LEG",
       "title": "Acto Legislativo 03 de 2024 — artículos 356 y 357",
-      "url": "https://www.secretariasenado.gov.co/senado/basedoc/acto_legislativo_03_2024.html",
-      "verification_status": "source_located_full_text_not_verified",
-      "observed": "Las búsquedas localizan el texto oficial y referencia el Sistema General de Participaciones y la modificación de los artículos 356 y 357.",
+      "url": "https://dapre.presidencia.gov.co/normativa/normativa/ACTO%20LEGISLATIVO%20No.%2003%20DEL%2027%20DE%20DICIEMBRE%20DE%202024.pdf",
+      "verification_status": "official_full_text_verified_concordance_review_pending",
+      "observed": "Texto oficial del Acto Legislativo 03 de 2024, publicado en el Diario Oficial 52.982; se revisaron sus disposiciones sobre los artículos 356 y 357 y sus reglas de transición.",
       "limitations": [
-        "No se recuperó el texto completo para revisión jurídica artículo por artículo.",
-        "No se presenta el porcentaje de participación como hecho verificado en este pipeline."
+        "La verificación documental no equivale a concepto jurídico especializado ni resuelve la constitucionalidad de la arquitectura propuesta.",
+        "La implementación de la transición depende de la expedición y trámite de la ley orgánica de competencias."
       ],
       "legal_review_required": true
     },
@@ -30,11 +30,12 @@
       "id": "LEG-CON-001",
       "evidence_class": "LEG",
       "title": "Constitución Política de Colombia de 1991",
-      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125",
-      "verification_status": "source_located_full_text_not_verified",
-      "observed": "Se localizó la entrada oficial del Gestor Normativo.",
+      "url": "https://normograma.dian.gov.co/dian/compilacion/docs/constitucion_politica_1991.htm",
+      "verification_status": "consolidated_full_text_reviewed_relevant_concordances_pending_legal_opinion",
+      "observed": "Se consultó el texto constitucional consolidado y se contrastaron los artículos 334, 339, 343, 344, 345–350, 352–354, 356, 357, 358–359, 362–364 y 366–368 para identificar concordancias relevantes.",
       "limitations": [
-        "La concordancia constitucional completa requiere revisión jurídica especializada."
+        "La revisión documental de concordancias no sustituye un concepto jurídico integral sobre la reforma propuesta, la jurisprudencia aplicable y las disposiciones transitorias.",
+        "La revisión final debe confirmar vigencia y concordancias antes de publicación."
       ],
       "legal_review_required": true
     },
