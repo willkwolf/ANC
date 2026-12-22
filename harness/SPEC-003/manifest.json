@@ -249,12 +249,9 @@
   "anc": {
     "status": "executed_synthetic",
     "input": "anc/inputs/propuesta-anc.md",
-    "model": "anc/inputs/propuesta-anc.model.json",
-    "proposal_version": "0.2",
-    "baseline": {
-      "document": "anc/inputs/propuesta-anc-v0.1.md",
-      "model": "anc/inputs/propuesta-anc-v0.1.model.json"
-    },
+    "model_source": "embedded_json",
+    "single_input": true,
+    "proposal_version": "0.3",
     "integrated_addendum": "ANC-ARQ-004",
     "script": "scripts/run_anc.py",
     "report": "reports/anc/security-report.md",
@@ -274,6 +271,9 @@
     "synthetic": true,
     "empirical_descriptive": true,
     "formal_validation": false,
-    "known_blockers": ["G6", "G7"]
+    "known_blockers": [
+      "G6",
+      "G7"
+    ]
   }
 }

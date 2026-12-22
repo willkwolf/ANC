@@ -6,7 +6,7 @@ Especifica la ejecución reproducible de la propuesta ANC-ANTEPROYECTO-002 y del
 
 ## Entradas
 
-- `anc/inputs/propuesta-anc.md` y `anc/inputs/propuesta-anc.model.json`.
+- `anc/inputs/propuesta-anc.md` y el bloque JSON embebido en `anc/inputs/propuesta-anc.md`.
 - `harness/SPEC-003/reports/anc/security-report.json`.
 - `harness/SPEC-003/reports/anc/fiscal-report.json`.
 - `harness/SPEC-003/manifest.json` y sus reportes de validación, juegos, histórico y experimentos.

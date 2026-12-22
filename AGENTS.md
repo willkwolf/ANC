@@ -32,7 +32,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
 - SPEC-004 normativo: `specs/SPEC-004/specification.md`; certificado y matriz C1–C5 en `harness/SPEC-004/reports/`.
 - Snapshots EMP y registro DOC/LEG: `harness/SPEC-004/data/inputs/`.
-- Propuesta ANC canónica: `anc/inputs/propuesta-anc.md` (versión 0.2, integra ANC-ARQ-004 0.4) y modelo `propuesta-anc.model.json`; la versión basal se conserva en `propuesta-anc-v0.1.md` y `propuesta-anc-v0.1.model.json`; formato y macro proceso en `anc/README.md`.
+- Propuesta ANC canónica: único input `anc/inputs/propuesta-anc.md` (versión 0.3, integra ANC-ARQ-004 0.4 y correcciones SPEC-004); contiene articulado y modelo JSON embebido. Las versiones anteriores se conservan en el historial Git, no como archivos paralelos. Formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
 - Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
 - Evidencia de ejecución: `harness/SPEC-003/data/evidence/` y `observed_evidence` de cada caso.
@@ -89,3 +89,10 @@ La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts
 3. Ejecutar validador, runner cuando corresponda y tests.
 4. Revisar `git diff` y `git status`.
 5. Commit y entrega según las autorizaciones de la sesión.
+
+
+## Invariante de fuente ANC
+
+- `anc/inputs/` contiene exactamente `propuesta-anc.md`; no crear modelos laterales ni copias versionadas de propuestas dentro de esa carpeta.
+- Cambiar articulado y modelo en una misma revisión del input; el historial Git es el mecanismo de versionado.
+- No elevar `PASS_SYNTHETIC` a validación jurídica, empírica o formal.
