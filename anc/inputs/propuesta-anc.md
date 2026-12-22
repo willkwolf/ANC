@@ -376,10 +376,10 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
   "synthetic": true,
   "not_empirical": true,
   "model_assumptions": [
-    "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones del anteproyecto ni calibraciones empíricas.",
-    "El artículo P modela una arquitectura objetivo de custodia distribuida en tres dominios administrativos independientes, con copias inmutables y portabilidad; su recuperación real sigue sin demostrarse hasta ejecutar REC-01 con infraestructura y custodios reales.",
+    "Los valores de ambigüedad, memoria y payoffs son supuestos sintéticos para ejercitar el harness; no son mediciones empíricas del anteproyecto.",
+    "El artículo P incorpora custodia distribuida entre tres dominios administrativos independientes, copias inmutables, portabilidad y separación de planos de administración; la recuperación real sigue sin demostrarse hasta ejecutar REC-01 con infraestructura y custodios reales.",
     "Las dependencias y los incentivos son hipótesis de estrés; no describen operaciones de Estados reales ni prueban captura.",
-    "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares. La verificación textual de la Constitución y del Acto Legislativo 03 de 2024 no sustituye revisión jurídica especializada.",
+    "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares; la verificación documental no sustituye una revisión jurídica integral.",
     "Los escenarios FIS y las métricas permanecen sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
     "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado."
   ],
@@ -565,7 +565,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Coalición de captura.",
           "correction": "Revise el artículo C y el régimen de control: fortalezca la detección independiente y haga que el beneficio de captura no supere el costo de ser detectado."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "D",
@@ -694,7 +695,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Coalición de captura.",
           "correction": "Revise el artículo N y el régimen de nombramientos: fortalezca la detección independiente y reduzca el beneficio de influencia sobre las autoridades de control."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "O",
@@ -702,7 +704,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "name": "Trazabilidad de decisiones públicas",
       "competency": "memoria",
       "ambiguity": 0.2,
-      "memory_required": true
+      "memory_required": true,
+      "memory_improvement": 0
     },
     {
       "id": "P",
@@ -720,7 +723,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Pérdida de memoria institucional y captura no detectada.",
           "correction": "Revise el artículo P: implemente custodia distribuida, copias independientes, portabilidad y administración separada. El ajuste actual de 0.5 solo reduce la severidad; para eliminar el punto único se requiere una alternativa operativa real."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "Q",
@@ -744,7 +748,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Captura no detectada.",
           "correction": "Revise el artículo Q: agregue expedientes versionados de las medidas excepcionales, con causal, duración, responsables y resultados."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "R",
@@ -752,7 +757,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "name": "Continuidad y recuperación institucional",
       "competency": "revision",
       "ambiguity": 0.3,
-      "memory_required": true
+      "memory_required": true,
+      "memory_improvement": 0
     },
     {
       "id": "334",
@@ -767,15 +773,16 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "organism": "planeacion_economica",
       "name": "Planeación estratégica y horizontes de desarrollo",
       "competency": "planeacion",
-      "ambiguity": 0.3,
-      "memory_required": true
+      "ambiguity": 0.4,
+      "memory_required": true,
+      "memory_improvement": 0
     },
     {
       "id": "343",
       "organism": "autoridad_fiscal_independiente",
       "name": "Evaluación independiente de resultados",
       "competency": "auditoria",
-      "ambiguity": 0.3,
+      "ambiguity": 0.5,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -785,14 +792,15 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Riesgo de evaluación no verificable.",
           "correction": "Revise el artículo 343: defina acceso a información, metodología pública y expedientes de evaluación."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "346",
       "organism": "ministerio_hacienda",
       "name": "Presupuesto y consistencia fiscal",
       "competency": "presupuesto",
-      "ambiguity": 0.3,
+      "ambiguity": 0.6,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -802,14 +810,15 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Manipulación presupuestaria y debilitamiento de la regla fiscal.",
           "correction": "Revise el artículo 346: defina definiciones contables verificables, auditoría y corrección de reclasificaciones."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "347",
       "organism": "ministerio_hacienda",
       "name": "Correspondencia entre obligaciones y recursos",
       "competency": "fiscal",
-      "ambiguity": 0.3,
+      "ambiguity": 0.5,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -819,7 +828,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Obligaciones no atribuidas y riesgos fiscales no visibles.",
           "correction": "Revise el artículo 347: establezca un registro público de obligaciones, responsables y fuentes de financiación."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "350",
@@ -834,7 +844,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "organism": "ministerio_hacienda",
       "name": "Correspondencia territorial entre competencias y financiación",
       "competency": "territorio",
-      "ambiguity": 0.3,
+      "ambiguity": 0.6,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -844,14 +854,15 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Descentralización no efectiva y continuidad de servicios en riesgo.",
           "correction": "Revise el artículo 356: vincule transferencia de competencias, recursos, capacidades y evaluación de costos."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "357",
       "organism": "entidades_territoriales",
       "name": "Sistema General de Participaciones",
       "competency": "transferencias",
-      "ambiguity": 0.3,
+      "ambiguity": 0.7,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -861,7 +872,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Conflicto territorial y discontinuidad de servicios.",
           "correction": "Revise el artículo 357: verifique concordancias, transición y criterios objetivos antes de consolidar el texto."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "363",
@@ -876,7 +888,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "organism": "ministerio_hacienda",
       "name": "Regla fiscal estructural, contracíclica y de inversión neta",
       "competency": "regla_fiscal",
-      "ambiguity": 0.3,
+      "ambiguity": 0.6,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -886,14 +898,15 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Riesgo de manipulación fiscal y pérdida de capacidades.",
           "correction": "Revise el artículo S: implemente auditoría de capital neto, evaluación de excepciones y senda de retorno."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "T",
       "organism": "consejo_economico",
       "name": "Planeación económica y responsabilidad fiscal del Gobierno",
       "competency": "coordinacion",
-      "ambiguity": 0.3,
+      "ambiguity": 0.5,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -903,14 +916,15 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Conflicto institucional sin responsabilidad identificable.",
           "correction": "Revise el artículo T: defina arbitraje, publicación de discrepancias y límites de competencia."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "U",
       "organism": "autoridad_fiscal_independiente",
       "name": "Independencia de la evaluación fiscal",
       "competency": "evaluacion_fiscal",
-      "ambiguity": 0.3,
+      "ambiguity": 0.5,
       "memory_required": true,
       "narrative": {
         "regla_ambigua": {
@@ -920,7 +934,8 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "effects": "Pérdida de independencia de la evaluación fiscal.",
           "correction": "Revise el artículo U: defina selección plural, financiación protegida, períodos escalonados e incompatibilidades."
         }
-      }
+      },
+      "memory_improvement": 0
     },
     {
       "id": "V",
@@ -1002,21 +1017,21 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     {
       "id": "MOD-C-01",
       "rule_id": "C",
-      "change": "censura_constructiva_y_expediente_versionado",
+      "change": "censura_constructiva_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.1,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-N-01",
       "rule_id": "N",
-      "change": "convocatoria_publica_plural_y_expediente_versionado",
+      "change": "convocatoria_publica_plural_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.2,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-P-01",
       "rule_id": "P",
-      "change": "custodia_distribuida_tres_dominios_independientes_copias_inmutables_y_portabilidad",
+      "change": "custodia_distribuida_tres_dominios_independientes_copias_inmutables_portabilidad_y_separacion_de_planos_administrativos",
       "single_point_of_failure_reduction": 1,
       "memory_improvement": 0.5
     },
@@ -1029,72 +1044,66 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     {
       "id": "MOD-346-01",
       "rule_id": "346",
-      "change": "clasificacion_auditable_y_expediente_versionado",
+      "change": "clasificacion_auditable_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.1,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-356-01",
       "rule_id": "356",
-      "change": "correspondencia_competencias_recursos_y_expediente_versionado",
+      "change": "correspondencia_competencias_recursos_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.1,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-U-01",
       "rule_id": "U",
-      "change": "seleccion_plural_financiamiento_protegido_y_expediente_versionado",
+      "change": "seleccion_plural_financiamiento_protegido_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.1,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-S-01",
       "rule_id": "S",
-      "change": "regla_contraciclica_inversion_neta_y_expediente_versionado",
+      "change": "regla_contraciclica_inversion_neta_expediente_versionado_con_responsable_fundamento_evidencia_resultado_y_rectificacion",
       "ambiguity_reduction": 0.1,
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-Q-MEM-01",
       "rule_id": "Q",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-339-MEM-01",
       "rule_id": "339",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-343-MEM-01",
       "rule_id": "343",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-347-MEM-01",
       "rule_id": "347",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-357-MEM-01",
       "rule_id": "357",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
     },
     {
       "id": "MOD-T-MEM-01",
       "rule_id": "T",
-      "change": "expediente_versionado_con_responsable_fundamento_evidencia_y_resultado",
+      "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
-    },
-    {
-      "id": "MOD-P-02",
-      "rule_id": "P",
-      "change": "separacion_de_planos_de_administracion_y_recuperacion",
-      "single_point_of_failure_reduction": 0
     }
   ],
   "incentives": [
@@ -1568,9 +1577,9 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
           "Corrección",
           "Evaluación de capital neto"
         ],
-        "vulnerability": "La clasificación puede ser manipulada si el registro de activos, la depreciación y la auditoría no son independientes o no dejan rastro de corrección.",
+        "vulnerability": "La clasificación puede manipularse si el registro de activos, la depreciación y la auditoría no son independientes o no dejan rastro de corrección.",
         "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
-        "safeguard": "Catálogo homogéneo de categorías, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y responsabilidad legal."
+        "safeguard": "Catálogo homogéneo, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y determinación de responsabilidades."
       },
       {
         "id": "FIS-04",
@@ -1592,7 +1601,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
         ],
         "vulnerability": "Un choque externo puede combinar depreciación, deuda en moneda extranjera, concentración de importaciones y presión sobre precios e ingresos.",
         "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
-        "safeguard": "Registro de exposición, pruebas de estrés, evaluación conjunta de Hacienda y Planeación y plan coordinado con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República."
+        "safeguard": "Registro de exposición, pruebas de estrés y plan coordinado de Hacienda y Planeación con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República."
       },
       {
         "id": "FIS-05",
@@ -1654,7 +1663,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
         ],
         "vulnerability": "Una transferencia nominal puede no corresponder al costo del servicio ni a la capacidad administrativa, técnica y operativa de la entidad receptora.",
         "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
-        "safeguard": "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357 vigentes."
+        "safeguard": "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357."
       },
       {
         "id": "FIS-08",
@@ -1681,15 +1690,14 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     "real_recovery_demonstrated": false,
     "legal_sources": [
       "LEG-CON-001",
-      "LEG-ACT-003-2024",
-      "LEG-PL-119-2026"
+      "LEG-ACT-003-2024"
     ]
   },
   "incentive_safeguards": [
     "No modificar payoffs o detection_cost sintéticos sin diseño de calibración empírica.",
-    "Registro versionado de conflictos de interés, financiación, nombramientos, contratación y decisiones relevantes.",
-    "Detección independiente, auditoría aleatoria y por riesgo, publicación de hallazgos y protección de denunciantes conforme a la ley.",
-    "Incompatibilidades, recusación, nulidad o corrección de decisiones viciadas y sanciones proporcionales con debido proceso.",
+    "Registrar conflictos de interés, financiación, nombramientos, contratación y decisiones relevantes con versiones y responsables.",
+    "Establecer detección independiente, auditoría aleatoria y por riesgo, publicación de hallazgos y protección de denunciantes conforme a la ley.",
+    "Prever incompatibilidades, recusación, corrección de decisiones viciadas y sanciones proporcionales con debido proceso.",
     "La eficacia real de estas salvaguardas queda pendiente de EXP-01 a EXP-05 y pruebas empíricas."
   ]
 }
