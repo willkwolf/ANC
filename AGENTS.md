@@ -89,3 +89,10 @@ La publicación automática se ejecuta en ramas `vibe/**` cuando cambian scripts
 3. Ejecutar validador, runner cuando corresponda y tests.
 4. Revisar `git diff` y `git status`.
 5. Commit y entrega según las autorizaciones de la sesión.
+
+
+## Invariante de fuente ANC
+
+- `anc/inputs/` contiene exactamente `propuesta-anc.md`; no crear modelos laterales ni copias versionadas de propuestas dentro de esa carpeta.
+- Cambiar articulado y modelo en una misma revisión del input; el historial Git es el mecanismo de versionado.
+- No elevar `PASS_SYNTHETIC` a validación jurídica, empírica o formal.
