@@ -29,7 +29,6 @@ SPEC004_ROOT = SCRIPT_DIR.parent
 REPO_ROOT = SPEC004_ROOT.parents[1]
 REPORTS_DIR = SPEC004_ROOT / "reports"
 ANC_INPUT = REPO_ROOT / "anc" / "inputs" / "propuesta-anc.md"
-ANC_MODEL = REPO_ROOT / "anc" / "inputs" / "propuesta-anc.model.json"
 ANC_REPORT = REPO_ROOT / "harness" / "SPEC-003" / "reports" / "anc" / "security-report.json"
 FISCAL_REPORT = REPO_ROOT / "harness" / "SPEC-003" / "reports" / "anc" / "fiscal-report.json"
 SPEC003_MANIFEST = REPO_ROOT / "harness" / "SPEC-003" / "manifest.json"
@@ -48,7 +47,7 @@ def cell(value):
 
 
 def required_inputs():
-    return [ANC_INPUT, ANC_MODEL, ANC_REPORT, FISCAL_REPORT, SPEC003_MANIFEST, SPEC003_VALIDATION, EMP_MANIFEST, SOURCE_REGISTER, SPEC004_SPEC]
+    return [ANC_INPUT, ANC_REPORT, FISCAL_REPORT, SPEC003_MANIFEST, SPEC003_VALIDATION, EMP_MANIFEST, SOURCE_REGISTER, SPEC004_SPEC]
 
 
 def build_context():
