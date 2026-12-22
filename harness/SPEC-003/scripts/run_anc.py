@@ -24,17 +24,15 @@ def load_proposal(path):
     match = re.search(r"```json\s*(\{.*?\})\s*```", text, re.DOTALL)
     if match:
         proposal = json.loads(match.group(1))
+        proposal["model_path"] = "bloque JSON embebido"
     else:
         try:
             proposal = json.loads(text)
-        except json.JSONDecodeError:
-            model_path = path.with_name(f"{path.stem}.model.json")
-            if not model_path.is_file():
-                raise ValueError(
-                    f"El documento {path.name} no contiene JSON ni el modelo lateral {model_path.name}."
-                )
-            proposal = json.loads(model_path.read_text(encoding="utf-8"))
-            proposal["model_path"] = model_path.name
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                f"El input único {path.name} debe contener un bloque JSON embebido; "
+                "no se admiten modelos laterales ni fuentes paralelas."
+            ) from exc
     if not isinstance(proposal, dict):
         raise ValueError("La propuesta debe ser un objeto JSON.")
     proposal.setdefault("source_document", path.name)
