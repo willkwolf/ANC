@@ -2,19 +2,23 @@
 
 ## Macro proceso
 
-- **Input:** anteproyecto de arquitectura constitucional y su modelo estructurado sintético.
+- **Input único:** `anc/inputs/propuesta-anc.md`, con articulado y modelo estructurado JSON embebido y versionado en Git.
 - **Process:** el harness somete la propuesta a estrés de seguridad soberana mediante un modelo secuencial de agentes, memoria y trazabilidad.
 - **Outcome:** informe de seguridad con fallas, cadenas causales, vectores de mejora y recomendaciones que vinculan cada mecanismo con los artículos o reglas del input.
 
 ## Formato de entrada
 
-- `anc/inputs/propuesta-anc.md` contiene la versión canónica 0.2, que integra la adenda ANC-ARQ-004 0.4 y los artículos A–R más los artículos fiscales numerados y S–V.
-- `anc/inputs/propuesta-anc-v0.1.md` y `propuesta-anc-v0.1.model.json` conservan la versión basal para trazabilidad.
-- `anc/inputs/propuesta-anc.model.json` contiene el modelo legible por máquina con `document_id`, `organisms`, `rules`, `dependencies`, `modifications`, `incentives` y `fiscal_architecture`.
-- El loader también admite un bloque `json` embebido en el Markdown o un archivo JSON puro.
-- Los valores numéricos del modelo lateral son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
+- `anc/inputs/propuesta-anc.md` es el único input y contiene la versión canónica 0.3: articulado, concordancia jurídica y modelo JSON embebido.
+- El historial de Git conserva las versiones anteriores; no se mantienen copias paralelas dentro de `anc/inputs/`.
+- El bloque JSON contiene `document_id`, `organisms`, `rules`, `dependencies`, `modifications`, `incentives` y `fiscal_architecture`.
+- El loader exige el bloque JSON embebido y rechaza modelos laterales para evitar divergencia entre fuentes.
+- Los valores numéricos del modelo embebido son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
 - Cada regla puede incluir `narrative` con la interpretación natural del problema, el mecanismo, los efectos y la corrección para ingeniería constitucional.
 - El loader extrae los bloques `Artículo A–R`, artículos numerados y `Artículo S–V` del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
+
+## Versionado del input único
+
+La única fuente de entrada es `anc/inputs/propuesta-anc.md`. Cada cambio del articulado y del modelo se realiza en el mismo archivo y se conserva en el historial Git. No crear archivos JSON laterales ni snapshots de propuestas dentro de `anc/inputs/`.
 
 ## Ejecución
 
@@ -32,4 +36,4 @@ El informe distingue **Input** (documento, modelo y modificaciones), **Process**
 
 ## Evaluación fiscal integrada
 
-El bloque `fiscal_architecture` del modelo define cinco criterios C1–C5, controles con estados `defined`, `partial` o `missing`, y ocho escenarios FIS-01 a FIS-08. `fiscal_engine.py` calcula estados `PASS_SYNTHETIC`, `PARTIAL` o `FAIL_SYNTHETIC` a partir de esos controles. `PASS_SYNTHETIC` no certifica operación jurídica ni resistencia real: `formal_spec004_executed` permanece en `false` como señal de que la validación formal sigue pendiente; el harness SPEC-004 sí ejecuta la capa sintética y publica su certificado en `harness/SPEC-004/reports/`.
+El bloque `fiscal_architecture` del modelo embebido define cinco criterios C1–C5, controles con estados `defined`, `partial` o `missing`, y ocho escenarios FIS-01 a FIS-08. `fiscal_engine.py` calcula estados `PASS_SYNTHETIC`, `PARTIAL` o `FAIL_SYNTHETIC` a partir de esos controles. `PASS_SYNTHETIC` no certifica operación jurídica ni resistencia real: `formal_spec004_executed` permanece en `false` como señal de que la validación formal sigue pendiente; el harness SPEC-004 sí ejecuta la capa sintética y publica su certificado en `harness/SPEC-004/reports/`.
