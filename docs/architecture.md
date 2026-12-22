@@ -99,7 +99,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`; SPEC-004 añade snapshots EMP descriptivos y escenarios SYN/FIS/REC sin afirmaciones causales.
-7. `run_anc.py` lee la propuesta v0.2 y su modelo lateral, aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5 y los bloqueos G6/G7 sin marcar validación formal.
+7. `run_anc.py` lee el único input `anc/inputs/propuesta-anc.md`, extrae el modelo JSON embebido y aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5 y los bloqueos G6/G7 sin marcar validación formal.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
 
 ## Contrato de un caso
