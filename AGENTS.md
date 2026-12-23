@@ -32,7 +32,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
 - SPEC-004 normativo: `specs/SPEC-004/specification.md`; certificado y matriz C1–C5 en `harness/SPEC-004/reports/`.
 - Snapshots EMP y registro DOC/LEG: `harness/SPEC-004/data/inputs/`.
-- Propuesta ANC canónica: único input `anc/inputs/propuesta-anc.md` (versión 0.3, integra ANC-ARQ-004 0.4 y correcciones SPEC-004); contiene articulado y modelo JSON embebido. Las versiones anteriores se conservan en el historial Git, no como archivos paralelos. Formato y macro proceso en `anc/README.md`.
+- Propuesta ANC canónica: único input `anc/inputs/propuesta-anc.md` (versión 0.4, integra ANC-ARQ-004 0.4, correcciones SPEC-004 y revisión de pluralismo territorial y comunes hidrográficos); contiene articulado y modelo JSON embebido. Las versiones anteriores se conservan en el historial Git, no como archivos paralelos. Formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
 - Corrección SPEC-002: `requirements/SPEC-002/corrections.json`.
 - Evidencia de ejecución: `harness/SPEC-003/data/evidence/` y `observed_evidence` de cada caso.
@@ -46,7 +46,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - SPEC-004 está ejecutado como capa sintética con 18 meta-tests; estado global `PARTIAL` porque G6 (recuperación real) y G7 (revisión jurídica) permanecen bloqueados.
 - SPEC-004 versiona dos snapshots EMP descriptivos (Banco Mundial y SECOP agregado), sin calibración causal ni datos personales de proveedores.
 - El pipeline sintético incluye la evaluación ANC secuencial de `anc/inputs/propuesta-anc.md`; sus resultados están en `reports/anc/` y se consolidan en `reports/synthetic-report.md`.
-- La propuesta canónica es `0.2` e integra ANC-ARQ-004 0.4; el reporte fiscal es sintético `PARTIAL`, con validación formal SPEC-004, recuperación real y revisión jurídica pendientes.
+- La propuesta canónica es `0.4`; integra ANC-ARQ-004 0.4 y el bloque de pluralismo territorial y comunes hidrográficos. El reporte fiscal sigue siendo sintético `PARTIAL`, con validación formal SPEC-004, recuperación real y revisión jurídica pendientes.
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
