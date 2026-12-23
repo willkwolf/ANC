@@ -11,11 +11,17 @@ SPEC004_SCRIPT = REPO_ROOT / "harness" / "SPEC-004" / "scripts" / "run_spec004.p
 ERRORS_PATH = HARNESS_ROOT / "reports" / "research-pipeline-errors.json"
 
 
+def write_errors(errors):
+    ERRORS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def run_step(script, errors):
     result = subprocess.run([sys.executable, "-B", str(script)], cwd=REPO_ROOT)
     if result.returncode != 0:
         errors.append(f"{script.name}: terminó con código {result.returncode}.")
-    return result.returncode == 0
+        return False
+    return True
 
 
 def main():
@@ -27,17 +33,20 @@ def main():
         SCRIPT_DIR / "build_synthetic_report.py",
         SCRIPT_DIR / "build_report.py",
     ]
+
     for script in steps:
         if not script.is_file():
             errors.append(f"No existe el script requerido: {script}")
-            continue
-        run_step(script, errors)
-    ERRORS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            break
+        if not run_step(script, errors):
+            break
+
+    write_errors(errors)
     if errors:
         for error in errors:
             print(error, file=sys.stderr)
         return 1
+
     print("Pipeline integral completado: SPEC-003 y SPEC-004, con reports consolidados.")
     return 0
 
