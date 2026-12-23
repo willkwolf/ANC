@@ -8,7 +8,7 @@
 
 ## Formato de entrada
 
-- `anc/inputs/propuesta-anc.md` es el único input y contiene la versión canónica 0.3: articulado, concordancia jurídica y modelo JSON embebido.
+- `anc/inputs/propuesta-anc.md` es el único input y contiene la versión canónica 0.4: articulado, concordancia jurídica y modelo JSON embebido.
 - El historial de Git conserva las versiones anteriores; no se mantienen copias paralelas dentro de `anc/inputs/`.
 - El bloque JSON contiene `document_id`, `organisms`, `rules`, `dependencies`, `modifications`, `incentives` y `fiscal_architecture`.
 - El loader exige el bloque JSON embebido y rechaza modelos laterales para evitar divergencia entre fuentes.
@@ -18,7 +18,7 @@
 
 ## Versionado del input único
 
-La única fuente de entrada es `anc/inputs/propuesta-anc.md`. Cada cambio del articulado y del modelo se realiza en el mismo archivo y se conserva en el historial Git. No crear archivos JSON laterales ni snapshots de propuestas dentro de `anc/inputs/`.
+La única fuente de entrada es `anc/inputs/propuesta-anc.md`, versión 0.4. Cada cambio del articulado y del modelo se realiza en el mismo archivo y se conserva en el historial Git. La versión 0.4 integra pluralismo territorial, subsidiariedad y gobernanza cooperativa de comunes hidrográficos, sin crear entidades territoriales automáticas ni alterar títulos o límites. No crear archivos JSON laterales ni snapshots de propuestas dentro de `anc/inputs/`.
 
 ## Ejecución
 
