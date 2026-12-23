@@ -17,36 +17,41 @@ PIPELINE_SCRIPTS = [
 ]
 
 
-def main():
-    errors = []
-    for script in PIPELINE_SCRIPTS:
-        result = subprocess.run([sys.executable, "-B", str(SCRIPT_DIR / script)], cwd=REPO_ROOT)
-        if result.returncode != 0:
-            errors.append(f"{script}: terminó con código {result.returncode}.")
-
+def write_errors(errors):
     ERRORS_PATH.parent.mkdir(parents=True, exist_ok=True)
     ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    report_result = subprocess.run(
-        [sys.executable, "-B", str(SCRIPT_DIR / "build_synthetic_report.py")],
-        cwd=REPO_ROOT,
-    )
-    if report_result.returncode != 0:
-        errors.append(f"build_synthetic_report.py: terminó con código {report_result.returncode}.")
-        ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    structural_report_result = subprocess.run(
-        [sys.executable, "-B", str(SCRIPT_DIR / "build_report.py")],
-        cwd=REPO_ROOT,
-    )
-    if structural_report_result.returncode != 0:
-        errors.append(f"build_report.py: terminó con código {structural_report_result.returncode}.")
-        ERRORS_PATH.write_text(json.dumps(errors, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+def run_step(script_name, errors):
+    script = SCRIPT_DIR / script_name
+    if not script.is_file():
+        errors.append(f"No existe el script requerido: {script_name}.")
+        return False
 
-    if errors:
-        for error in errors:
-            print(error, file=sys.stderr)
-        return 1
+    result = subprocess.run([sys.executable, "-B", str(script)], cwd=REPO_ROOT)
+    if result.returncode != 0:
+        errors.append(f"{script_name}: terminó con código {result.returncode}.")
+        return False
+    return True
+
+
+def main():
+    errors = []
+    for script_name in PIPELINE_SCRIPTS:
+        if not run_step(script_name, errors):
+            write_errors(errors)
+            for error in errors:
+                print(error, file=sys.stderr)
+            return 1
+
+    for report_script in ("build_synthetic_report.py", "build_report.py"):
+        if not run_step(report_script, errors):
+            write_errors(errors)
+            for error in errors:
+                print(error, file=sys.stderr)
+            return 1
+
+    write_errors(errors)
     print("Pipeline sintético completado sin errores de ejecución.")
     return 0
 
