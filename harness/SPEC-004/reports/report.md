@@ -1,10 +1,13 @@
 # SPEC-004 — Certificado de ejecución y hallazgos
 
 - Estado: `PARTIAL`.
-- Versión del harness: `0.2.0`.
-- Fecha de ejecución: `2026-12-22T23:25:46.301177+00:00`.
+- Versión del harness: `0.3.0`.
+- Fecha de ejecución: `2026-12-23T00:05:52.421125+00:00`.
+- Input canónico: `anc/inputs/propuesta-anc.md`; modelo: `embedded_json`.
+- Referencias válidas: manifiesto=True; documentación=True; hallazgos=True.
 
 > La ejecución sintética no certifica una arquitectura constitucional ni sustituye evidencia empírica, histórica o jurídica.
+> Los contadores separan ejecuciones sintéticas, datasets de EXP reproducidos, snapshots EMP descriptivos, modelos formalmente verificados, experimentos empíricos, pruebas operativas y revisiones jurídicas firmadas.
 
 ## 1. Certificado de ejecución
 
@@ -18,8 +21,12 @@
 | cases_blocked | 0 |
 | cases_skipped | 0 |
 | cases_invalidated_missing_evidence | 0 |
-| experiments_executed | 5 |
+| synthetic_experiments_executed | 5 |
+| datasets_reproduced | 0 |
+| formal_models_verified | 0 |
 | empirical_experiments_completed | 0 |
+| operational_tests_passed | 0 |
+| legal_reviews_signed | 0 |
 | scenario_runs_executed | 30 |
 | historical_replays_executed | 0 |
 | empirical_datasets_descriptivos | 2 |
@@ -34,8 +41,8 @@
 | G3 | PASS | general | Inventario de escenarios MX, FIS y REC. | ninguna |
 | G4 | PASS | DESCRIPTIVE_ONLY | Registro EMP reproducible y descriptivo; validación causal y con microdatos pendiente. | Las series son contexto macro y fiscal descriptivo; no calibran payoffs ni demuestran causalidad.; La cobertura de deuda, ingresos y gastos es parcial y depende del indicador y país.; Las definiciones y actualizaciones pertenecen al Banco Mundial y a sus fuentes nacionales.; Muestra acotada y no aleatoria; no permite estimar totales nacionales ni inferencias causales.; La agregación no reconstruye redes de beneficiarios ni conflictos de interés.; Los valores faltantes se excluyen del promedio y se contabilizan por separado.; Se consultaron fuentes oficiales de Minhacienda, Banco de la República, DANE, V-Dem, OWID y Banco Mundial.; La descarga directa de XLSX del MFMP 2026 fue bloqueada por Radware; no se eludió el control ni se versionó ese archivo.; OWID/V-Dem no se incorporó como snapshot porque la descarga CSV devolvió 403 y el formulario oficial requiere datos de contacto; se deja como limitación documentada. |
 | G5 | PASS | SYN | 30 ejecuciones sintéticas de escenarios con supuestos y registros. | Sin calibración de payoffs ni validación formal FIS. |
-| G6 | BLOCKED | SYN | REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada. | Falta evidencia de recuperación de la arquitectura real. |
-| G7 | BLOCKED | MOD/DOC | Revisión jurídica especializada pendiente; no se afirma validación jurídica. | No se afirma verificación jurídica especializada. |
+| G6 | BLOCKED | SYN | REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada. | Falta evidencia operativa de recuperación de la arquitectura real. |
+| G7 | BLOCKED | LEG | Revisión jurídica especializada pendiente; no se afirma validación jurídica. | No se afirma verificación jurídica especializada. |
 | G8 | PASS | general | Reportes humano y máquina generados con hallazgos consistentes. | ninguna |
 
 ## 3. Matriz de criterios de aceptación C1–C5

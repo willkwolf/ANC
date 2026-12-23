@@ -14,7 +14,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_343"
       ],
       "observation": "El artículo 343 exige evaluación independiente, pero el modelo todavía necesita precisar acceso a información y conservación de metodología.",
@@ -54,7 +54,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_346"
       ],
       "observation": "El artículo 346 distingue categorías, pero la auditoría de reclasificación entre funcionamiento e inversión queda parcial.",
@@ -94,7 +94,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_347"
       ],
       "observation": "El artículo 347 exige identificación de costos y fuentes, pero el seguimiento de obligaciones creadas por otras ramas requiere procedimiento.",
@@ -134,7 +134,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_356"
       ],
       "observation": "El artículo 356 exige correspondencia entre competencias y recursos, pero la transición y los costos de operación requieren revisión jurídica y técnica.",
@@ -174,7 +174,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_357"
       ],
       "observation": "El artículo 357 propone estabilización, pero la referencia al Acto Legislativo 03 de 2024 y los porcentajes requieren verificación jurídica.",
@@ -214,7 +214,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_S"
       ],
       "observation": "El artículo S formula las tres reglas, pero la auditoría de capital neto y la duración de excepciones necesitan controles operativos.",
@@ -254,7 +254,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_T"
       ],
       "observation": "El artículo T asigna competencias y arbitraje, pero los mecanismos de resolución de discrepancias requieren procedimiento y trazabilidad.",
@@ -298,7 +298,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
       ],
       "observation": "El modelo representa un beneficio mayor de la mayoría al capturar el Gobierno que el costo de ser detectada.",
@@ -341,7 +341,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
       ],
       "observation": "El modelo representa un beneficio del Ejecutivo al influir en las autoridades de control que supera el costo de ser detectado.",
@@ -381,7 +381,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_346"
       ],
       "observation": "El artículo 346 presenta una debilidad de tipo Incentivo a la captura.",
@@ -421,7 +421,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_U"
       ],
       "observation": "El artículo U presenta una debilidad de tipo Incentivo a la captura.",
@@ -461,7 +461,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_coalicion_357"
       ],
       "observation": "El artículo 357 presenta una debilidad de tipo Incentivo a la captura.",
@@ -503,7 +503,7 @@
       "confidence": "PLAUSIBLE",
       "evidence_class": "MOD",
       "source_refs": [
-        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md#/fiscal_architecture/criteria",
         "anc/inputs/propuesta-anc.md"
       ],
       "observation": "Los controles normativos están desarrollados, pero la detección de captura y la validación adversarial formal no están demostradas; G6 y G7 continúan bloqueados.",
@@ -549,7 +549,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 93",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
       ],
       "observation": "El artículo A separa las jefaturas, pero deja abierto el método de elección del Presidente y el alcance de sus facultades.",
@@ -590,7 +590,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
       ],
       "observation": "El artículo C establece la censura constructiva, pero deja abiertas las mayorías, los plazos y las garantías contra el bloqueo.",
@@ -631,7 +631,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 103",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
       ],
       "observation": "El artículo F protege la disciplina de bancada, pero las sanciones todavía están pendientes de definición.",
@@ -672,7 +672,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 105",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
       ],
       "observation": "El artículo G deja abiertos el formato de listas y los métodos de selección de candidaturas.",
@@ -713,7 +713,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
       ],
       "observation": "El artículo N exige selección independiente, pero el método para la Fiscal y la Procuraduría todavía está abierto.",
@@ -754,7 +754,7 @@
       "source_refs": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 125",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
       ],
       "observation": "El artículo Q controla las excepciones, pero los protocolos de auditoría y terminación todavía necesitan precisión.",

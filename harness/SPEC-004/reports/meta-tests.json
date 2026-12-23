@@ -106,5 +106,23 @@
     "status": "PASS",
     "evidence_class": "SYN",
     "observation": "Matriz C1–C5 distingue estado sintético y formal pendiente."
+  },
+  {
+    "id": "META-19",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Manifiesto, hallazgos y documentación usan el input ANC canónico y referencias existentes."
+  },
+  {
+    "id": "META-20",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Contratos FIS, REC, jurídico y de evidencia son completos y no anticipan aprobaciones."
+  },
+  {
+    "id": "META-21",
+    "status": "PASS",
+    "evidence_class": "SYN",
+    "observation": "Los contadores separan ejecución sintética, datasets, formal, operativa, empíricos y jurídica."
   }
 ]

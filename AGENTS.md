@@ -43,11 +43,11 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 - SPEC-003 está en diseño, harness `0.7.0`.
 - Hay 17 casos indexados en SPEC-003 y ninguno tiene evidencia empírica de ejecución.
-- SPEC-004 está ejecutado como capa sintética con 18 meta-tests; estado global `PARTIAL` porque G6 (recuperación real) y G7 (revisión jurídica) permanecen bloqueados.
+- SPEC-004 está ejecutado como capa sintética; estado global `PARTIAL` porque C5 requiere validación adversarial independiente, G6 (recuperación operativa real) y G7 (revisión jurídica firmada) permanecen bloqueados.
 - SPEC-004 versiona dos snapshots EMP descriptivos (Banco Mundial y SECOP agregado), sin calibración causal ni datos personales de proveedores.
 - El pipeline sintético incluye la evaluación ANC secuencial de `anc/inputs/propuesta-anc.md`; sus resultados están en `reports/anc/` y se consolidan en `reports/synthetic-report.md`.
-- La propuesta canónica es `0.2` e integra ANC-ARQ-004 0.4; el reporte fiscal es sintético `PARTIAL`, con validación formal SPEC-004, recuperación real y revisión jurídica pendientes.
-- `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
+- La propuesta canónica es `0.3` e integra ANC-ARQ-004 0.4; el reporte fiscal es sintético `PARTIAL`, con validación formal SPEC-004, recuperación operativa y revisión jurídica pendientes.
+- `EXP-01` a `EXP-03` están pendientes como experimentos empíricos; `EXP-04` como verificación formal y `EXP-05` como prueba operativa. Sus versiones sintéticas están ejecutadas, pero ninguna validación formal, operativa o jurídica se da por completada.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
 - El orquestador integral `run_research.py` ejecuta SPEC-003, SPEC-004 y regenera `reports/research-report.md`, `reports/synthetic-report.md` y `harness/SPEC-004/reports/`.

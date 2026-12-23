@@ -154,7 +154,12 @@
   "experiments": {
     "synthetic": true,
     "not_empirical": true,
-    "experiments_executed": 5,
+    "synthetic_experiments_executed": 5,
+    "datasets_reproduced": 0,
+    "formal_models_verified": 0,
+    "empirical_experiments_completed": 0,
+    "operational_tests_passed": 0,
+    "legal_reviews_signed": 0,
     "experiments": [
       {
         "id": "EXP-01",
@@ -236,7 +241,16 @@
           ],
           "average_effective_number_of_parties": 4.0052,
           "average_coalition_duration_years": 3.6667
-        }
+        },
+        "evidence_class": "EMP",
+        "evidence_type": "empirical_electoral",
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "dataset_reproduced": false,
+        "formal_verified": false,
+        "operational_test_passed": false,
+        "empirical_completed": false,
+        "legal_review_signed": false
       },
       {
         "id": "EXP-02",
@@ -294,7 +308,16 @@
             }
           ],
           "documentary_reconstruction_coverage": 0.8889
-        }
+        },
+        "evidence_class": "EMP",
+        "evidence_type": "empirical_institutional_network",
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "dataset_reproduced": false,
+        "formal_verified": false,
+        "operational_test_passed": false,
+        "empirical_completed": false,
+        "legal_review_signed": false
       },
       {
         "id": "EXP-03",
@@ -613,7 +636,16 @@
               "years_to_recovery": null
             }
           ]
-        }
+        },
+        "evidence_class": "EMP",
+        "evidence_type": "empirical_macro_fiscal",
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "dataset_reproduced": false,
+        "formal_verified": false,
+        "operational_test_passed": false,
+        "empirical_completed": false,
+        "legal_review_signed": false
       },
       {
         "id": "EXP-04",
@@ -703,7 +735,16 @@
             ]
           ],
           "duplicate_transitions": []
-        }
+        },
+        "evidence_class": "MOD",
+        "evidence_type": "formal_verification",
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "dataset_reproduced": false,
+        "formal_verified": false,
+        "operational_test_passed": false,
+        "empirical_completed": false,
+        "legal_review_signed": false
       },
       {
         "id": "EXP-05",
@@ -740,7 +781,16 @@
           "average_evidence_integrity": 0.91,
           "average_services_available": 0.9,
           "average_memory_loss": 0.09
-        }
+        },
+        "evidence_class": "SYN",
+        "evidence_type": "operational_test",
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "dataset_reproduced": false,
+        "formal_verified": false,
+        "operational_test_passed": false,
+        "empirical_completed": false,
+        "legal_review_signed": false
       }
     ],
     "limitations": [
@@ -2421,8 +2471,8 @@
     "status": "PARTIAL",
     "findings": 13,
     "rejected_findings": 6,
-    "meta_tests_passed": 18,
-    "meta_tests_total": 18,
+    "meta_tests_passed": 21,
+    "meta_tests_total": 21,
     "gates": [
       {
         "gate": "G0",
@@ -2483,7 +2533,7 @@
         "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.",
         "scope": "SYN",
         "limitations": [
-          "Falta evidencia de recuperación de la arquitectura real."
+          "Falta evidencia operativa de recuperación de la arquitectura real."
         ]
       },
       {
@@ -2491,7 +2541,7 @@
         "stage": "Validación de hallazgos",
         "status": "BLOCKED",
         "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica.",
-        "scope": "MOD/DOC",
+        "scope": "LEG",
         "limitations": [
           "No se afirma verificación jurídica especializada."
         ]
@@ -2512,8 +2562,12 @@
       "cases_blocked": 0,
       "cases_skipped": 0,
       "cases_invalidated_missing_evidence": 0,
-      "experiments_executed": 5,
+      "synthetic_experiments_executed": 5,
+      "datasets_reproduced": 0,
+      "formal_models_verified": 0,
       "empirical_experiments_completed": 0,
+      "operational_tests_passed": 0,
+      "legal_reviews_signed": 0,
       "scenario_runs_executed": 30,
       "historical_replays_executed": 0,
       "empirical_datasets_descriptivos": 2
@@ -2527,8 +2581,54 @@
       "gates_passed": 7,
       "gates_blocked": 2,
       "empirical_datasets_descriptivos": 2,
-      "empirical_formal_experiments_completed": 0,
+      "datasets_reproduced": 0,
+      "synthetic_experiments_executed": 5,
+      "formal_models_verified": 0,
+      "empirical_experiments_completed": 0,
+      "operational_tests_passed": 0,
+      "legal_reviews_signed": 0,
       "universal_score": null
+    },
+    "source_integrity": {
+      "canonical_input": "anc/inputs/propuesta-anc.md",
+      "model_source": "embedded_json",
+      "manifest_references_valid": true,
+      "documentation_references_valid": true,
+      "finding_references_valid": true,
+      "protocol_errors": []
+    },
+    "execution_layers": {
+      "structural": {
+        "status": "PREPARED",
+        "cases_indexed": 13
+      },
+      "synthetic": {
+        "status": "SYNTHETIC_EXECUTED",
+        "scenario_runs": 30,
+        "experiments": 5
+      },
+      "empirical_descriptive": {
+        "status": "DATASET_REPRODUCED",
+        "datasets": 2,
+        "datasets_reproduced": 0,
+        "formal_experiments": 0
+      },
+      "formal": {
+        "status": "PENDING",
+        "models_verified": 0
+      },
+      "operational": {
+        "status": "PENDING",
+        "tests_passed": 0
+      },
+      "historical": {
+        "status": "SYNTHETIC_REPLAY_ONLY",
+        "replays_executed": 0
+      },
+      "legal": {
+        "status": "PENDING",
+        "reviews_signed": 0
+      }
     },
     "acceptance_matrix": [
       {
@@ -2701,6 +2801,7 @@
     "warnings": [
       "G6 remains BLOCKED because independent recovery of the real architecture is not demonstrated.",
       "G7 remains BLOCKED pending specialized legal review.",
+      "C5 and EXP formal, empirical or operational evidence remains pending.",
       "EMP datasets are descriptive only; no causal or calibrated inference is claimed."
     ],
     "limitations_by_layer": {

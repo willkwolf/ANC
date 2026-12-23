@@ -1,11 +1,11 @@
 {
   "spec_id": "SPEC-004",
-  "harness_version": "0.2.0",
+  "harness_version": "0.3.0",
   "status": "PARTIAL",
   "input_documents": [
     {
       "path": "anc/inputs/propuesta-anc.md",
-      "sha256": "3dec6b6394426e6927d91cb3135138478b1210e3dbdaa93e89d9db64b20c91eb"
+      "sha256": "27de4077e734b716fff57f56e69bd2bfebaf1b2c8960019ef4732ff2d870e8ff"
     },
     {
       "path": "harness/SPEC-003/reports/anc/security-report.json",
@@ -17,11 +17,15 @@
     },
     {
       "path": "harness/SPEC-003/manifest.json",
-      "sha256": "9cb964ea7f85dc12c4fbffd4224736c99de9e15a20c503059f4923a01dc42b20"
+      "sha256": "c538d06987aee84b3e9070dc6b23bc6237e62b892e9b828df7291e27c64ff427"
     },
     {
       "path": "harness/SPEC-003/reports/validation-latest.json",
       "sha256": "78ab43a8a0fac1db2f6a5df33df6da9a33f6629c26eda95c69478eaea5d6842c"
+    },
+    {
+      "path": "harness/SPEC-003/reports/experiments/summary.json",
+      "sha256": "18e31d981b759cf8843b24bf8f6dac42ef9eedd57b999e34418f9bdd2b89a0d2"
     },
     {
       "path": "harness/SPEC-004/data/inputs/empirical/manifest.json",
@@ -33,18 +37,57 @@
     },
     {
       "path": "specs/SPEC-004/specification.md",
-      "sha256": "3ad1178037773370fe2335ce652270a2c416e6bd08244b448593b328174d6936"
+      "sha256": "8eeda4b62824ff448763101b03a29cdc06e584f244ffd690102dde20bba9d13d"
+    },
+    {
+      "path": "harness/SPEC-004/manifest.json",
+      "sha256": "79f8b4079bb99f7fb7bc757ec3d6e2a03ada64baec9382d20d26095bc7d8ab79"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/protocols/evidence-contract.json",
+      "sha256": "8f52f7b6fad976cd2aa14d96bffb16e153dd0c3721c5221e145f244842b59c47"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/protocols/fis-adversarial-protocol.json",
+      "sha256": "e20631eed0cae2d0d4bb5b411c6e34ff89966bd139d16fe4785976349db4efae"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/protocols/capture-detection-protocol.json",
+      "sha256": "6c7a1d763c877280df714d24cf1019554f2782cd5feaae15e59f7010d5c7b774"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/protocols/recovery-reference-architecture.json",
+      "sha256": "e646754bfa54bcc054950579467036bae28ea7cbe52fb99a3e41dacae8416f62"
+    },
+    {
+      "path": "harness/SPEC-004/data/inputs/protocols/legal-review-matrix.json",
+      "sha256": "cd86b50fd525415e0e75a0c4e004e35483e80c528013f985309d5e820480d605"
     }
   ],
+  "source_integrity": {
+    "canonical_input": "anc/inputs/propuesta-anc.md",
+    "model_source": "embedded_json",
+    "manifest_references_valid": true,
+    "documentation_references_valid": true,
+    "finding_references_valid": true,
+    "protocol_errors": []
+  },
   "dataset_versions": {
     "empirical": [
       "EMP-WB-FISCAL-001",
       "EMP-SECOP-001"
     ],
     "synthetic": "SPEC-003 synthetic fixtures and SPEC-004 deterministic scenarios",
+    "protocols": [
+      "evidence-contract.json",
+      "fis-adversarial-protocol.json",
+      "capture-detection-protocol.json",
+      "recovery-reference-architecture.json",
+      "legal-review-matrix.json"
+    ],
     "legal": "source register; specialized review pending"
   },
-  "execution_timestamp": "2026-12-22T23:25:46.301177+00:00",
+  "execution_timestamp": "2026-12-23T00:05:52.421125+00:00",
   "counters": {
     "cases_indexed": 13,
     "cases_prepared": 13,
@@ -54,8 +97,12 @@
     "cases_blocked": 0,
     "cases_skipped": 0,
     "cases_invalidated_missing_evidence": 0,
-    "experiments_executed": 5,
+    "synthetic_experiments_executed": 5,
+    "datasets_reproduced": 0,
+    "formal_models_verified": 0,
     "empirical_experiments_completed": 0,
+    "operational_tests_passed": 0,
+    "legal_reviews_signed": 0,
     "scenario_runs_executed": 30,
     "historical_replays_executed": 0,
     "empirical_datasets_descriptivos": 2
@@ -64,6 +111,7 @@
   "warnings": [
     "G6 remains BLOCKED because independent recovery of the real architecture is not demonstrated.",
     "G7 remains BLOCKED pending specialized legal review.",
+    "C5 and EXP formal, empirical or operational evidence remains pending.",
     "EMP datasets are descriptive only; no causal or calibrated inference is claimed."
   ],
   "execution_layers": {
@@ -72,20 +120,31 @@
       "cases_indexed": 13
     },
     "synthetic": {
-      "status": "EXECUTED",
-      "scenario_runs": 30
+      "status": "SYNTHETIC_EXECUTED",
+      "scenario_runs": 30,
+      "experiments": 5
     },
     "empirical_descriptive": {
-      "status": "EXECUTED",
+      "status": "DATASET_REPRODUCED",
       "datasets": 2,
+      "datasets_reproduced": 0,
       "formal_experiments": 0
+    },
+    "formal": {
+      "status": "PENDING",
+      "models_verified": 0
+    },
+    "operational": {
+      "status": "PENDING",
+      "tests_passed": 0
     },
     "historical": {
       "status": "SYNTHETIC_REPLAY_ONLY",
       "replays_executed": 0
     },
     "legal": {
-      "status": "PENDING"
+      "status": "PENDING",
+      "reviews_signed": 0
     }
   },
   "limitations_by_layer": {
@@ -170,7 +229,7 @@
       "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.",
       "scope": "SYN",
       "limitations": [
-        "Falta evidencia de recuperación de la arquitectura real."
+        "Falta evidencia operativa de recuperación de la arquitectura real."
       ]
     },
     {
@@ -178,7 +237,7 @@
       "stage": "Validación de hallazgos",
       "status": "BLOCKED",
       "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica.",
-      "scope": "MOD/DOC",
+      "scope": "LEG",
       "limitations": [
         "No se afirma verificación jurídica especializada."
       ]

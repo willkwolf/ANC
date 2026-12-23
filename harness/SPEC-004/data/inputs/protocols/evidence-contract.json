@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "contract_id": "ANC-EVIDENCE-CONTRACT-001",
+  "version": "1.0.0",
+  "status": "DEFINED",
+  "required_fields": [
+    "evidence_id",
+    "evidence_class",
+    "source",
+    "retrieved_at",
+    "sha256",
+    "transformation",
+    "method",
+    "assumptions",
+    "limitations",
+    "result",
+    "reviewer",
+    "approval_status"
+  ],
+  "validation_states": {
+    "SYNTHETIC_EXECUTED": {
+      "description": "Ejecución reproducible con datos o supuestos sintéticos.",
+      "promotes_to": ["DATASET_REPRODUCED", "FORMAL_VERIFIED", "OPERATIONAL_TEST_PASSED"]
+    },
+    "DATASET_REPRODUCED": {
+      "description": "Dataset real reproducido con procedencia, hash y transformación versionados.",
+      "promotes_to": ["FORMAL_VERIFIED"]
+    },
+    "FORMAL_VERIFIED": {
+      "description": "Verificación formal de invariantes y transiciones; no es evidencia empírica.",
+      "promotes_to": []
+    },
+    "OPERATIONAL_TEST_PASSED": {
+      "description": "Prueba operativa observada con infraestructura, RTO/RPO, hashes y testigo.",
+      "promotes_to": []
+    },
+    "LEGAL_REVIEW_SIGNED": {
+      "description": "Concepto jurídico escrito y firmado por especialistas; no es certificación definitiva.",
+      "promotes_to": []
+    }
+  },
+  "human_review_required_for_promotion": true,
+  "promotion_rules": [
+    "Ningún estado sintético eleva automáticamente una clase EMP, LEG o INF.",
+    "La ejecución de código no equivale a FORMAL_VERIFIED.",
+    "Una recuperación simulada no equivale a OPERATIONAL_TEST_PASSED.",
+    "Una revisión automática de texto no equivale a LEGAL_REVIEW_SIGNED.",
+    "Cada promoción debe registrar reviewer, approval_status y evidencia reproducible."
+  ]
+}

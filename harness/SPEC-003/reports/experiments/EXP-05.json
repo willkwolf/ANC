@@ -39,5 +39,15 @@
   "limitations": [
     "Tiempos y escenarios sintéticos; no miden infraestructura estatal real.",
     "No hay telemetría ni pruebas de carga; los resultados son ilustrativos."
-  ]
+  ],
+  "evidence_class": "SYN",
+  "evidence_type": "operational_test",
+  "validation_state": "SYNTHETIC_EXECUTED",
+  "formal_status": "PENDING",
+  "synthetic_executed": true,
+  "dataset_reproduced": false,
+  "formal_verified": false,
+  "operational_test_passed": false,
+  "empirical_completed": false,
+  "legal_review_signed": false
 }

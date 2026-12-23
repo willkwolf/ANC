@@ -60,18 +60,27 @@ def main():
 
     lines.extend([
         "",
-        "## Experimentos empíricos",
+        "## Experimentos, verificación y pruebas operativas",
         "",
-        "| Experimento | Estado | Datos | Resultado |",
-        "|---|---|---|---|",
+        "| Experimento | Clase | Tipo | Estado | Validación | Datos | Resultado |",
+        "|---|---|---|---|---|---|---|",
     ])
 
     for experiment in manifest.get("experiments", []):
-        result = "No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado." if experiment.get("status") == "pending" else "Revisar evidencia versionada."
+        evidence_type = experiment.get("evidence_type", "empirical")
+        if evidence_type == "formal_verification":
+            result = "Ejecución sintética; verificación formal de invariantes y transiciones pendiente."
+        elif evidence_type == "operational_test":
+            result = "Ejecución sintética; prueba operativa pendiente y vinculada a REC-01/G6."
+        else:
+            result = "No ejecutado como experimento empírico con datos reales; la capa sintética se reporta por separado."
         lines.append(
-            "| {id} | {status} | {data} | {result} |".format(
+            "| {id} | {evidence_class} | {evidence_type} | {status} | {validation_state} | {data} | {result} |".format(
                 id=cell(experiment.get("id", "")),
+                evidence_class=cell(experiment.get("evidence_class", "UNKNOWN")),
+                evidence_type=cell(evidence_type),
                 status=cell(experiment.get("status", "")),
+                validation_state=cell(experiment.get("validation_state", "PENDING")),
                 data=cell(experiment.get("data", "")),
                 result=cell(result),
             )
