@@ -85,6 +85,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003 y SPEC-004.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
+- Los runners integrales detienen la secuencia en el primer fallo, registran la etapa fallida y no generan reportes posteriores a partir de artefactos potencialmente obsoletos.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
 
