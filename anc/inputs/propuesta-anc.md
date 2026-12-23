@@ -1987,7 +1987,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
   ],
   "territorial_commons_architecture": {
     "version": "0.4",
-    "approach": "gobernanza_policentrica_y_cooperativa_de_comunes_hidrograficos",
+    "approach": "gobernanza_policentrica_de_cuencas_y_comunes_hidrograficos",
     "functional_units": [
       "macrocuenca",
       "cuenca",
