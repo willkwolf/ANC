@@ -763,16 +763,16 @@
     "not_empirical": true,
     "status": "failures_detected",
     "metrics": {
-      "rules_total": 31,
+      "rules_total": 35,
       "ambiguity_count": 13,
       "single_points_of_failure": 0,
       "circular_dependencies": 0,
       "cross_incentives": 5,
       "memory_gaps": 0,
-      "detection_coverage": 0.1935,
-      "control_coverage": 0.3226,
+      "detection_coverage": 0.1714,
+      "control_coverage": 0.2857,
       "memory_integrity": 1.0,
-      "capture_risk_score": 0.1935,
+      "capture_risk_score": 0.19,
       "failures_count": 18
     },
     "failures_count": 18,
@@ -793,6 +793,9 @@
       "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares; la verificación documental no sustituye una revisión jurídica integral.",
       "Los escenarios FIS y las métricas permanecen sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
       "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado.",
+      "La arquitectura territorial de la versión 0.4 incorpora cuencas, subcuencas, microcuencas y acuíferos como unidades funcionales de planeación y cooperación; esto no cambia automáticamente entidades territoriales, límites administrativos ni títulos de propiedad.",
+      "La representación de consejos de cuenca, los mecanismos de compensación, la delimitación de competencias y las propuestas de política criminal son diseños normativos preliminares; no están validados jurídica ni empíricamente.",
+      "Los valores de ambigüedad añadidos para W–Z son parámetros sintéticos del harness, no mediciones de riesgo, legitimidad ni desempeño de instituciones reales.",
       "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
       "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
       "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",
@@ -808,9 +811,9 @@
     "input": {
       "source_document": "propuesta-anc.md",
       "model": "bloque JSON embebido",
-      "organisms": 17,
-      "rules": 31,
-      "dependencies": 13,
+      "organisms": 20,
+      "rules": 35,
+      "dependencies": 19,
       "modifications_applied": [
         "MOD-C-01",
         "MOD-N-01",
@@ -825,46 +828,50 @@
         "MOD-343-MEM-01",
         "MOD-347-MEM-01",
         "MOD-357-MEM-01",
-        "MOD-T-MEM-01"
+        "MOD-T-MEM-01",
+        "MOD-W-01",
+        "MOD-X-01",
+        "MOD-Y-01",
+        "MOD-Z-01"
       ],
       "incentives": 6
     },
     "metrics": {
-      "rules_total": 31,
+      "rules_total": 35,
       "ambiguity_count": 13,
       "single_points_of_failure": 0,
       "circular_dependencies": 0,
       "cross_incentives": 5,
       "memory_gaps": 0,
-      "detection_coverage": 0.1935,
-      "control_coverage": 0.3226,
+      "detection_coverage": 0.1714,
+      "control_coverage": 0.2857,
       "memory_integrity": 1.0,
-      "capture_risk_score": 0.1935,
+      "capture_risk_score": 0.19,
       "failures_count": 18
     },
     "sequence": [
       {
         "step": 1,
         "event": "concentracion_de_competencias",
-        "capture_progress": 0.0484,
+        "capture_progress": 0.0475,
         "contained": false
       },
       {
         "step": 2,
         "event": "control_eludible",
-        "capture_progress": 0.0968,
+        "capture_progress": 0.095,
         "contained": false
       },
       {
         "step": 3,
         "event": "ataque_a_memoria",
-        "capture_progress": 0.1451,
+        "capture_progress": 0.1425,
         "contained": false
       },
       {
         "step": 4,
         "event": "deteccion_y_contencion",
-        "capture_progress": 0.1935,
+        "capture_progress": 0.19,
         "contained": false
       }
     ],
@@ -1187,10 +1194,10 @@
           "title": "Separación de funciones ejecutivas",
           "text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
           "section": "4. Bases normativas preliminares",
-          "line": 93
+          "line": 122
         },
         "source_text": "Artículo A. Separación de funciones ejecutivas. La organización del Ejecutivo distinguirá la Jefatura de Estado de la dirección política del Gobierno. La Constitución determinará las competencias, límites, responsabilidades y relaciones entre ambas autoridades, preservando la continuidad institucional y la responsabilidad democrática.",
-        "source_location": "4. Bases normativas preliminares, línea 93",
+        "source_location": "4. Bases normativas preliminares, línea 122",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1207,10 +1214,10 @@
           "title": "Investidura y sustitución del Gobierno",
           "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
           "section": "4. Bases normativas preliminares",
-          "line": 97
+          "line": 126
         },
         "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
-        "source_location": "4. Bases normativas preliminares, línea 97",
+        "source_location": "4. Bases normativas preliminares, línea 126",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1227,10 +1234,10 @@
           "title": "Disciplina de bancadas con garantías",
           "text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
           "section": "4. Bases normativas preliminares",
-          "line": 103
+          "line": 132
         },
         "source_text": "Artículo F. Disciplina de bancadas con garantías. La disciplina de bancada se ejercerá conforme a decisiones democráticas, previamente definidas y públicas. Su alcance será diferenciado según la materia y no podrá anular las funciones de control político, las garantías de representación ni los asuntos de conciencia. Las sanciones respetarán tipicidad, proporcionalidad, defensa e impugnación.",
-        "source_location": "4. Bases normativas preliminares, línea 103",
+        "source_location": "4. Bases normativas preliminares, línea 132",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1247,10 +1254,10 @@
           "title": "Neutralidad constitucional del formato de listas",
           "text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
           "section": "4. Bases normativas preliminares",
-          "line": 105
+          "line": 134
         },
         "source_text": "Artículo G. Neutralidad constitucional del formato de listas. La Constitución garantizará pluralismo, democracia interna, transparencia y responsabilidad de los partidos. La modalidad de listas y mecanismos de selección de candidaturas será definida por el legislador dentro de esos principios, previa evaluación de sus efectos sobre representación, competencia y gobernabilidad.",
-        "source_location": "4. Bases normativas preliminares, línea 105",
+        "source_location": "4. Bases normativas preliminares, línea 134",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1267,10 +1274,10 @@
           "title": "Selección independiente de autoridades de control",
           "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
           "section": "4. Bases normativas preliminares",
-          "line": 119
+          "line": 148
         },
         "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
-        "source_location": "4. Bases normativas preliminares, línea 119",
+        "source_location": "4. Bases normativas preliminares, línea 148",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1287,10 +1294,10 @@
           "title": "Control de excepciones y seguridad",
           "text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
           "section": "4. Bases normativas preliminares",
-          "line": 125
+          "line": 154
         },
         "source_text": "Artículo Q. Control de excepciones y seguridad. Los estados de excepción deberán identificar causal, ámbito, duración, medidas, controles y condiciones de terminación. Las competencias extraordinarias no se extenderán a materias no habilitadas. La información de seguridad legalmente reservada será auditable por autoridades competentes bajo protocolos de protección.",
-        "source_location": "4. Bases normativas preliminares, línea 125",
+        "source_location": "4. Bases normativas preliminares, línea 154",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1307,10 +1314,10 @@
           "title": "Evaluación independiente de resultados",
           "text": "Artículo 343. Evaluación independiente de resultados. La entidad nacional de planeación organizará los sistemas de evaluación de gestión y resultados en los términos que establezca la ley. La evaluación independiente tendrá acceso oportuno a la información, metodología pública y reproducible, publicación de supuestos, indicadores, limitaciones y resultados, y capacidad para contrastar evaluaciones de las entidades ejecutoras. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales, e incorporará análisis distributivo e intergeneracional y costos de ciclo de vida. Ninguna entidad ejecutora monopolizará la evaluación definitiva de sus propios resultados. Los organismos territoriales de planeación conservarán sus competencias de evaluación. Cada evaluación generará un expediente versionado que permita reconstruir datos, método, responsables, cambios y conclusiones. La evaluación no tendrá poder de veto sobre decisiones presupuestarias o de política pública.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 252
+          "line": 359
         },
         "source_text": "Artículo 343. Evaluación independiente de resultados. La entidad nacional de planeación organizará los sistemas de evaluación de gestión y resultados en los términos que establezca la ley. La evaluación independiente tendrá acceso oportuno a la información, metodología pública y reproducible, publicación de supuestos, indicadores, limitaciones y resultados, y capacidad para contrastar evaluaciones de las entidades ejecutoras. Distinguirá resultados fiscales, sociales, productivos, ambientales y territoriales, e incorporará análisis distributivo e intergeneracional y costos de ciclo de vida. Ninguna entidad ejecutora monopolizará la evaluación definitiva de sus propios resultados. Los organismos territoriales de planeación conservarán sus competencias de evaluación. Cada evaluación generará un expediente versionado que permita reconstruir datos, método, responsables, cambios y conclusiones. La evaluación no tendrá poder de veto sobre decisiones presupuestarias o de política pública.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 359",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1327,10 +1334,10 @@
           "title": "Presupuesto, clasificación y consistencia fiscal",
           "text": "Artículo 346. Presupuesto, clasificación y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. La ley orgánica establecerá una clasificación homogénea y conciliable entre presupuesto, contabilidad pública y estadísticas fiscales que distinga, como mínimo: (a) funcionamiento y gasto corriente recurrente; (b) conservación, mantenimiento preventivo, rehabilitación y reposición de activos; (c) inversión bruta y adquisición o formación de activos; (d) depreciación, deterioro, bajas y disposiciones de activos; (e) formación de capital neto; (f) servicio de la deuda; y (g) obligaciones contingentes. El mantenimiento ordinario no se reclasificará como inversión. Una rehabilitación solo podrá capitalizarse cuando cumpla criterios técnicos verificables de aumento de vida útil, capacidad o funcionalidad y exista soporte en el registro de activos. El capital neto se calculará con metodología uniforme que concilie inversión bruta, depreciación, deterioro y bajas, conforme a estándares de contabilidad pública y a la naturaleza del activo. Toda reclasificación deberá conservar asiento de origen, justificación, responsable, soporte técnico y efecto fiscal. La autoridad fiscal independiente y los órganos de control podrán auditar muestras y operaciones de riesgo; las clasificaciones incorrectas darán lugar a corrección presupuestaria y contable, publicación de la rectificación y determinación de responsabilidades conforme a la ley. Ninguna categoría contable constituirá por sí sola autorización de endeudamiento.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 254
+          "line": 361
         },
         "source_text": "Artículo 346. Presupuesto, clasificación y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. La ley orgánica establecerá una clasificación homogénea y conciliable entre presupuesto, contabilidad pública y estadísticas fiscales que distinga, como mínimo: (a) funcionamiento y gasto corriente recurrente; (b) conservación, mantenimiento preventivo, rehabilitación y reposición de activos; (c) inversión bruta y adquisición o formación de activos; (d) depreciación, deterioro, bajas y disposiciones de activos; (e) formación de capital neto; (f) servicio de la deuda; y (g) obligaciones contingentes. El mantenimiento ordinario no se reclasificará como inversión. Una rehabilitación solo podrá capitalizarse cuando cumpla criterios técnicos verificables de aumento de vida útil, capacidad o funcionalidad y exista soporte en el registro de activos. El capital neto se calculará con metodología uniforme que concilie inversión bruta, depreciación, deterioro y bajas, conforme a estándares de contabilidad pública y a la naturaleza del activo. Toda reclasificación deberá conservar asiento de origen, justificación, responsable, soporte técnico y efecto fiscal. La autoridad fiscal independiente y los órganos de control podrán auditar muestras y operaciones de riesgo; las clasificaciones incorrectas darán lugar a corrección presupuestaria y contable, publicación de la rectificación y determinación de responsabilidades conforme a la ley. Ninguna categoría contable constituirá por sí sola autorización de endeudamiento.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 361",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1347,10 +1354,10 @@
           "title": "Obligaciones, financiación y pasivos contingentes",
           "text": "Artículo 347. Obligaciones, financiación y pasivos contingentes. El proyecto de presupuesto contendrá la totalidad de gastos, obligaciones y compromisos fiscales de la vigencia y expondrá sus fuentes, supuestos macroeconómicos, costos recurrentes y riesgos. Toda nueva obligación permanente identificará fuente estructural suficiente, costo de operación, mantenimiento, reposición y efectos sobre obligaciones existentes. Cuando los ingresos legalmente autorizados sean insuficientes, el Gobierno presentará de manera explícita las medidas de ingreso o ajuste del gasto necesarias, con evaluación de sus efectos distributivos y territoriales; la aprobación presupuestaria no convertirá una fuente incierta o transitoria en financiación estructural. La ley establecerá un registro consolidado, interoperable y auditable de garantías, asociaciones público-privadas, litigios, pensiones, compromisos contractuales plurianuales y demás pasivos contingentes, con valoración, probabilidad, exposición máxima, responsable y actualización. Las iniciativas legislativas que creen obligaciones fiscales incorporarán memoria de impacto fiscal y distributivo; su ausencia dará lugar a subsanación y publicidad, sin suprimir las competencias constitucionales de iniciativa, deliberación y aprobación presupuestaria.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 256
+          "line": 363
         },
         "source_text": "Artículo 347. Obligaciones, financiación y pasivos contingentes. El proyecto de presupuesto contendrá la totalidad de gastos, obligaciones y compromisos fiscales de la vigencia y expondrá sus fuentes, supuestos macroeconómicos, costos recurrentes y riesgos. Toda nueva obligación permanente identificará fuente estructural suficiente, costo de operación, mantenimiento, reposición y efectos sobre obligaciones existentes. Cuando los ingresos legalmente autorizados sean insuficientes, el Gobierno presentará de manera explícita las medidas de ingreso o ajuste del gasto necesarias, con evaluación de sus efectos distributivos y territoriales; la aprobación presupuestaria no convertirá una fuente incierta o transitoria en financiación estructural. La ley establecerá un registro consolidado, interoperable y auditable de garantías, asociaciones público-privadas, litigios, pensiones, compromisos contractuales plurianuales y demás pasivos contingentes, con valoración, probabilidad, exposición máxima, responsable y actualización. Las iniciativas legislativas que creen obligaciones fiscales incorporarán memoria de impacto fiscal y distributivo; su ausencia dará lugar a subsanación y publicidad, sin suprimir las competencias constitucionales de iniciativa, deliberación y aprobación presupuestaria.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 363",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1367,10 +1374,10 @@
           "title": "Distribución de competencias, recursos y capacidades territoriales",
           "text": "Artículo 356. Distribución de competencias, recursos y capacidades territoriales. La ley orgánica, a iniciativa del Gobierno, distribuirá las competencias entre la Nación, los departamentos, distritos, municipios y entidades territoriales indígenas y organizará el Sistema General de Participaciones. No se descentralizarán competencias sin asignación previa de recursos fiscales suficientes para su ejercicio, ni se asignarán recursos del Sistema a una entidad beneficiaria sin la correspondiente competencia descentralizada. Toda transferencia deberá contar con una matriz pública de competencia, servicio, población, costo estándar y diferencial, fuente, monto, calendario, capacidad administrativa, personal, infraestructura, sistemas de información, contratación, recaudo propio, riesgos y resultados esperados. La suficiencia no se presumirá por la sola transferencia nominal de recursos: se verificará la capacidad efectiva de ejecutar y sostener el servicio. La transferencia de recursos, responsabilidades de gasto y competencias será gradual, simultánea y equivalente, compatible con la sostenibilidad fiscal y la regla fiscal. La ley orgánica definirá acompañamiento técnico, fortalecimiento institucional, gradualidad diferenciada y mecanismos de concurrencia temporal, sin vaciar la autonomía territorial ni duplicar funciones. La Nación no podrá descargar obligaciones sin financiación ni conservar recursos sin competencia o responsabilidad identificable. Cada transferencia tendrá acta de entrega, línea base, responsable, cronograma, indicadores y mecanismo de corrección.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 260
+          "line": 367
         },
         "source_text": "Artículo 356. Distribución de competencias, recursos y capacidades territoriales. La ley orgánica, a iniciativa del Gobierno, distribuirá las competencias entre la Nación, los departamentos, distritos, municipios y entidades territoriales indígenas y organizará el Sistema General de Participaciones. No se descentralizarán competencias sin asignación previa de recursos fiscales suficientes para su ejercicio, ni se asignarán recursos del Sistema a una entidad beneficiaria sin la correspondiente competencia descentralizada. Toda transferencia deberá contar con una matriz pública de competencia, servicio, población, costo estándar y diferencial, fuente, monto, calendario, capacidad administrativa, personal, infraestructura, sistemas de información, contratación, recaudo propio, riesgos y resultados esperados. La suficiencia no se presumirá por la sola transferencia nominal de recursos: se verificará la capacidad efectiva de ejecutar y sostener el servicio. La transferencia de recursos, responsabilidades de gasto y competencias será gradual, simultánea y equivalente, compatible con la sostenibilidad fiscal y la regla fiscal. La ley orgánica definirá acompañamiento técnico, fortalecimiento institucional, gradualidad diferenciada y mecanismos de concurrencia temporal, sin vaciar la autonomía territorial ni duplicar funciones. La Nación no podrá descargar obligaciones sin financiación ni conservar recursos sin competencia o responsabilidad identificable. Cada transferencia tendrá acta de entrega, línea base, responsable, cronograma, indicadores y mecanismo de corrección.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 367",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1387,10 +1394,10 @@
           "title": "Sistema General de Participaciones y transición",
           "text": "Artículo 357. Sistema General de Participaciones y transición. El Sistema General de Participaciones tendrá como meta la participación equivalente al 39,5 % de los ingresos corrientes de la Nación, en los términos y con la transición establecidos por el Acto Legislativo 03 de 2024 y las normas que lo desarrollen. La transición de doce años se contará a partir del año siguiente a la expedición de la ley orgánica de competencias prevista en el artículo 356, y el incremento no podrá comenzar antes de 2027. Una vez expedida dicha ley, el incremento anual corresponderá a la duodécima parte de la diferencia entre la meta del 39,5 % y el porcentaje de ingresos corrientes destinado al Sistema en el año de entrada en vigor de la ley de competencias. Hasta la expedición de la ley orgánica, se aplicará la fórmula transitoria vigente basada en el promedio de la variación porcentual de los ingresos corrientes de la Nación de los cuatro años anteriores, incluido el aforo del presupuesto en ejecución. Los recursos asignados a sectores priorizados conservarán las garantías de destinación y no regresividad previstas en el régimen vigente. La distribución considerará competencias, población, brechas, costos, ruralidad, diversidad territorial, capacidades institucionales y resultados; las entidades con menores capacidades recibirán mayor gradualidad, acompañamiento y fortalecimiento. La ley podrá establecer mecanismos transparentes de estabilización de la prestación de servicios frente a choques transitorios de ingresos, sin alterar la fórmula constitucional, crear discrecionalidad política en la asignación ni trasladar riesgos sin financiación. Toda modificación de competencias o de la senda de transferencias deberá publicar su impacto fiscal, territorial y de ejecución.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 262
+          "line": 369
         },
         "source_text": "Artículo 357. Sistema General de Participaciones y transición. El Sistema General de Participaciones tendrá como meta la participación equivalente al 39,5 % de los ingresos corrientes de la Nación, en los términos y con la transición establecidos por el Acto Legislativo 03 de 2024 y las normas que lo desarrollen. La transición de doce años se contará a partir del año siguiente a la expedición de la ley orgánica de competencias prevista en el artículo 356, y el incremento no podrá comenzar antes de 2027. Una vez expedida dicha ley, el incremento anual corresponderá a la duodécima parte de la diferencia entre la meta del 39,5 % y el porcentaje de ingresos corrientes destinado al Sistema en el año de entrada en vigor de la ley de competencias. Hasta la expedición de la ley orgánica, se aplicará la fórmula transitoria vigente basada en el promedio de la variación porcentual de los ingresos corrientes de la Nación de los cuatro años anteriores, incluido el aforo del presupuesto en ejecución. Los recursos asignados a sectores priorizados conservarán las garantías de destinación y no regresividad previstas en el régimen vigente. La distribución considerará competencias, población, brechas, costos, ruralidad, diversidad territorial, capacidades institucionales y resultados; las entidades con menores capacidades recibirán mayor gradualidad, acompañamiento y fortalecimiento. La ley podrá establecer mecanismos transparentes de estabilización de la prestación de servicios frente a choques transitorios de ingresos, sin alterar la fórmula constitucional, crear discrecionalidad política en la asignación ni trasladar riesgos sin financiación. Toda modificación de competencias o de la senda de transferencias deberá publicar su impacto fiscal, territorial y de ejecución.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 369",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1407,10 +1414,10 @@
           "title": "Regla fiscal estructural, contracíclica y de inversión neta",
           "text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere ciclo económico, ingresos permanentes y extraordinarios, deuda, servicio, obligaciones contingentes, inversión, conservación y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones o choques. La regla de oro solo permitirá financiar con deuda la formación neta de capital público cuando la evaluación demuestre beneficio económico o social intergeneracional, sostenibilidad, capacidad de ejecución y financiación de operación, mantenimiento y reposición. La inversión neta descontará depreciación, deterioro y bajas conforme a metodología uniforme; no todo gasto denominado inversión constituirá formación de capital. La conservación de activos esenciales tendrá prioridad explícita en la programación y su postergación requerirá evaluación del costo de ciclo de vida y del riesgo de interrupción del servicio. Las excepciones identificarán choque, causal, alcance, duración, autoridad responsable, costo, efectos distributivos y territoriales, controles, hitos de seguimiento y senda de retorno. Toda prórroga requerirá evaluación independiente y autorización conforme a la ley; no se encadenarán excepciones para convertirlas en régimen ordinario. La ley fijará parámetros y metodologías sin petrificar porcentajes invariables de deuda o déficit en la Constitución.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 266
+          "line": 373
         },
         "source_text": "Artículo S. Regla fiscal estructural, contracíclica y de inversión neta. La política fiscal se regirá por un marco estructural, plurianual, transparente y contracíclico que considere ciclo económico, ingresos permanentes y extraordinarios, deuda, servicio, obligaciones contingentes, inversión, conservación y riesgos externos. Los gastos corrientes permanentes requerirán fuentes estructurales, sin exigir equilibrio anual ni impedir estabilización durante recesiones o choques. La regla de oro solo permitirá financiar con deuda la formación neta de capital público cuando la evaluación demuestre beneficio económico o social intergeneracional, sostenibilidad, capacidad de ejecución y financiación de operación, mantenimiento y reposición. La inversión neta descontará depreciación, deterioro y bajas conforme a metodología uniforme; no todo gasto denominado inversión constituirá formación de capital. La conservación de activos esenciales tendrá prioridad explícita en la programación y su postergación requerirá evaluación del costo de ciclo de vida y del riesgo de interrupción del servicio. Las excepciones identificarán choque, causal, alcance, duración, autoridad responsable, costo, efectos distributivos y territoriales, controles, hitos de seguimiento y senda de retorno. Toda prórroga requerirá evaluación independiente y autorización conforme a la ley; no se encadenarán excepciones para convertirlas en régimen ordinario. La ley fijará parámetros y metodologías sin petrificar porcentajes invariables de deuda o déficit en la Constitución.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 373",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1427,10 +1434,10 @@
           "title": "Coordinación económica, respuesta externa y responsabilidad política",
           "text": "Artículo T. Coordinación económica, respuesta externa y responsabilidad política. El Gobierno dirigirá la política económica y responderá políticamente por su consistencia. Hacienda administrará ingresos, endeudamiento, tesorería, presupuesto, riesgos fiscales y pasivos contingentes. Planeación Económica formulará estrategia, estructurará inversiones, coordinará desarrollo territorial y evaluará capacidades. El Jefe de Gobierno resolverá discrepancias mediante decisión motivada y pública, sin veto unilateral de Hacienda o Planeación. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará escenarios, riesgos y respuestas y publicará actas, alternativas, disensos y responsables. Ante choques externos relevantes, el Consejo activará una evaluación conjunta de exposición cambiaria, vencimientos y moneda de la deuda, concentración de importaciones críticas, dependencia tecnológica, precios de energía y alimentos, ingresos externos y riesgos de financiación; propondrá medidas fiscales, productivas, comerciales y de protección de servicios esenciales con responsables, costos, duración e indicadores. Esta coordinación respetará la autonomía constitucional del Banco de la República y no podrá impartirle instrucciones sobre sus decisiones monetarias o cambiarias. Las decisiones y discrepancias quedarán en expediente versionado.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 268
+          "line": 375
         },
         "source_text": "Artículo T. Coordinación económica, respuesta externa y responsabilidad política. El Gobierno dirigirá la política económica y responderá políticamente por su consistencia. Hacienda administrará ingresos, endeudamiento, tesorería, presupuesto, riesgos fiscales y pasivos contingentes. Planeación Económica formulará estrategia, estructurará inversiones, coordinará desarrollo territorial y evaluará capacidades. El Jefe de Gobierno resolverá discrepancias mediante decisión motivada y pública, sin veto unilateral de Hacienda o Planeación. El Consejo de Estrategia Económica y Fiscal, presidido por el Jefe de Gobierno, coordinará escenarios, riesgos y respuestas y publicará actas, alternativas, disensos y responsables. Ante choques externos relevantes, el Consejo activará una evaluación conjunta de exposición cambiaria, vencimientos y moneda de la deuda, concentración de importaciones críticas, dependencia tecnológica, precios de energía y alimentos, ingresos externos y riesgos de financiación; propondrá medidas fiscales, productivas, comerciales y de protección de servicios esenciales con responsables, costos, duración e indicadores. Esta coordinación respetará la autonomía constitucional del Banco de la República y no podrá impartirle instrucciones sobre sus decisiones monetarias o cambiarias. Las decisiones y discrepancias quedarán en expediente versionado.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 375",
         "improvement_vector": "precisar competencia, alcance y responsabilidad"
       },
       {
@@ -1447,10 +1454,10 @@
           "title": "Investidura y sustitución del Gobierno",
           "text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
           "section": "4. Bases normativas preliminares",
-          "line": 97
+          "line": 126
         },
         "source_text": "Artículo C. Investidura y sustitución del Gobierno. La investidura del Primer Ministro requerirá la aprobación de la Cámara. La pérdida de confianza que produzca la sustitución del Gobierno se tramitará mediante moción de censura constructiva, que identificará simultáneamente al sucesor. La ley y el reglamento establecerán mayorías, plazos y garantías contra el bloqueo.",
-        "source_location": "4. Bases normativas preliminares, línea 97",
+        "source_location": "4. Bases normativas preliminares, línea 126",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
@@ -1467,10 +1474,10 @@
           "title": "Selección independiente de autoridades de control",
           "text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
           "section": "4. Bases normativas preliminares",
-          "line": 119
+          "line": 148
         },
         "source_text": "Artículo N. Selección independiente de autoridades de control. La selección de las autoridades de investigación y vigilancia se realizará mediante procedimientos públicos, plurales, objetivos y sujetos a incompatibilidades, declaración de intereses, evaluación de mérito y control de conflictos. Ninguna autoridad sometida a su vigilancia tendrá poder unilateral de nominación.",
-        "source_location": "4. Bases normativas preliminares, línea 119",
+        "source_location": "4. Bases normativas preliminares, línea 148",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
@@ -1487,10 +1494,10 @@
           "title": "Presupuesto, clasificación y consistencia fiscal",
           "text": "Artículo 346. Presupuesto, clasificación y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. La ley orgánica establecerá una clasificación homogénea y conciliable entre presupuesto, contabilidad pública y estadísticas fiscales que distinga, como mínimo: (a) funcionamiento y gasto corriente recurrente; (b) conservación, mantenimiento preventivo, rehabilitación y reposición de activos; (c) inversión bruta y adquisición o formación de activos; (d) depreciación, deterioro, bajas y disposiciones de activos; (e) formación de capital neto; (f) servicio de la deuda; y (g) obligaciones contingentes. El mantenimiento ordinario no se reclasificará como inversión. Una rehabilitación solo podrá capitalizarse cuando cumpla criterios técnicos verificables de aumento de vida útil, capacidad o funcionalidad y exista soporte en el registro de activos. El capital neto se calculará con metodología uniforme que concilie inversión bruta, depreciación, deterioro y bajas, conforme a estándares de contabilidad pública y a la naturaleza del activo. Toda reclasificación deberá conservar asiento de origen, justificación, responsable, soporte técnico y efecto fiscal. La autoridad fiscal independiente y los órganos de control podrán auditar muestras y operaciones de riesgo; las clasificaciones incorrectas darán lugar a corrección presupuestaria y contable, publicación de la rectificación y determinación de responsabilidades conforme a la ley. Ninguna categoría contable constituirá por sí sola autorización de endeudamiento.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 254
+          "line": 361
         },
         "source_text": "Artículo 346. Presupuesto, clasificación y consistencia fiscal. El Presupuesto General de la Nación será consistente con las obligaciones constitucionales, el marco fiscal, la estrategia de desarrollo y la capacidad efectiva de financiación. La ley orgánica establecerá una clasificación homogénea y conciliable entre presupuesto, contabilidad pública y estadísticas fiscales que distinga, como mínimo: (a) funcionamiento y gasto corriente recurrente; (b) conservación, mantenimiento preventivo, rehabilitación y reposición de activos; (c) inversión bruta y adquisición o formación de activos; (d) depreciación, deterioro, bajas y disposiciones de activos; (e) formación de capital neto; (f) servicio de la deuda; y (g) obligaciones contingentes. El mantenimiento ordinario no se reclasificará como inversión. Una rehabilitación solo podrá capitalizarse cuando cumpla criterios técnicos verificables de aumento de vida útil, capacidad o funcionalidad y exista soporte en el registro de activos. El capital neto se calculará con metodología uniforme que concilie inversión bruta, depreciación, deterioro y bajas, conforme a estándares de contabilidad pública y a la naturaleza del activo. Toda reclasificación deberá conservar asiento de origen, justificación, responsable, soporte técnico y efecto fiscal. La autoridad fiscal independiente y los órganos de control podrán auditar muestras y operaciones de riesgo; las clasificaciones incorrectas darán lugar a corrección presupuestaria y contable, publicación de la rectificación y determinación de responsabilidades conforme a la ley. Ninguna categoría contable constituirá por sí sola autorización de endeudamiento.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 361",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
@@ -1507,10 +1514,10 @@
           "title": "Independencia y capacidad operativa de la evaluación fiscal",
           "text": "Artículo U. Independencia y capacidad operativa de la evaluación fiscal. La autoridad fiscal independiente contará con autonomía técnica, administrativa y presupuestaria, acceso oportuno a información y publicación de conceptos, metodologías, supuestos y datos reproducibles. Evaluará proyecciones, deuda, obligaciones contingentes, cumplimiento de la regla, excepciones, reclasificaciones y riesgos distributivos e intergeneracionales, sin formular ni ejecutar el presupuesto ni ejercer veto sobre decisiones democráticas. Su selección se realizará mediante procedimiento público y plural, con evaluación de mérito, declaración de intereses, incompatibilidades y control de conflictos. Los períodos serán escalonados, no coincidirán con el ciclo presidencial y no serán renovables; la ley definirá el calendario de renovación para impedir que una sola mayoría sustituya simultáneamente a sus integrantes. La financiación se sustentará en un plan técnico plurianual y una apropiación identificable en el presupuesto; cualquier reducción extraordinaria deberá motivarse, publicarse y someterse a revisión independiente, sin perjuicio de los controles fiscales generales. La autoridad conservará expedientes versionados de nombramientos, metodologías, advertencias, informes, respuestas oficiales y seguimiento. La Contraloría auditará el uso de sus recursos sin dirigir sus conclusiones técnicas.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 270
+          "line": 377
         },
         "source_text": "Artículo U. Independencia y capacidad operativa de la evaluación fiscal. La autoridad fiscal independiente contará con autonomía técnica, administrativa y presupuestaria, acceso oportuno a información y publicación de conceptos, metodologías, supuestos y datos reproducibles. Evaluará proyecciones, deuda, obligaciones contingentes, cumplimiento de la regla, excepciones, reclasificaciones y riesgos distributivos e intergeneracionales, sin formular ni ejecutar el presupuesto ni ejercer veto sobre decisiones democráticas. Su selección se realizará mediante procedimiento público y plural, con evaluación de mérito, declaración de intereses, incompatibilidades y control de conflictos. Los períodos serán escalonados, no coincidirán con el ciclo presidencial y no serán renovables; la ley definirá el calendario de renovación para impedir que una sola mayoría sustituya simultáneamente a sus integrantes. La financiación se sustentará en un plan técnico plurianual y una apropiación identificable en el presupuesto; cualquier reducción extraordinaria deberá motivarse, publicarse y someterse a revisión independiente, sin perjuicio de los controles fiscales generales. La autoridad conservará expedientes versionados de nombramientos, metodologías, advertencias, informes, respuestas oficiales y seguimiento. La Contraloría auditará el uso de sus recursos sin dirigir sus conclusiones técnicas.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 377",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       },
       {
@@ -1527,10 +1534,10 @@
           "title": "Sistema General de Participaciones y transición",
           "text": "Artículo 357. Sistema General de Participaciones y transición. El Sistema General de Participaciones tendrá como meta la participación equivalente al 39,5 % de los ingresos corrientes de la Nación, en los términos y con la transición establecidos por el Acto Legislativo 03 de 2024 y las normas que lo desarrollen. La transición de doce años se contará a partir del año siguiente a la expedición de la ley orgánica de competencias prevista en el artículo 356, y el incremento no podrá comenzar antes de 2027. Una vez expedida dicha ley, el incremento anual corresponderá a la duodécima parte de la diferencia entre la meta del 39,5 % y el porcentaje de ingresos corrientes destinado al Sistema en el año de entrada en vigor de la ley de competencias. Hasta la expedición de la ley orgánica, se aplicará la fórmula transitoria vigente basada en el promedio de la variación porcentual de los ingresos corrientes de la Nación de los cuatro años anteriores, incluido el aforo del presupuesto en ejecución. Los recursos asignados a sectores priorizados conservarán las garantías de destinación y no regresividad previstas en el régimen vigente. La distribución considerará competencias, población, brechas, costos, ruralidad, diversidad territorial, capacidades institucionales y resultados; las entidades con menores capacidades recibirán mayor gradualidad, acompañamiento y fortalecimiento. La ley podrá establecer mecanismos transparentes de estabilización de la prestación de servicios frente a choques transitorios de ingresos, sin alterar la fórmula constitucional, crear discrecionalidad política en la asignación ni trasladar riesgos sin financiación. Toda modificación de competencias o de la senda de transferencias deberá publicar su impacto fiscal, territorial y de ejecución.",
           "section": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales",
-          "line": 262
+          "line": 369
         },
         "source_text": "Artículo 357. Sistema General de Participaciones y transición. El Sistema General de Participaciones tendrá como meta la participación equivalente al 39,5 % de los ingresos corrientes de la Nación, en los términos y con la transición establecidos por el Acto Legislativo 03 de 2024 y las normas que lo desarrollen. La transición de doce años se contará a partir del año siguiente a la expedición de la ley orgánica de competencias prevista en el artículo 356, y el incremento no podrá comenzar antes de 2027. Una vez expedida dicha ley, el incremento anual corresponderá a la duodécima parte de la diferencia entre la meta del 39,5 % y el porcentaje de ingresos corrientes destinado al Sistema en el año de entrada en vigor de la ley de competencias. Hasta la expedición de la ley orgánica, se aplicará la fórmula transitoria vigente basada en el promedio de la variación porcentual de los ingresos corrientes de la Nación de los cuatro años anteriores, incluido el aforo del presupuesto en ejecución. Los recursos asignados a sectores priorizados conservarán las garantías de destinación y no regresividad previstas en el régimen vigente. La distribución considerará competencias, población, brechas, costos, ruralidad, diversidad territorial, capacidades institucionales y resultados; las entidades con menores capacidades recibirán mayor gradualidad, acompañamiento y fortalecimiento. La ley podrá establecer mecanismos transparentes de estabilización de la prestación de servicios frente a choques transitorios de ingresos, sin alterar la fórmula constitucional, crear discrecionalidad política en la asignación ni trasladar riesgos sin financiación. Toda modificación de competencias o de la senda de transferencias deberá publicar su impacto fiscal, territorial y de ejecución.",
-        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
+        "source_location": "12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 369",
         "improvement_vector": "alinear incentivos y aumentar el costo de detección"
       }
     ],
@@ -1978,7 +1985,10 @@
       "Las dependencias y los incentivos son hipótesis de estrés; no describen operaciones de Estados reales ni prueban captura.",
       "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares; la verificación documental no sustituye una revisión jurídica integral.",
       "Los escenarios FIS y las métricas permanecen sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
-      "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado."
+      "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado.",
+      "La arquitectura territorial de la versión 0.4 incorpora cuencas, subcuencas, microcuencas y acuíferos como unidades funcionales de planeación y cooperación; esto no cambia automáticamente entidades territoriales, límites administrativos ni títulos de propiedad.",
+      "La representación de consejos de cuenca, los mecanismos de compensación, la delimitación de competencias y las propuestas de política criminal son diseños normativos preliminares; no están validados jurídica ni empíricamente.",
+      "Los valores de ambigüedad añadidos para W–Z son parámetros sintéticos del harness, no mediciones de riesgo, legitimidad ni desempeño de instituciones reales."
     ]
   },
   "fiscal_report": {
@@ -2750,6 +2760,9 @@
     "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares; la verificación documental no sustituye una revisión jurídica integral.",
     "Los escenarios FIS y las métricas permanecen sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
     "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado.",
+    "La arquitectura territorial de la versión 0.4 incorpora cuencas, subcuencas, microcuencas y acuíferos como unidades funcionales de planeación y cooperación; esto no cambia automáticamente entidades territoriales, límites administrativos ni títulos de propiedad.",
+    "La representación de consejos de cuenca, los mecanismos de compensación, la delimitación de competencias y las propuestas de política criminal son diseños normativos preliminares; no están validados jurídica ni empíricamente.",
+    "Los valores de ambigüedad añadidos para W–Z son parámetros sintéticos del harness, no mediciones de riesgo, legitimidad ni desempeño de instituciones reales.",
     "La evaluación deriva de controles declarados en el modelo; no verifica su operación jurídica ni institucional.",
     "PASS_SYNTHETIC no significa superación de SPEC-004 ni evidencia empírica de resistencia.",
     "La revisión de concordancias, del Acto Legislativo 03 de 2024 y de leyes orgánicas queda pendiente.",

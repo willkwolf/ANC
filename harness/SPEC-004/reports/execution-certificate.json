@@ -5,11 +5,11 @@
   "input_documents": [
     {
       "path": "anc/inputs/propuesta-anc.md",
-      "sha256": "3dec6b6394426e6927d91cb3135138478b1210e3dbdaa93e89d9db64b20c91eb"
+      "sha256": "cd3abf7564fdf75c6492e06ef16ed4d13c9435dcd56edaac1348f742c5fd4043"
     },
     {
       "path": "harness/SPEC-003/reports/anc/security-report.json",
-      "sha256": "f2e77880b4d8e20e15661362035988ae9158e183b78b7c3c996ad6ee0409d42a"
+      "sha256": "836c4c4969b62b9be2ed43ddaac2879a6d67497231756a3150011b0b6f4ec7ea"
     },
     {
       "path": "harness/SPEC-003/reports/anc/fiscal-report.json",
@@ -17,7 +17,7 @@
     },
     {
       "path": "harness/SPEC-003/manifest.json",
-      "sha256": "9cb964ea7f85dc12c4fbffd4224736c99de9e15a20c503059f4923a01dc42b20"
+      "sha256": "fca3f71f21c44f69d29eeaba1a427294a04b9be0b34f69a742908b8ad2593000"
     },
     {
       "path": "harness/SPEC-003/reports/validation-latest.json",
@@ -29,7 +29,7 @@
     },
     {
       "path": "harness/SPEC-004/data/inputs/sources/source-register.json",
-      "sha256": "6fa80ddff20b69ea8e8ebc6dca373005656aef93792f53125812c9b1e226d8b8"
+      "sha256": "e6c19538897229edc827609bd3012729410ca590a2ef769c46e082da056b1600"
     },
     {
       "path": "specs/SPEC-004/specification.md",
@@ -44,7 +44,7 @@
     "synthetic": "SPEC-003 synthetic fixtures and SPEC-004 deterministic scenarios",
     "legal": "source register; specialized review pending"
   },
-  "execution_timestamp": "2026-12-22T23:25:46.301177+00:00",
+  "execution_timestamp": "2026-12-23T23:26:37.536945+00:00",
   "counters": {
     "cases_indexed": 13,
     "cases_prepared": 13,

@@ -217,6 +217,126 @@
       "limitations": [
         "La muestra de 500 contratos no es aleatoria y no permite inferencia nacional."
       ]
+    },
+    {
+      "id": "LEG-LOOT-1454-2011",
+      "evidence_class": "LEG",
+      "title": "Ley 1454 de 2011 — Ley Orgánica de Ordenamiento Territorial",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43210",
+      "verification_status": "official_text_located_relevant_principles_reviewed_concordance_pending",
+      "observed": "Se verificaron los principios de autonomía, descentralización, integración y regionalización, incluida la consideración de ecosistemas y relaciones geográficas y funcionales.",
+      "limitations": [
+        "La revisión de disposiciones relevantes no sustituye un concepto jurídico sobre el diseño institucional propuesto, las competencias específicas ni la jurisprudencia aplicable."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-DEC-1640-2012",
+      "evidence_class": "LEG",
+      "title": "Decreto 1640 de 2012 — planificación, ordenación y manejo de cuencas hidrográficas y acuíferos",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49987",
+      "verification_status": "official_text_located_relevant_provisions_reviewed_concordance_pending",
+      "observed": "Se revisaron las instancias de coordinación de macrocuencas y subzonas, comisiones conjuntas, consejos de cuenca, mesas de trabajo y evaluaciones regionales del agua.",
+      "limitations": [
+        "Debe verificarse la compilación y vigencia de estas disposiciones en el Decreto 1076 de 2015 y su concordancia con las normas posteriores y el régimen territorial."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-LEY-99-1993",
+      "evidence_class": "LEG",
+      "title": "Ley 99 de 1993 — Sistema Nacional Ambiental y funciones de las CAR",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=297",
+      "verification_status": "official_text_located_relevant_functions_reviewed_concordance_pending",
+      "observed": "Se revisó el artículo 31 en cuanto a funciones de las corporaciones autónomas regionales, autoridad ambiental en su jurisdicción y promoción de participación comunitaria.",
+      "limitations": [
+        "Debe revisarse el texto consolidado, sus modificaciones y la distribución vigente de competencias del SINA."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-T622-2016",
+      "evidence_class": "LEG",
+      "title": "Corte Constitucional, Sentencia T-622 de 2016 — río Atrato y derechos bioculturales",
+      "url": "https://www.corteconstitucional.gov.co/Relatoria/2016/T-622-16.htm",
+      "verification_status": "official_judgment_reviewed_relevant_orders_concordance_pending",
+      "observed": "Se revisaron el reconocimiento del río Atrato, su cuenca y afluentes como sujeto de derechos y la representación compartida mediante guardianes del Gobierno y comunidades étnicas.",
+      "limitations": [
+        "El precedente no establece automáticamente una autoridad idéntica para todas las cuencas; deben examinarse sus órdenes, contexto, alcance y jurisprudencia posterior."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-SU047-2026",
+      "evidence_class": "LEG",
+      "title": "Corte Constitucional, Sentencia SU-047 de 2026 — autonomía territorial",
+      "url": "https://www.corteconstitucional.gov.co/relatoria/2026/su047-26.htm",
+      "verification_status": "official_judgment_reviewed_relevant_paragraphs_concordance_pending",
+      "observed": "Se revisaron los apartados sobre autogobierno, contenido mínimo de la autonomía territorial, relación entre descentralización y autonomía y límites derivados del Estado unitario.",
+      "limitations": [
+        "La decisión aborda un contexto tributario específico; su aplicación a la gobernanza de cuencas exige análisis completo de la ratio decidendi y jurisprudencia relacionada."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-LEY-2111-2021",
+      "evidence_class": "LEG",
+      "title": "Ley 2111 de 2021 — delitos contra los recursos naturales y el medio ambiente",
+      "url": "https://normograma.dian.gov.co/dian/compilacion/docs/ley_2111_2021.htm",
+      "verification_status": "consolidated_text_reviewed_relevant_article_333_concordance_pending",
+      "observed": "Se revisó la definición legal de daños en los recursos naturales y ecocidio del artículo 333 y el rango penal allí previsto.",
+      "limitations": [
+        "La verificación del texto no constituye evaluación integral de política criminal, proporcionalidad, reformas posteriores ni aplicación jurisprudencial."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-C367-2022",
+      "evidence_class": "LEG",
+      "title": "Corte Constitucional, Sentencia C-367 de 2022 — delitos ambientales y taxatividad",
+      "url": "https://www.corteconstitucional.gov.co/Relatoria/2022/C-367-22.htm",
+      "verification_status": "official_judgment_reviewed_relevant_holding_concordance_pending",
+      "observed": "Se revisó el condicionamiento sobre normas administrativas que complementan tipos penales ambientales: competencia regulatoria, anterioridad, precisión, generalidad y publicidad.",
+      "limitations": [
+        "La sentencia examinó los cargos analizados y no resuelve por sí sola la proporcionalidad de una nueva política criminal ambiental."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-C294-2021",
+      "evidence_class": "LEG",
+      "title": "Corte Constitucional, Sentencia C-294 de 2021 — prohibición de prisión perpetua",
+      "url": "https://www.corteconstitucional.gov.co/Relatoria/2021/C-294-21.htm",
+      "verification_status": "official_judgment_reviewed_relevant_holding_concordance_pending",
+      "observed": "Se verificó la inexequibilidad del Acto Legislativo 01 de 2020 que había suprimido la prohibición de prisión perpetua del artículo 34.",
+      "limitations": [
+        "La referencia se incorpora para evitar que la categoría de máxima gravedad se formule como prisión perpetua; la política criminal propuesta requiere revisión especializada."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-API-1977",
+      "evidence_class": "LEG",
+      "title": "Protocolo adicional I a los Convenios de Ginebra — artículos 35 y 55",
+      "url": "https://ihl-databases.icrc.org/en/ihl-treaties/api-1977/article-35",
+      "verification_status": "treaty_text_reviewed_article_35_and_55_concordance_pending",
+      "observed": "Se revisaron las restricciones sobre métodos o medios de guerra que puedan causar daño ambiental extenso, duradero y grave; artículo 55 trata la protección del medio ambiente natural durante la guerra.",
+      "limitations": [
+        "La aplicabilidad depende del ámbito material y temporal del Protocolo y del tipo de conflicto; no debe extrapolarse automáticamente a daños ambientales en tiempo de paz."
+      ],
+      "legal_review_required": true
+    },
+    {
+      "id": "LEG-ROME-STATUTE-1998",
+      "evidence_class": "LEG",
+      "title": "Estatuto de Roma — artículo 8(2)(b)(iv)",
+      "url": "https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-8",
+      "verification_status": "treaty_text_reviewed_specific_environmental_war_crime_elements_pending_full_review",
+      "observed": "Se revisaron los elementos específicos de la tipificación como crimen de guerra de ataques que causen daños ambientales extensos, duraderos y graves claramente excesivos en relación con la ventaja militar concreta y directa prevista.",
+      "limitations": [
+        "La norma se refiere a ataques en el contexto de conflicto armado internacional y no convierte todo ecocidio o daño ambiental grave en crimen de guerra."
+      ],
+      "legal_review_required": true
     }
   ],
   "research_notes": [

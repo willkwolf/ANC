@@ -2,7 +2,7 @@
 
 - Estado: `PARTIAL`.
 - Versión del harness: `0.2.0`.
-- Fecha de ejecución: `2026-12-22T23:25:46.301177+00:00`.
+- Fecha de ejecución: `2026-12-23T23:26:37.536945+00:00`.
 
 > La ejecución sintética no certifica una arquitectura constitucional ni sustituye evidencia empírica, histórica o jurídica.
 
@@ -90,6 +90,16 @@
 | DOC-OWID-VDEM | source_located_csv_access_blocked | La descarga CSV directa devolvió 403; no se eludió el control de acceso.; OWID documenta imputaciones y agregaciones; no equivale a datos crudos de V-Dem. |
 | DOC-WB-API | documentation_reviewed | La disponibilidad y las definiciones de los indicadores dependen del Banco Mundial y de sus fuentes. |
 | DOC-SECOP-META | metadata_reviewed_aggregate_only | La muestra de 500 contratos no es aleatoria y no permite inferencia nacional. |
+| LEG-LOOT-1454-2011 | official_text_located_relevant_principles_reviewed_concordance_pending | La revisión de disposiciones relevantes no sustituye un concepto jurídico sobre el diseño institucional propuesto, las competencias específicas ni la jurisprudencia aplicable. |
+| LEG-DEC-1640-2012 | official_text_located_relevant_provisions_reviewed_concordance_pending | Debe verificarse la compilación y vigencia de estas disposiciones en el Decreto 1076 de 2015 y su concordancia con las normas posteriores y el régimen territorial. |
+| LEG-LEY-99-1993 | official_text_located_relevant_functions_reviewed_concordance_pending | Debe revisarse el texto consolidado, sus modificaciones y la distribución vigente de competencias del SINA. |
+| LEG-T622-2016 | official_judgment_reviewed_relevant_orders_concordance_pending | El precedente no establece automáticamente una autoridad idéntica para todas las cuencas; deben examinarse sus órdenes, contexto, alcance y jurisprudencia posterior. |
+| LEG-SU047-2026 | official_judgment_reviewed_relevant_paragraphs_concordance_pending | La decisión aborda un contexto tributario específico; su aplicación a la gobernanza de cuencas exige análisis completo de la ratio decidendi y jurisprudencia relacionada. |
+| LEG-LEY-2111-2021 | consolidated_text_reviewed_relevant_article_333_concordance_pending | La verificación del texto no constituye evaluación integral de política criminal, proporcionalidad, reformas posteriores ni aplicación jurisprudencial. |
+| LEG-C367-2022 | official_judgment_reviewed_relevant_holding_concordance_pending | La sentencia examinó los cargos analizados y no resuelve por sí sola la proporcionalidad de una nueva política criminal ambiental. |
+| LEG-C294-2021 | official_judgment_reviewed_relevant_holding_concordance_pending | La referencia se incorpora para evitar que la categoría de máxima gravedad se formule como prisión perpetua; la política criminal propuesta requiere revisión especializada. |
+| LEG-API-1977 | treaty_text_reviewed_article_35_and_55_concordance_pending | La aplicabilidad depende del ámbito material y temporal del Protocolo y del tipo de conflicto; no debe extrapolarse automáticamente a daños ambientales en tiempo de paz. |
+| LEG-ROME-STATUTE-1998 | treaty_text_reviewed_specific_environmental_war_crime_elements_pending_full_review | La norma se refiere a ataques en el contexto de conflicto armado internacional y no convierte todo ecocidio o daño ambiental grave en crimen de guerra. |
 
 ## 6. Análisis de recuperación
 
