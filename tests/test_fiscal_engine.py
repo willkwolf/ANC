@@ -52,8 +52,36 @@ class FiscalEngineTests(unittest.TestCase):
         self.assertEqual("0.4", self.model["version"])
         self.assertEqual("ANC-ARQ-004", self.model["integrated_addendum"]["id"])
         self.assertIn("territorial_commons_architecture", self.model)
-        self.assertEqual("0.4", self.model["territorial_commons_architecture"]["version"])
-        self.assertEqual("W", next(rule["id"] for rule in self.model["rules"] if rule["id"] == "W"))
+        territorial = self.model["territorial_commons_architecture"]
+        self.assertEqual("0.4", territorial["version"])
+        self.assertIn("cuenca", territorial["approach"])
+        source_register = json.loads(
+            (ROOT / "harness" / "SPEC-004" / "data" / "inputs" / "sources" / "source-register.json").read_text(encoding="utf-8")
+        )
+        registered_ids = {source["id"] for source in source_register["sources"]}
+        self.assertTrue(set(territorial["legal_sources"]) <= registered_ids)
+
+        graph = {}
+        nodes = set()
+        for edge in self.model["dependencies"]:
+            graph.setdefault(edge["from"], []).append(edge["to"])
+            graph.setdefault(edge["to"], [])
+            nodes.update([edge["from"], edge["to"]])
+        indegree = {node: 0 for node in nodes}
+        for source, targets in graph.items():
+            for target in targets:
+                indegree[target] += 1
+        ready = [node for node, degree in indegree.items() if degree == 0]
+        visited = 0
+        while ready:
+            node = ready.pop()
+            visited += 1
+            for target in graph.get(node, []):
+                indegree[target] -= 1
+                if indegree[target] == 0:
+                    ready.append(target)
+        self.assertEqual(len(nodes), visited, "La arquitectura de dependencias no debe introducir ciclos.")
+
         manifest = json.loads((ROOT / "harness" / "SPEC-003" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual("0.7.0", manifest["version"])
         self.assertEqual("0.4", manifest["anc"]["proposal_version"])
