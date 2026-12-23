@@ -14,7 +14,7 @@
 - El loader exige el bloque JSON embebido y rechaza modelos laterales para evitar divergencia entre fuentes.
 - Los valores numéricos del modelo embebido son supuestos sintéticos; no son mediciones ni conclusiones jurídicas del anteproyecto.
 - Cada regla puede incluir `narrative` con la interpretación natural del problema, el mecanismo, los efectos y la corrección para ingeniería constitucional.
-- El loader extrae los bloques `Artículo A–R`, artículos numerados y `Artículo S–V` del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
+- El loader extrae los bloques `Artículo A–Z` y los artículos numerados del Markdown y conserva su texto exacto, sección y línea para reconstruir cada hallazgo hasta la fuente del input.
 
 ## Versionado del input único
 
