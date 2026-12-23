@@ -29,10 +29,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── anc/
 │   ├── README.md
 │   └── inputs/
-│       ├── propuesta-anc.md
-│       ├── propuesta-anc.model.json
-│       ├── propuesta-anc-v0.1.md
-│       └── propuesta-anc-v0.1.model.json
+│       └── propuesta-anc.md
 ├── harness/
 │   ├── SPEC-003/
 │   │   ├── README.md
