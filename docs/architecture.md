@@ -146,7 +146,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
-- La integración ANC-ARQ-004 está en v0.2; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
+- La propuesta canónica está en v0.4 e integra ANC-ARQ-004 0.4 y el bloque de pluralismo territorial y comunes hidrográficos. SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
 
