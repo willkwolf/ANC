@@ -54,7 +54,8 @@ class FiscalEngineTests(unittest.TestCase):
         self.assertIn("territorial_commons_architecture", self.model)
         territorial = self.model["territorial_commons_architecture"]
         self.assertEqual("0.4", territorial["version"])
-        self.assertIn("cuenca", territorial["approach"])
+        expected_units = {"macrocuenca", "cuenca", "subcuenca", "microcuenca", "acuifero"}
+        self.assertTrue(expected_units <= set(territorial["functional_units"]))
         source_register = json.loads(
             (ROOT / "harness" / "SPEC-004" / "data" / "inputs" / "sources" / "source-register.json").read_text(encoding="utf-8")
         )
