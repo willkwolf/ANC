@@ -13,6 +13,7 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 - [ANC — Input, Process y Outcome](anc/README.md): input único v0.3 con articulado y modelo JSON embebido; integración ANC-ARQ-004 y evaluación de seguridad soberana y fiscal sintética.
 - [Harness SPEC-003](harness/SPEC-003/README.md): manifiesto, casos, scripts y reportes.
 - [Harness SPEC-004](harness/SPEC-004/README.md): datasets EMP, fuentes DOC/LEG, motor FIS/REC y certificado.
+- [Documento de debate ANC v0.3](harness/SPEC-003/reports/debate-brief.md): síntesis `PARTIAL` de escenarios, lentes de decisión, valores en juego y preguntas para mesas especializadas.
 - [Requisitos](requirements/README.md): correcciones versionadas del SPEC-002.
 - [Skills](skills/README.md): catálogo de acciones para agentes.
 

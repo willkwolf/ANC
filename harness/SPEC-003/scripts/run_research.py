@@ -26,6 +26,7 @@ def main():
         SPEC004_SCRIPT,
         SCRIPT_DIR / "build_synthetic_report.py",
         SCRIPT_DIR / "build_report.py",
+        SCRIPT_DIR / "build_debate_brief.py",
     ]
     for script in steps:
         if not script.is_file():

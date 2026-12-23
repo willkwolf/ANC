@@ -63,6 +63,7 @@ python3 -B harness/SPEC-003/scripts/build_report.py
 python3 -B harness/SPEC-003/scripts/run_anc.py
 python3 -B harness/SPEC-003/scripts/run_synthetic.py
 python3 -B harness/SPEC-003/scripts/run_research.py
+python3 -B harness/SPEC-003/scripts/build_debate_brief.py
 python3 -B harness/SPEC-004/scripts/run_spec004.py
 python3 -B -m unittest discover -s tests -v
 ```

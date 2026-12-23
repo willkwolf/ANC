@@ -10,7 +10,8 @@ Harness versión `0.7.0`, en fase de diseño.
 - Hay datasets sintéticos y 12 modelos de juego sintéticos disponibles.
 - La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee la propuesta canónica v0.3 y su modelo JSON embebido, integra ANC-ARQ-004 y genera `reports/anc/security-report.*` y `reports/anc/fiscal-report.*` con cinco criterios y ocho escenarios FIS sintéticos.
 - `run_case.py` solo valida y prepara el caso; no contiene un motor empírico de simulación constitucional.
-- `run_research.py` orquesta SPEC-003, SPEC-004 y la regeneración de informes consolidados.
+- `run_research.py` orquesta SPEC-003, SPEC-004 y la regeneración de informes consolidados, incluido `reports/debate-brief.md`.
+- `build_debate_brief.py` genera un documento de debate `PARTIAL` con evidencia sintética etiquetada, lentes de decisión, valores en juego y preguntas para mesas especializadas; no cierra gaps jurídicos, empíricos u operativos.
 
 ## Estructura
 
