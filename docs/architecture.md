@@ -29,10 +29,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── anc/
 │   ├── README.md
 │   └── inputs/
-│       ├── propuesta-anc.md
-│       ├── propuesta-anc.model.json
-│       ├── propuesta-anc-v0.1.md
-│       └── propuesta-anc-v0.1.model.json
+│       └── propuesta-anc.md
 ├── harness/
 │   ├── SPEC-003/
 │   │   ├── README.md
@@ -88,6 +85,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003 y SPEC-004.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
+- Los runners integrales detienen la secuencia en el primer fallo, registran la etapa fallida y no generan reportes posteriores a partir de artefactos potencialmente obsoletos.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
 - `tests/`: protege la estructura y las reglas críticas.
 
@@ -146,7 +144,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
-- La integración ANC-ARQ-004 está en v0.2; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
+- La propuesta canónica está en v0.4 e integra ANC-ARQ-004 0.4 y el bloque de pluralismo territorial y comunes hidrográficos. SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
 

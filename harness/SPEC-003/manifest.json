@@ -251,7 +251,7 @@
     "input": "anc/inputs/propuesta-anc.md",
     "model_source": "embedded_json",
     "single_input": true,
-    "proposal_version": "0.3",
+    "proposal_version": "0.4",
     "integrated_addendum": "ANC-ARQ-004",
     "script": "scripts/run_anc.py",
     "report": "reports/anc/security-report.md",

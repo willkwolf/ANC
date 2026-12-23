@@ -4,9 +4,9 @@ COLOMBIA
 
 Anteproyecto de diseño institucional y bases normativas para deliberación pública
 
-ARQUITECTURA · BORRADOR 0.3 — Correcciones SPEC-004
+ARQUITECTURA · BORRADOR 0.4 — Pluralismo territorial y comunes hidrográficos
 
-Versión de trabajo · 0.3; integra ANC-ARQ-004 0.4 y las correcciones normativas derivadas del test harness SPEC-004. La versión anterior permanece en el historial Git.
+Versión de trabajo · 0.4; conserva ANC-ARQ-004 0.4 y las correcciones SPEC-004, y revisa los compromisos entre unidad estatal, autonomía territorial, pluralismo, justicia histórica y protección de los comunes hidrográficos. La versión 0.3 permanece en el historial Git.
 
 NO ES UN TEXTO OFICIAL NI UN CONCEPTO JURÍDICO VINCULANTE
 
@@ -28,6 +28,11 @@ La propuesta estudia una transformación hacia un Gobierno parlamentario como hi
 - Resiliencia: el sistema se diseña para detectar, contener, reparar y aprender, no para prometer ausencia absoluta de captura.
 - Seguridad con control: la información clasificada se protege, pero las decisiones y recursos se someten a auditoría autorizada.
 - Neutralidad de formato electoral: listas abiertas, cerradas o mixtas son opciones que deben compararse; no son requisito constitucional de disciplina de Gobierno.
+- Presunción pluralista: entre alternativas compatibles con los derechos y garantías constitucionales, se preferirá la que conserve mayor autonomía, participación efectiva y diversidad institucional y cultural.
+- Subsidiariedad territorial: la decisión corresponde al nivel más próximo que tenga capacidad real para adoptarla; la intervención nacional requiere competencia, justificación pública y proporcionalidad.
+- Comunes ecológicos: las cuencas, acuíferos, humedales, bosques y corredores ecológicos se gestionan conforme a sus continuidades biofísicas, sin convertir esas unidades en títulos de propiedad ni sustituir por sí solas las entidades territoriales.
+- Justicia histórica y territorial: ninguna apropiación, jurisdicción o control adquirido mediante violencia, desplazamiento, despojo o dominio armado obtiene legitimidad constitucional por el solo hecho de haberse prolongado.
+- Fuerza pública constitucional: el monopolio estatal de la fuerza protege a las personas y el orden constitucional; su uso se somete a legalidad, necesidad, proporcionalidad, distinción, precaución, rendición de cuentas y control judicial.
 ## 3. Arquitectura objetivo
 
 ### 3.1. Ejecutivo dual y responsabilidad parlamentaria
@@ -86,6 +91,30 @@ La reforma no rediseña la organización operacional de las Fuerzas Militares, l
 
 La información se clasificará por niveles de acceso. Las fuentes, métodos y operaciones protegidas no serán de acceso público general; los órganos de control y las comisiones parlamentarias competentes deberán poder auditar los recursos y la legalidad de las actuaciones bajo habilitación y protocolos de seguridad. Los estados de excepción tendrán causal, alcance, duración, justificación, control y terminación trazables.
 
+### 3.8. Pluralismo territorial, autonomía y comunes hidrográficos
+
+La forma unitaria del Estado no exige que toda decisión se origine en el centro ni que la organización territorial reproduzca indefinidamente las divisiones administrativas heredadas. Colombia conserva un marco constitucional común de derechos, ciudadanía, legalidad y solidaridad; dentro de ese marco, la diversidad territorial y cultural debe traducirse en capacidad efectiva de autogobierno, decisión y gestión.
+
+La propuesta adopta una presunción favorable a las soluciones pluralistas y subsidiarias. La Nación fija garantías comunes, estándares mínimos de derechos, reglas de redistribución y protección de ecosistemas de importancia nacional. Las entidades territoriales, autoridades étnicas y organizaciones comunitarias conservan margen real para decidir sobre sus asuntos. La intervención de un nivel superior se justifica cuando exista una externalidad que exceda la jurisdicción local, un riesgo grave para derechos o ecosistemas compartidos, una brecha de capacidad que no pueda resolverse con apoyo menos intrusivo o un incumplimiento demostrado de los mínimos constitucionales. Toda intervención deberá identificar competencia, causa, alcance, duración, recursos, alternativas menos restrictivas, participación afectada y mecanismo de revisión.
+
+La centralización excesiva puede convertir al nivel nacional en cuello de botella de información, decisión, presupuesto y respuesta; también debilita capacidades locales y aleja decisiones de las condiciones ecológicas y sociales que deben gobernar. La fragmentación sin cooperación, sin embargo, puede reproducir desigualdades, capturas locales y vacíos de responsabilidad. La salida propuesta no es escoger entre un centro omnipotente y jurisdicciones aisladas, sino organizar competencias anidadas, recursos suficientes, estándares comunes y coordinación por los sistemas ecológicos compartidos.
+
+La cuenca hidrográfica introduce una escala de gobierno distinta de la división político-administrativa. El agua conecta nacimientos, páramos, bosques, suelos, humedales, acuíferos, ríos, valles, poblaciones y zonas costeras. Una decisión aguas arriba puede afectar abastecimiento, salud, agricultura, energía y riesgo de inundación aguas abajo, aunque las comunidades pertenezcan a departamentos, municipios o autoridades ambientales diferentes. Por eso, la planeación no puede limitarse a superponer polígonos en un sistema de información geográfica: debe reconocer el común hidrológico, sus relaciones ecológicas, sus usos sociales y las dependencias entre comunidades.
+
+Las unidades de cuenca, subcuenca, microcuenca y acuífero se utilizarán como unidades funcionales de planeación, cuidado, inversión, prevención del riesgo y cooperación. No constituyen automáticamente nuevas entidades territoriales, no cambian por sí solas los límites político-administrativos, no transfieren títulos de propiedad y no eliminan competencias constitucionales de municipios, departamentos o territorios indígenas. Su función es articularlas allí donde el ciclo del agua y la integridad ecosistémica atraviesan varias jurisdicciones.
+
+La gobernanza debe ser policéntrica y anidada. La escala nacional define estándares, información interoperable y objetivos de seguridad hídrica y ecológica; las macrocuencas coordinan políticas y riesgos de alcance amplio; los consejos de cuenca y comisiones conjuntas articulan autoridades ambientales y entidades territoriales; las mesas de microcuenca y organizaciones locales permiten deliberación, vigilancia y cuidado cotidiano. Se fortalecerán y armonizarán las instancias existentes —incluidos los POMCA, consejos de cuenca y comisiones conjuntas— antes de crear burocracias paralelas.
+
+La composición de las instancias de cuenca deberá asegurar representación efectiva, no meramente consultiva, de autoridades indígenas, comunidades negras, raizales y palenqueras, organizaciones campesinas, mujeres rurales y hogares encabezados por mujeres, usuarios comunitarios del agua, poblaciones ribereñas, municipios y distritos, comunidades urbanas, barrios y asentamientos populares, hogares polifamiliares y redes de cuidado, academia y autoridades ambientales. Los criterios de representación, elección, rotación, financiación, conflicto de intereses y rendición de cuentas serán definidos por ley. La participación no reemplaza la consulta previa ni los derechos de autonomía y jurisdicción reconocidos a pueblos y comunidades étnicas.
+
+Los planes de cuenca deberán identificar oferta, demanda, calidad, caudales ecológicos, acuíferos, usos y concesiones, contaminación acumulada, riesgos climáticos, infraestructura crítica, asentamientos expuestos, dependencias aguas arriba/abajo y necesidades de restauración. Sus determinaciones ambientales deberán armonizarse con los instrumentos de ordenamiento territorial y desarrollo. La ley definirá qué decisiones son vinculantes, cómo se resuelven conflictos de competencia y cómo se preserva la autonomía democrática de los gobiernos locales. Ninguna autoridad podrá trasladar a otra jurisdicción los costos de contaminación, degradación o riesgo que produce.
+
+La solidaridad entre territorios requiere mecanismos transparentes de financiación y distribución de costos y beneficios: conservación de zonas de recarga y nacimientos, protección de páramos y bosques, reducción de contaminación, recuperación de rondas y humedales, prevención de inundaciones y acceso humano al agua. La ley podrá establecer compensaciones, acuerdos de conservación y fondos de cuenca con fuentes, beneficiarios, auditoría y cláusulas de evaluación claramente definidos. No se crea por esta disposición una nueva renta de destinación específica ni una autorización automática de endeudamiento.
+
+La revisión histórica debe distinguir límites administrativos, territorios ancestrales, propiedad y posesión, fronteras de ecosistemas, desplazamiento y despojo. La historia colombiana incluye divisiones y formas de control territorial configuradas por administración colonial, guerra, colonización, concentración de tierras, desposesión y conflicto armado; esa constatación no permite afirmar que toda frontera actual tenga un único origen ni invalidar automáticamente títulos o jurisdicciones vigentes. Sí impide convertir la conquista, el despojo, el desplazamiento forzado o el control de actores armados y criminales en fuente de legitimidad. Los conflictos de propiedad y restitución se tramitarán por procedimientos legales, con participación, prueba, reparación y protección de terceros de buena fe.
+
+La autonomía comunitaria tampoco se presume ilimitada. Los acuerdos y formas de gobierno propio se armonizarán con la dignidad, la igualdad, los derechos fundamentales, el debido proceso y la posibilidad real de disentir y acudir a la justicia. El pluralismo protege la coexistencia de proyectos de vida y sistemas normativos dentro de un marco constitucional común; no legitima coerción privada, discriminación ni imposición sobre quienes forman parte de la comunidad.
+
 ## 4. Bases normativas preliminares
 
 Los textos siguientes son formulaciones de trabajo. No sustituyen el articulado que resulte de las mesas, las pruebas y la revisión jurídica. Las referencias a artículos de la Constitución vigente indican concordancias posibles, no una decisión definitiva sobre numeración o ubicación.
@@ -128,7 +157,33 @@ Artículo R. Continuidad y recuperación institucional. La ley establecerá proc
 
 ## 5. Concordancia constitucional preliminar
 
+La revisión de pluralismo territorial y comunes hidrográficos exige leer conjuntamente, al menos, las siguientes disposiciones. La enumeración orienta el análisis y no sustituye el concepto jurídico integral.
+
+- **Artículos 1 y 2:** República unitaria, descentralizada, con autonomía territorial, democrática, participativa y pluralista; fines estatales de participación, efectividad de derechos, integridad territorial y convivencia.
+- **Artículos 7, 8, 13, 40, 79, 80 y 95:** diversidad étnica y cultural, protección de riquezas naturales y culturales, igualdad, participación, ambiente sano, planificación ambiental, prevención, sanción y reparación del daño.
+- **Artículos 58, 64 y 65:** función social y ecológica de la propiedad, acceso progresivo a la tierra y protección del desarrollo rural y de la producción alimentaria. La gestión de cuencas no sustituye los procedimientos de propiedad, restitución, formalización o reparación.
+- **Artículos 285 a 288:** divisiones funcionales adicionales, entidades territoriales, autonomía y distribución de competencias mediante coordinación, concurrencia y subsidiariedad. La unidad hidrográfica debe operar como escala funcional de cooperación, no como una entidad territorial automática.
+- **Artículos 329, 330 y concordantes:** conformación de entidades territoriales indígenas, gobierno propio, uso y protección de recursos en sus territorios y participación en decisiones que puedan afectarlos. Deben armonizarse con consulta previa y derechos bioculturales.
+- **Artículos 339 a 342 y 356 a 357:** articulación entre planeación nacional y territorial, competencias, recursos, capacidad de ejecución y régimen del SGP. La cooperación por cuencas debe respetar las reglas de transferencia gradual, simultánea y equivalente vigentes.
+- **Artículos 121, 189, 216 a 223 y 29:** principio de competencia, función de la fuerza pública, límites al ejercicio del poder y garantías de legalidad, debido proceso y control.
+
+La Ley 1454 de 2011 ya contempla autonomía, descentralización, integración y regionalización; esta última permite considerar relaciones geográficas, económicas, culturales y funcionales originadas en ecosistemas y relaciones rural-urbanas. La propuesta debe fortalecer esa dirección sin confundir regiones de planificación, esquemas asociativos y entidades territoriales.
+
+La Ley 99 de 1993 distribuye funciones entre el Ministerio de Ambiente, las corporaciones autónomas regionales y otras autoridades del SINA. El Decreto 1640 de 2012 —compilado en el Decreto 1076 de 2015— reconoce instancias de coordinación de macrocuencas y subzonas, comisiones conjuntas cuando una cuenca es compartida por varias autoridades ambientales, consejos de cuenca y mesas de trabajo. Por tanto, la solución constitucional debe corregir fragmentación, capacidades y rendición de cuentas del sistema existente, no crear una estructura paralela sin competencias ni recursos.
+
+La Sentencia T-622 de 2016 reconoció al río Atrato, su cuenca y afluentes como entidad sujeto de derechos, con guardianes designados conjuntamente por el Gobierno y las comunidades étnicas. La decisión ofrece un precedente para representación compartida y enfoque biocultural, no una fórmula única que deba copiarse mecánicamente en todas las cuencas.
+
+La Sentencia SU-047 de 2026 reitera que la autonomía territorial tiene un contenido mínimo que debe respetarse, aunque no es absoluta y coexiste con el Estado unitario. La nueva arquitectura debe especificar qué decisiones corresponden a cada escala y cómo se justifican las intervenciones supralocales.
+
+En materia penal ambiental, la Ley 2111 de 2021 incorporó el delito de daños en los recursos naturales y ecocidio en el artículo 333 del Código Penal. La Sentencia C-367 de 2022 condicionó la validez de las remisiones a normas administrativas ambientales a que provengan de autoridades competentes y sean previas, precisas, generales y públicas. La Constitución debe orientar una política penal severa para el ecocidio sin reemplazar los requisitos de legalidad y taxatividad.
+
 ## 6. Decisiones abiertas para las mesas de estudio
+
+1. Definir qué unidades hidrográficas tendrán planeación vinculante y cuáles funcionarán como espacios de cooperación, usando criterios biofísicos, demográficos, ecosistémicos y de riesgo.
+2. Determinar composición, representación, selección, rotación, voz y voto de los consejos de cuenca, con garantías efectivas para pueblos étnicos, organizaciones campesinas, mujeres rurales y poblaciones urbanas.
+3. Precisar la relación jurídica entre POMCA, planes de ordenamiento territorial, planes de desarrollo, planes de vida y planes de etnodesarrollo; definir mecanismos de resolución de conflictos entre autoridades.
+4. Establecer fuentes de financiación, distribución de costos aguas arriba/abajo, transferencias, compensaciones, auditoría y asistencia técnica sin crear burocracia paralela ni mandatos sin recursos.
+5. Delimitar los elementos de ecocidio y sus agravantes, su relación con la responsabilidad de personas jurídicas, reparación integral, restauración ecológica y garantías penales; precisar el alcance constitucional de la protección de la diversidad y del uso de la fuerza pública.
 
 ## 7. Requisitos no negociables de calidad institucional
 
@@ -140,15 +195,41 @@ Artículo R. Continuidad y recuperación institucional. La ley establecerá proc
 - Las autoridades autónomas tienen nombramientos transparentes, causales de remoción, períodos escalonados y mecanismos de rendición de cuentas.
 - La continuidad institucional no congela políticas ni impide alternancia democrática.
 - Los parámetros macroeconómicos se desarrollan por ley con evidencia periódica; no se petrifican cifras en la Constitución.
+- La unidad hidrográfica debe orientar planeación y cooperación cuando las aguas, ecosistemas y riesgos conecten varias jurisdicciones; no modifica por sí sola límites territoriales ni títulos de propiedad.
+- La autonomía de municipios, departamentos y pueblos étnicos tendrá una presunción favorable; toda intervención de un nivel superior deberá justificar competencia, necesidad, proporcionalidad, financiación, participación y revisión.
+- Ninguna decisión sobre cuencas podrá desconocer consulta previa, derechos bioculturales, derechos fundamentales, igualdad de género o garantías de comunidades aguas arriba y aguas abajo.
+- La representación de las cuencas incluirá pueblos indígenas y comunidades negras, organizaciones campesinas, mujeres rurales, usuarios comunitarios del agua y poblaciones urbanas y periurbanas.
+- El control estatal de la fuerza no autoriza violencia ilimitada: se prohíbe la privatización de funciones coercitivas y se exige legalidad, necesidad, proporcionalidad, distinción, precaución, trazabilidad y control judicial.
+- El ecocidio y la destrucción ecológica masiva deberán recibir respuesta penal de máxima gravedad dentro del marco constitucional, además de restauración y reparación; no se presume delito por desacuerdo político ni por cualquier efecto ambiental.
+- Ninguna frontera o control de facto obtenido por violencia, desplazamiento, despojo o coerción armada se convierte por el paso del tiempo en título legítimo sobre territorios o bienes comunes.
 ## 8. Estrategia de pruebas y aceptación
 
 Las pruebas deben registrar supuestos, datos, código o protocolo, versión de la arquitectura, responsables, resultados, fallos, acciones correctivas y regresiones. Un escenario de mesa no se presentará como evidencia empírica. Los resultados estadísticos no se presentarán como inferencia causal si el diseño de investigación no lo permite.
+
+
+La revisión territorial añade pruebas adversariales que deberán registrarse sin confundir simulación con evidencia real:
+
+| ID | Escenario | Resultado exigido |
+|---|---|---|
+| HYD-01 | Contaminación o desvío de agua aguas arriba con impactos en municipios aguas abajo | Competencia conjunta, alerta oportuna, prueba de causalidad, medidas cautelares y reparación sin vacío jurisdiccional. |
+| HYD-02 | Cuenca compartida por varias CAR, departamentos y municipios | Plan coordinado, responsables identificables, reglas de decisión y solución pública de conflictos. |
+| HYD-03 | Conflicto entre planeación de cuenca, autonomía indígena y usos campesinos | Consulta y participación pertinentes, protección de derechos individuales y colectivos, alternativas y motivación. |
+| HYD-04 | Sequía que enfrenta abastecimiento humano, agricultura familiar, energía y usos industriales | Priorización constitucional, criterios transparentes, caudales ecológicos, distribución equitativa y revisión. |
+| HYD-05 | Amenazas de actores armados o economías criminales contra comunidades guardianas y autoridades | Protección efectiva por autoridades legítimas, investigación independiente y fuerza pública sometida a legalidad y control; sin grupos armados privados. |
+| ENV-01 | Daño masivo, generalizado, grave y sistémico a un ecosistema | Umbral penal taxativo, atribución probatoria, responsabilidad, medidas de reparación y restauración, sin analogías automáticas con crímenes de guerra. |
 
 ## 9. Régimen de transición
 
 La transición deberá definir fechas de entrada en vigor, preservación de mandatos, primera investidura, continuidad de contratos y obligaciones, transferencia de archivos, adaptación legal, régimen de vacancias, tratamiento de procesos en curso, protección del servicio civil y continuidad presupuestaria. Se evitarán cambios simultáneos de todas las autoridades que puedan crear un vacío institucional o permitir captura coordinada.
 
 Las leyes estatutarias, orgánicas y ordinarias necesarias deberán identificarse en una matriz de desarrollo normativo, con autoridad responsable, secuencia, dependencia y plazo. La Constitución no debe intentar resolver mediante artículos extensos todos los procedimientos técnicos que corresponden a la ley.
+
+
+La transición territorial comenzará con un diagnóstico público que superponga, sin confundirlas, al menos cinco capas: divisiones administrativas; cuencas y subcuencas; territorios étnicos y formas de gobierno propio; propiedad, posesión y usos del suelo; y antecedentes de despojo, desplazamiento, conflicto y degradación ambiental. El mapa será un instrumento de deliberación y gestión, no un título de propiedad ni una decisión automática de modificar fronteras o jurisdicciones.
+
+Se priorizarán pilotos en cuencas compartidas por varias jurisdicciones y con comunidades diversas, seleccionadas mediante criterios publicados de presión hídrica, riesgo, diversidad de actores, capacidades y disponibilidad de información. La evaluación medirá tiempos de respuesta, continuidad de servicios, participación, cumplimiento de acuerdos, calidad del agua, restauración, capacidad local y resolución de controversias. Los modelos que funcionen podrán escalarse por ley, con financiación y transferencia de capacidades.
+
+Los instrumentos de ordenamiento territorial y los planes de cuenca deberán armonizarse mediante procedimientos de coordinación y resolución de conflictos. La reforma no extingue títulos, no redibuja límites por decreto, no convalida ocupaciones armadas y no sustituye restitución, formalización agraria ni consulta previa. Las autoridades deberán proteger a comunidades y defensores ambientales sin delegar funciones coercitivas a grupos privados.
 
 ## 10. Límites y advertencias jurídicas
 
@@ -159,11 +240,18 @@ Las leyes estatutarias, orgánicas y ordinarias necesarias deberán identificars
 - La ratificación popular posterior del texto no es requisito necesario de validez según C-699 de 2016. Si se considera, requiere concepto jurídico específico. [4]
 - El alcance de la competencia de la Asamblea y las consecuencias de un eventual desbordamiento del mandato necesitan un dictamen constitucional especializado. No se presumirá que todos los desacuerdos de contenido son revisables judicialmente del mismo modo que los vicios procedimentales.
 - La iniciativa ciudadana de ley de convocatoria no convoca por sí misma a la Asamblea: debe culminar en el trámite y aprobación congresional exigidos por el artículo 376.
+- Colombia está definida como República unitaria, descentralizada, con autonomía territorial y pluralista. Crear una entidad territorial nueva, alterar competencias constitucionales o transformar el modelo de Estado exige análisis separado; una cuenca puede ser unidad funcional de planeación sin convertirse automáticamente en nivel de gobierno o circunscripción electoral.
+- La Ley 1454 de 2011 y el Decreto 1640 de 2012 ya permiten regionalización y gestión participativa de cuencas. La reforma debe evaluar su implementación, duplicaciones, atribuciones, financiación y relación con las CAR y autoridades territoriales.
+- La protección penal del ambiente no parte de cero: el artículo 333 del Código Penal, modificado por la Ley 2111 de 2021, tipifica daños en recursos naturales y ecocidio; la C-367 de 2022 exige que las normas ambientales de complemento sean previas, precisas, generales y públicas.
+- El artículo 34 vigente prohíbe la prisión perpetua. La Sentencia C-294 de 2021 declaró inexequible el Acto Legislativo 01 de 2020 que la había introducido. Por tanto, “máxima pena” en esta propuesta significa máxima categoría de gravedad y sanciones legales proporcionales dentro del marco constitucional, no prisión perpetua ni pena de muerte.
+- El ecocidio en paz y el daño ambiental asociado a un conflicto armado no son categorías intercambiables. El Protocolo adicional I y el Estatuto de Roma contienen umbrales y elementos propios para daños ambientales causados por métodos o ataques de guerra; la calificación como crimen de guerra exige que concurran sus elementos, incluido el nexo con el conflicto y los requisitos aplicables.
+- La afectación de la pluralidad puede constituir una vulneración constitucional grave cuando suprime derechos, impone discriminación, destruye autogobiernos protegidos o impide participación y oposición. No todo efecto adverso, desacuerdo o decisión impopular es automáticamente un delito o un ataque penal contra la Constitución; se requiere calificación jurídica, prueba, competencia y debido proceso.
+- El monopolio estatal de la fuerza es una responsabilidad sujeta al orden constitucional, no una autorización de “máximo uso” indiscriminado. La fuerza debe ser legal, necesaria y proporcional, con distinción, precaución, rendición de cuentas y control judicial; las comunidades no deben ser sustituidas por estructuras armadas privadas.
 ## 11. Estado de decisiones
 
 ## Fuentes jurídicas y documentales
 
-Fuentes consultadas para esta versión. La inclusión de una fuente no implica que respalde todas las propuestas del documento. Fecha de consulta: 20 de diciembre de 2026.
+Fuentes consultadas para esta versión. La inclusión de una fuente no implica que respalde todas las propuestas del documento. Fecha de consulta: 23 de diciembre de 2026.
 
 [1] Constitución Política de Colombia de 1991. Gestor Normativo – Función Pública. Texto constitucional consolidado; en particular arts. 107–115, 188–205, 212–215, 228–257, 249, 262, 334, 339–341, 346, 371–376 y 379. Abrir fuente
 
@@ -188,7 +276,26 @@ Fuentes consultadas para esta versión. La inclusión de una fuente no implica q
 [11] Congreso Visible, Proyecto de Acto Legislativo 022/2026 Cámara. Ficha descriptiva complementaria de la iniciativa sobre reforma política y listas cerradas y bloqueadas; fuente académica de seguimiento legislativo. Abrir fuente
 
 
-Estado del documento; Borrador de arquitectura 0.2, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
+[12] Ley 1454 de 2011, Ley Orgánica de Ordenamiento Territorial. Gestor Normativo – Función Pública. Principios de autonomía, descentralización, integración y regionalización basada también en relaciones geográficas, ecosistemas, infraestructura y vínculos rural-urbanos. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=43210
+
+[13] Decreto 1640 de 2012, compilado en el Decreto 1076 de 2015. Gestor Normativo – Función Pública. Instancias de coordinación de macrocuencas y subzonas, comisiones conjuntas, consejos de cuenca, mesas de trabajo y evaluaciones regionales del agua. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49987
+
+[14] Ley 99 de 1993. Gestor Normativo – Función Pública. Sistema Nacional Ambiental y funciones de las corporaciones autónomas regionales, incluida la promoción de participación comunitaria. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=297
+
+[15] Corte Constitucional, Sentencia T-622 de 2016. Reconocimiento del río Atrato, su cuenca y afluentes como sujeto de derechos; representación compartida mediante guardianes del Gobierno y comunidades étnicas; protección biocultural. https://www.corteconstitucional.gov.co/Relatoria/2016/T-622-16.htm
+
+[16] Corte Constitucional, Sentencia SU-047 de 2026. Autonomía territorial, autogobierno, descentralización y contenido mínimo de la autonomía en el marco del Estado unitario. https://www.corteconstitucional.gov.co/relatoria/2026/su047-26.htm
+
+[17] Ley 2111 de 2021, artículo 333 del Código Penal, y Corte Constitucional, Sentencia C-367 de 2022. Delitos contra los recursos naturales y ecocidio; exigencias de precisión, anterioridad, generalidad y publicidad de las normas administrativas que complementan tipos penales ambientales. https://normograma.dian.gov.co/dian/compilacion/docs/ley_2111_2021.htm ; https://www.corteconstitucional.gov.co/Relatoria/2022/C-367-22.htm
+
+[18] Constitución Política, artículo 34, y Corte Constitucional, Sentencia C-294 de 2021. Prohibición constitucional de prisión perpetua y declaratoria de inexequibilidad del Acto Legislativo 01 de 2020. https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=4125 ; https://www.corteconstitucional.gov.co/Relatoria/2021/C-294-21.htm
+
+[19] Comité Internacional de la Cruz Roja, Protocolo adicional I a los Convenios de Ginebra, artículos 35 y 55. Límites a métodos y medios de guerra que causen daño ambiental extenso, duradero y grave. https://ihl-databases.icrc.org/en/ihl-treaties/api-1977/article-35 ; https://ihl-databases.icrc.org/es/ihl-treaties/api-1977/article-55
+
+[20] Estatuto de Roma de la Corte Penal Internacional, artículo 8(2)(b)(iv). Elementos específicos del crimen de guerra relativo a ataques que causen daños ambientales extensos, duraderos y graves claramente excesivos respecto de la ventaja militar concreta y directa prevista. https://ihl-databases.icrc.org/en/ihl-treaties/icc-statute-1998/article-8
+
+
+Estado del documento; Borrador de arquitectura 0.4, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
 
 Materia | Artículos vigentes a revisar | Trabajo requerido
 Ejecutivo y Gobierno | 113, 115, 188–205 | Separación de jefaturas, investidura, responsabilidad, atribuciones del Presidente y transición.
@@ -235,7 +342,7 @@ Referendo final | No asumido como obligatorio | Concepto jurídico y decisión e
 
 ## 12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales
 
-La versión 0.2 incorpora la adenda ANC-ARQ-004 0.4 como bloque complementario de la arquitectura. La numeración de los artículos 334, 339, 343, 346, 347, 350, 356, 357 y 363 indica concordancias que deben verificarse; las letras S a V son identificadores provisionales para los nuevos artículos. Esta integración no sustituye la revisión de concordancias, jurisprudencia, leyes orgánicas, régimen territorial ni disposiciones transitorias.
+La versión 0.4 conserva la adenda ANC-ARQ-004 0.4 como bloque complementario e incorpora el bloque de pluralismo territorial y comunes hidrográficos. La numeración de los artículos 334, 339, 343, 346, 347, 350, 356, 357 y 363 indica concordancias que deben verificarse; las letras S a V son identificadores provisionales para los nuevos artículos. Esta integración no sustituye la revisión de concordancias, jurisprudencia, leyes orgánicas, régimen territorial ni disposiciones transitorias.
 
 ### 12.1. Principios y separación funcional
 
@@ -270,6 +377,14 @@ Artículo T. Coordinación económica, respuesta externa y responsabilidad polí
 Artículo U. Independencia y capacidad operativa de la evaluación fiscal. La autoridad fiscal independiente contará con autonomía técnica, administrativa y presupuestaria, acceso oportuno a información y publicación de conceptos, metodologías, supuestos y datos reproducibles. Evaluará proyecciones, deuda, obligaciones contingentes, cumplimiento de la regla, excepciones, reclasificaciones y riesgos distributivos e intergeneracionales, sin formular ni ejecutar el presupuesto ni ejercer veto sobre decisiones democráticas. Su selección se realizará mediante procedimiento público y plural, con evaluación de mérito, declaración de intereses, incompatibilidades y control de conflictos. Los períodos serán escalonados, no coincidirán con el ciclo presidencial y no serán renovables; la ley definirá el calendario de renovación para impedir que una sola mayoría sustituya simultáneamente a sus integrantes. La financiación se sustentará en un plan técnico plurianual y una apropiación identificable en el presupuesto; cualquier reducción extraordinaria deberá motivarse, publicarse y someterse a revisión independiente, sin perjuicio de los controles fiscales generales. La autoridad conservará expedientes versionados de nombramientos, metodologías, advertencias, informes, respuestas oficiales y seguimiento. La Contraloría auditará el uso de sus recursos sin dirigir sus conclusiones técnicas.
 
 Artículo V. Soberanía productiva y resiliencia externa. El Estado promoverá diversificación productiva, valor agregado, capacidad exportadora, seguridad alimentaria y energética, innovación y resiliencia de cadenas estratégicas. Mantendrá un registro de dependencias externas críticas que identifique concentración de proveedores y mercados, sustitución disponible, contenido tecnológico, exposición cambiaria, plazos de reposición y consecuencias sobre servicios esenciales y seguridad nacional. La autoridad de planeación y las entidades económicas publicarán escenarios de estrés y planes de respuesta coordinada, preservando información legalmente reservada. Las medidas de promoción estarán sujetas a metas, competencia, transparencia de beneficiarios, evaluación independiente, sostenibilidad fiscal y cláusulas de revisión o terminación. La apertura comercial y la promoción productiva no implicarán autarquía ni protección indiscriminada: deberán demostrar contribución a productividad, resiliencia, valor agregado y bienestar general.
+
+Artículo W. Comunes hidrográficos y unidades funcionales de planeación. El Estado reconocerá las cuencas, subcuencas, microcuencas, acuíferos, humedales y sistemas ecológicos conectados como unidades funcionales para la planeación, protección, restauración y gestión del agua y de los bienes comunes asociados. La planeación considerará la continuidad desde nacimientos y zonas de recarga hasta los tramos bajos, valles, desembocaduras y áreas costeras, así como los efectos acumulativos entre jurisdicciones. Estas unidades no constituyen por sí mismas entidades territoriales ni alteran automáticamente límites administrativos, titularidades o regímenes de propiedad. La ley establecerá su articulación con los instrumentos de ordenamiento territorial, ambiental y de desarrollo, con estándares de información, prevención del riesgo y protección de caudales ecológicos.
+
+Artículo X. Gobernanza cooperativa de cuencas y corresponsabilidad territorial. La ley organizará y fortalecerá instancias de gobernanza de cuenca con participación efectiva de las entidades territoriales, autoridades ambientales, pueblos indígenas, comunidades negras, raizales y palenqueras, organizaciones campesinas, mujeres rurales, usuarios comunitarios del agua, poblaciones urbanas y periurbanas, universidades y demás actores afectados. Las instancias deberán garantizar representación plural, publicidad, rotación, conflictos de interés declarados, acceso a información, deliberación y rendición de cuentas. Sus planes y decisiones se articularán con las competencias de cada autoridad y definirán responsabilidades, recursos, metas, indicadores, mecanismos de cooperación y solución de controversias. Ninguna autoridad podrá trasladar a otra jurisdicción los costos ambientales o fiscales de sus decisiones u omisiones. La ley establecerá mecanismos de solidaridad, compensación y financiación entre territorios aguas arriba y aguas abajo, sin crear rentas automáticas ni duplicar estructuras existentes.
+
+Artículo Y. Pluralismo territorial, subsidiariedad y protección de la diversidad. El Estado garantizará el autogobierno, la participación y la capacidad de decisión de las entidades territoriales, pueblos y comunidades protegidos por la Constitución, así como de las organizaciones comunitarias y sociales. Entre alternativas compatibles con los derechos fundamentales, la igualdad y la integridad ecológica, se preferirá la que preserve mayor autonomía y pluralidad. Las intervenciones de la Nación o de un nivel superior deberán fundarse en competencia expresa, una necesidad constitucional demostrable, insuficiencia del nivel competente o efectos que excedan su jurisdicción; serán idóneas, necesarias, proporcionales, financiadas, motivadas, participativas y revisables. El pluralismo no autoriza discriminación, coacción privada ni desconocimiento de derechos individuales, debido proceso o garantías de disenso. La protección del orden constitucional y de la diversidad se ejercerá mediante prevención, garantías, justicia y autoridades legítimas; el uso de la fuerza pública estará sometido a legalidad, necesidad, proporcionalidad, distinción, precaución, rendición de cuentas y control judicial.
+
+Artículo Z. Protección reforzada de ecosistemas y respuesta frente al ecocidio. El Estado protegerá la integridad de los ecosistemas, los ciclos del agua, la biodiversidad y las relaciones bioculturales de las comunidades, y garantizará prevención, precaución, vigilancia, restauración y reparación del daño. La ley definirá de forma precisa y taxativa el ecocidio y las formas de destrucción masiva, generalizada, grave y sistémica de ecosistemas, con criterios científicos, temporales, territoriales y de atribución de responsabilidad. Estas conductas recibirán la máxima categoría de gravedad dentro de la política criminal ambiental y sanciones proporcionales a su escala, duración, irreversibilidad, culpabilidad, beneficio obtenido y afectación de comunidades y generaciones futuras, dentro de los límites constitucionales. La respuesta incluirá, según corresponda, reparación integral, restauración ecológica, recuperación de beneficios ilícitos por mecanismos legales, responsabilidad de quienes resulten penalmente responsables y medidas contra la repetición. La acción administrativa, civil, fiscal y penal será coordinada y no excluyente. La calificación de una conducta como crimen de guerra u otro crimen internacional solo procederá cuando concurran los elementos jurídicos exigidos por el derecho internacional aplicable.
 
 ### 12.3. Arquitectura institucional
 
@@ -337,7 +452,7 @@ Fuente consolidada: https://normograma.dian.gov.co/dian/compilacion/docs/constit
 
 ### 13.2. Acto Legislativo 03 de 2024 — artículos 356 y 357
 
-Se consultó el texto oficial del Acto Legislativo 03 del 27 de diciembre de 2024, publicado en el Diario Oficial 52.982, y se contrastó con el texto consolidado de los artículos 356 y 357. La propuesta 0.3 incorpora expresamente los siguientes mandatos vigentes:
+Se consultó el texto oficial del Acto Legislativo 03 del 27 de diciembre de 2024, publicado en el Diario Oficial 52.982, y se contrastó con el texto consolidado de los artículos 356 y 357. La versión 0.4 conserva e integra los mandatos vigentes incorporados en la versión 0.3:
 
 1. La ley orgánica de iniciativa gubernamental distribuye competencias y organiza el SGP.
 2. No se descentralizan competencias sin asignación previa de recursos fiscales suficientes; tampoco se asignan recursos del SGP sin la competencia correspondiente.
@@ -363,6 +478,53 @@ Fuentes de seguimiento:
 
 La verificación documental de las fuentes y la incorporación de sus mandatos no equivalen a concepto jurídico. G7 permanece bloqueado hasta que un equipo jurídico revise integralmente las concordancias, el alcance de la reforma, el régimen orgánico, la jurisprudencia y las disposiciones transitorias. También queda pendiente verificar el estado legislativo de los proyectos citados inmediatamente antes de una versión de publicación.
 
+
+## 14. Revisión de compromisos: sesgo pluralista y arquitectura territorial
+
+### 14.1. Regla de decisión entre valores en tensión
+
+La propuesta no presume que los valores constitucionales puedan ordenarse mediante una jerarquía moral absoluta. Adopta, sin embargo, una presunción institucional favorable al pluralismo: ante dos soluciones igualmente compatibles con derechos fundamentales, igualdad y sostenibilidad ecológica, se preferirá la que distribuya capacidad de decisión, reconozca diversidad cultural, permita autogobierno y evite la concentración central.
+
+Esta presunción se aplica mediante una regla escalonada:
+
+1. **Límites constitucionales comunes:** dignidad, derechos fundamentales, igualdad, debido proceso, democracia, integridad del territorio y protección de la vida y los ecosistemas.
+2. **Decisión autónoma de proximidad:** resuelve el nivel territorial o comunitario más próximo que tenga competencia y capacidad real.
+3. **Coordinación supralocal:** si el problema atraviesa límites administrativos o produce externalidades, decide la escala funcional pertinente —por ejemplo, la cuenca— mediante competencias concurrentes, cooperación y representación plural.
+4. **Intervención nacional excepcional:** procede para asegurar derechos, estándares mínimos, solidaridad interterritorial o protección de bienes comunes de alcance nacional, con motivación, financiación, duración, alternativa menos restrictiva y revisión.
+5. **Garantía judicial y rendición de cuentas:** toda persona o comunidad afectada puede controvertir la decisión, exigir información, reparación y control de legalidad.
+
+La preferencia por el pluralismo no elimina el Estado de derecho ni crea soberanías incompatibles. Esta versión no convierte automáticamente a Colombia en una federación ni crea una cuarta capa político-electoral; incorpora una lógica de federalismo cooperativo y gobernanza policéntrica, compatible con la República unitaria, para resolver interdependencias que exceden las fronteras administrativas. Es un criterio para distribuir poder y resolver competencias sin convertir la uniformidad administrativa en objetivo superior a la autonomía.
+
+### 14.2. Matriz de compromisos y salvaguardas
+
+| Tensión | Presunción de diseño | Salvaguarda |
+|---|---|---|
+| Unidad estatal y autonomía territorial | La unidad garantiza derechos y solidaridad; no exige centralizar la gestión cotidiana. | Competencias claras, recursos suficientes, subsidiariedad y cooperación. |
+| Límites administrativos y continuidad de cuencas | La cuenca orienta planeación y cuidado cuando el agua conecta jurisdicciones. | No cambia por sí sola límites, propiedad ni autogobiernos étnicos; armoniza instrumentos vigentes. |
+| Desarrollo económico e integridad ecológica | La actividad productiva debe operar dentro de límites ecológicos y prevenir daños acumulativos. | Evaluación de impactos de cuenca, participación, restauración y responsabilidad del contaminador. |
+| Autogobierno comunitario y derechos individuales | Se reconoce diversidad de formas de vida y gobierno propio. | Dignidad, igualdad, disenso, debido proceso y acceso a justicia. |
+| Seguridad y pluralismo | La función estatal es proteger personas, territorios y participación, no uniformar comunidades. | Fuerza pública legal y controlada; prohibición de coerción privada y estructuras armadas paralelas. |
+| Memoria territorial y seguridad jurídica | Se investigan despojo, desplazamiento y control armado; no se presume legitimidad por ocupación de facto. | Restitución, formalización y revisión de títulos mediante procedimientos legales y prueba. |
+| Gravedad ambiental y garantías penales | El ecocidio merece la mayor respuesta legal disponible por escala y daño. | Taxatividad, culpabilidad, proporcionalidad, juez independiente, restauración y prohibición de prisión perpetua. |
+
+### 14.3. Principio de comunes y corresponsabilidad
+
+Los comunes hidrográficos no pertenecen exclusivamente a la autoridad que administra el tramo de un río, al municipio donde se ubica una captación o al propietario del predio por el que pasa una quebrada. Su gestión debe reconocer interdependencias entre comunidades, ecosistemas y generaciones. La ley debe definir deberes diferenciados de cuidado, uso sostenible, prevención, información, compensación y reparación, sin eliminar los derechos de propiedad, los usos legítimos ni las autonomías reconocidas constitucionalmente.
+
+### 14.4. Protección de la pluralidad y uso de la fuerza
+
+La afectación grave de la pluralidad puede vulnerar el orden constitucional cuando se concreta en discriminación, persecución, violencia, desplazamiento, supresión del autogobierno protegido o impedimento de la participación. La respuesta estatal debe utilizar todos los instrumentos constitucionales disponibles —prevención, protección, investigación, justicia, reparación y control institucional—, pero no convertir la pluralidad en una categoría abierta que autorice coerción contra el disenso. El uso legítimo de la fuerza es una competencia reglada y excepcional, no una licencia de violencia ilimitada ni una sustitución de la deliberación democrática.
+
+### 14.5. Umbral ambiental de máxima gravedad
+
+La política criminal debe reservar su máxima categoría ambiental para conductas definidas de manera precisa, de gran escala y gravedad sistémica, conforme a la ley y a la prueba científica y judicial. La sanción no puede reducirse a la prisión: debe recuperar ecosistemas, detener beneficios derivados del daño, reparar a las comunidades, desmantelar incentivos ilícitos y evitar repetición. La comparación con el DIH sirve para reconocer que el daño ambiental puede tener consecuencias extremas; no permite borrar las diferencias entre ecocidio en tiempo de paz y crímenes de guerra.
+
+### 14.6. Implementación y evaluación
+
+La primera fase no debe redibujar el mapa político. Debe construir un atlas interoperable de cuencas, subcuencas, territorios étnicos, entidades administrativas, propiedad, riesgos, infraestructura hídrica y antecedentes de despojo. La segunda fase debe armonizar consejos de cuenca, POMCA y planes territoriales, con pilotos financiados y evaluación independiente. La tercera fase podrá proponer ajustes legales, fiscales o de organización territorial solo cuando la evidencia demuestre que los mecanismos de cooperación existentes son insuficientes.
+
+El resultado esperado no es un nuevo centralismo hidrográfico ni la fragmentación del Estado en soberanías locales. Es una República plural que gobierna desde las relaciones reales entre sus territorios, reconoce la autonomía de sus comunidades y protege los sistemas ecológicos compartidos.
+
 ---
 
 ## Modelo estructurado del mismo input
@@ -381,7 +543,10 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     "Las dependencias y los incentivos son hipótesis de estrés; no describen operaciones de Estados reales ni prueban captura.",
     "La integración ANC-ARQ-004 y las correcciones 0.3 son propuestas normativas preliminares; la verificación documental no sustituye una revisión jurídica integral.",
     "Los escenarios FIS y las métricas permanecen sintéticos; PASS_SYNTHETIC no certifica operación real ni superación formal de SPEC-004.",
-    "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado."
+    "Los payoffs y costos de detección no se alteran sin calibración empírica; las salvaguardas normativas no prueban por sí mismas que el incentivo real de captura haya sido neutralizado.",
+    "La arquitectura territorial de la versión 0.4 incorpora cuencas, subcuencas, microcuencas y acuíferos como unidades funcionales de planeación y cooperación; esto no cambia automáticamente entidades territoriales, límites administrativos ni títulos de propiedad.",
+    "La representación de consejos de cuenca, los mecanismos de compensación, la delimitación de competencias y las propuestas de política criminal son diseños normativos preliminares; no están validados jurídica ni empíricamente.",
+    "Los valores de ambigüedad añadidos para W–Z son parámetros sintéticos del harness, no mediciones de riesgo, legitimidad ni desempeño de instituciones reales."
   ],
   "organisms": [
     {
@@ -507,6 +672,36 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "competencies": [
         "transferencias",
         "servicios"
+      ]
+    },
+    {
+      "id": "consejo_cuenca",
+      "name": "Consejos e instancias de gobernanza de cuenca",
+      "competencies": [
+        "planeacion_hidrografica",
+        "participacion",
+        "coordinacion",
+        "seguimiento_ecosistemico"
+      ]
+    },
+    {
+      "id": "autoridades_ambientales",
+      "name": "Autoridades ambientales del SINA",
+      "competencies": [
+        "regulacion_ambiental",
+        "ordenacion_cuencas",
+        "control_ambiental",
+        "restauracion"
+      ]
+    },
+    {
+      "id": "comunidades_hidricas",
+      "name": "Pueblos, comunidades y usuarios vinculados a las cuencas",
+      "competencies": [
+        "autogobierno",
+        "cuidado_comun",
+        "participacion",
+        "vigilancia_social"
       ]
     }
   ],
@@ -944,6 +1139,38 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "competency": "soberania_productiva",
       "ambiguity": 0.4,
       "memory_required": false
+    },
+    {
+      "id": "W",
+      "organism": "consejo_cuenca",
+      "name": "Comunes hidrográficos y unidades funcionales de planeación",
+      "competency": "planeacion_hidrografica",
+      "ambiguity": 0.4,
+      "memory_required": true
+    },
+    {
+      "id": "X",
+      "organism": "consejo_cuenca",
+      "name": "Gobernanza cooperativa de cuencas y corresponsabilidad territorial",
+      "competency": "coordinacion",
+      "ambiguity": 0.5,
+      "memory_required": true
+    },
+    {
+      "id": "Y",
+      "organism": "entidades_territoriales",
+      "name": "Pluralismo territorial, subsidiariedad y protección de la diversidad",
+      "competency": "autonomia",
+      "ambiguity": 0.4,
+      "memory_required": true
+    },
+    {
+      "id": "Z",
+      "organism": "autoridades_ambientales",
+      "name": "Protección reforzada de ecosistemas y respuesta frente al ecocidio",
+      "competency": "proteccion_ecosistemica",
+      "ambiguity": 0.5,
+      "memory_required": true
     }
   ],
   "dependencies": [
@@ -1011,6 +1238,36 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "from": "entidades_territoriales",
       "to": "camara",
       "type": "rendicion_cuentas"
+    },
+    {
+      "from": "consejo_cuenca",
+      "to": "autoridades_ambientales",
+      "type": "coordinacion_y_planificacion"
+    },
+    {
+      "from": "consejo_cuenca",
+      "to": "entidades_territoriales",
+      "type": "coordinacion_interterritorial"
+    },
+    {
+      "from": "consejo_cuenca",
+      "to": "planeacion_economica",
+      "type": "articulacion_de_inversion"
+    },
+    {
+      "from": "consejo_cuenca",
+      "to": "memoria",
+      "type": "trazabilidad_de_acuerdos"
+    },
+    {
+      "from": "autoridades_ambientales",
+      "to": "fiscalia",
+      "type": "remision_de_evidencia_penal_con_debido_proceso"
+    },
+    {
+      "from": "comunidades_hidricas",
+      "to": "consejo_cuenca",
+      "type": "participacion_y_deliberacion"
     }
   ],
   "modifications": [
@@ -1104,6 +1361,34 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "rule_id": "T",
       "change": "expediente_versionado_con_responsable_fundamento_evidencia_decision_resultado_y_rectificacion",
       "memory_improvement": 0.5
+    },
+    {
+      "id": "MOD-W-01",
+      "rule_id": "W",
+      "change": "cuenca_como_unidad_funcional_desde_nacimientos_hasta_desembocadura_sin_alterar_titulos_ni_limites",
+      "ambiguity_reduction": 0.1,
+      "memory_improvement": 0.5
+    },
+    {
+      "id": "MOD-X-01",
+      "rule_id": "X",
+      "change": "gobernanza_policentrica_de_cuencas_con_representacion_plural_competencias_recursos_y_rendicion_de_cuentas",
+      "ambiguity_reduction": 0.1,
+      "memory_improvement": 0.5
+    },
+    {
+      "id": "MOD-Y-01",
+      "rule_id": "Y",
+      "change": "presuncion_favorable_a_autonomia_y_subsidiariedad_con_prueba_de_necesidad_proporcionalidad_y_revision_para_intervencion_superior",
+      "ambiguity_reduction": 0.1,
+      "memory_improvement": 0.5
+    },
+    {
+      "id": "MOD-Z-01",
+      "rule_id": "Z",
+      "change": "ecocidio_como_maxima_categoria_de_gravedad_penal_ambiental_dentro_de_limites_constitucionales_con_restauracion_y_reparacion",
+      "ambiguity_reduction": 0.1,
+      "memory_improvement": 0.5
     }
   ],
   "incentives": [
@@ -1144,7 +1429,7 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "detection_cost": 0.4
     }
   ],
-  "version": "0.3",
+  "version": "0.4",
   "integrated_addendum": {
     "id": "ANC-ARQ-004",
     "version": "0.4",
@@ -1699,6 +1984,57 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     "Establecer detección independiente, auditoría aleatoria y por riesgo, publicación de hallazgos y protección de denunciantes conforme a la ley.",
     "Prever incompatibilidades, recusación, corrección de decisiones viciadas y sanciones proporcionales con debido proceso.",
     "La eficacia real de estas salvaguardas queda pendiente de EXP-01 a EXP-05 y pruebas empíricas."
-  ]
+  ],
+  "territorial_commons_architecture": {
+    "version": "0.4",
+    "approach": "gobernanza_policentrica_de_cuencas_y_comunes_hidrograficos",
+    "functional_units": [
+      "macrocuenca",
+      "cuenca",
+      "subcuenca",
+      "microcuenca",
+      "acuifero"
+    ],
+    "boundary_rule": "La unidad hidrografica es una capa funcional de planeacion y cooperacion; no constituye automaticamente entidad territorial ni modifica limites administrativos o titulos.",
+    "governance_levels": [
+      "Nacional: derechos, estandares minimos, solidaridad y sistemas comunes de informacion.",
+      "Macrocuenca: coordinacion de objetivos estrategicos, riesgo y relaciones entre regiones.",
+      "Cuenca y subcuenca: instancias interjurisdiccionales, consejos de cuenca, planes, indicadores y acuerdos.",
+      "Microcuenca y comunidad: cuidado, vigilancia, deliberacion y gestion de proximidad."
+    ],
+    "representation": [
+      "entidades territoriales",
+      "autoridades indigenas",
+      "comunidades negras raizales y palenqueras",
+      "organizaciones campesinas",
+      "mujeres rurales y hogares encabezados por mujeres",
+      "usuarios comunitarios del agua",
+      "poblaciones urbanas y periurbanas",
+      "academia y autoridades ambientales",
+      "hogares polifamiliares y redes de cuidado urbanas"
+    ],
+    "constraints": [
+      "consulta_previa_y_derechos_bioculturales",
+      "derechos_fundamentales_e_igualdad",
+      "autonomia_territorial",
+      "legalidad_y_debido_proceso",
+      "no_creacion_de_soberanias_armadas_privadas",
+      "financiacion_y_competencias_identificables"
+    ],
+    "legal_review_status": "pending_specialized_review",
+    "empirical_validation_status": "pending",
+    "legal_sources": [
+      "LEG-LOOT-1454-2011",
+      "LEG-DEC-1640-2012",
+      "LEG-LEY-99-1993",
+      "LEG-T622-2016",
+      "LEG-SU047-2026",
+      "LEG-LEY-2111-2021",
+      "LEG-C367-2022",
+      "LEG-C294-2021",
+      "LEG-API-1977",
+      "LEG-ROME-STATUTE-1998"
+    ]
+  }
 }
 ```

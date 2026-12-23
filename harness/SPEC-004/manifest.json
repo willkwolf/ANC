@@ -6,7 +6,6 @@
   "entrypoint": "scripts/run_spec004.py",
   "inputs": [
     "anc/inputs/propuesta-anc.md",
-    "anc/inputs/propuesta-anc.model.json",
     "harness/SPEC-003/reports/anc/security-report.json",
     "harness/SPEC-003/reports/anc/fiscal-report.json",
     "harness/SPEC-004/data/inputs/empirical/manifest.json",
@@ -25,7 +24,15 @@
     "reports/machine-output.json",
     "reports/report.md"
   ],
-  "evidence_layers": ["SYN", "DOC", "HIS", "EMP", "MOD", "LEG", "INF"],
+  "evidence_layers": [
+    "SYN",
+    "DOC",
+    "HIS",
+    "EMP",
+    "MOD",
+    "LEG",
+    "INF"
+  ],
   "universal_score": null,
   "known_blockers": [
     "G6: recuperación de la arquitectura real no demostrada",
