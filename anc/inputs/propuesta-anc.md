@@ -1249,11 +1249,6 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
     },
     {
       "from": "consejo_cuenca",
-      "to": "comunidades_hidricas",
-      "type": "participacion_y_cogobernanza"
-    },
-    {
-      "from": "consejo_cuenca",
       "to": "planeacion_economica",
       "type": "articulacion_de_inversion"
     },
@@ -1273,9 +1268,9 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "type": "participacion_y_garantia_de_autonomia"
     },
     {
-      "from": "autoridades_ambientales",
+      "from": "comunidades_hidricas",
       "to": "consejo_cuenca",
-      "type": "informacion_tecnica_y_seguimiento"
+      "type": "participacion_y_deliberacion"
     }
   ],
   "modifications": [
