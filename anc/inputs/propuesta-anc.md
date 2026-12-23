@@ -1263,11 +1263,6 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "type": "remision_de_evidencia_penal_con_debido_proceso"
     },
     {
-      "from": "entidades_territoriales",
-      "to": "comunidades_hidricas",
-      "type": "participacion_y_garantia_de_autonomia"
-    },
-    {
       "from": "comunidades_hidricas",
       "to": "consejo_cuenca",
       "type": "participacion_y_deliberacion"
