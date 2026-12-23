@@ -41,7 +41,7 @@ class FiscalEngineTests(unittest.TestCase):
 
     def test_numbered_and_new_article_sources_are_extracted(self):
         blocks = run_anc.extract_source_blocks(ROOT / "anc" / "inputs" / "propuesta-anc.md")
-        for article_id in ["334", "346", "357", "S", "U", "V"]:
+        for article_id in ["334", "346", "357", "S", "U", "V", "W", "X", "Y", "Z"]:
             self.assertIn(article_id, blocks)
             self.assertTrue(blocks[article_id]["text"].startswith(f"Artículo {article_id}."))
             self.assertIn("12. Integración ANC-ARQ-004", blocks[article_id]["section"])
@@ -49,11 +49,14 @@ class FiscalEngineTests(unittest.TestCase):
 
     def test_single_input_contains_versioned_model_and_integrated_addendum(self):
         self.assertEqual("ANC-ANTEPROYECTO-002", self.model["document_id"])
-        self.assertEqual("0.3", self.model["version"])
+        self.assertEqual("0.4", self.model["version"])
         self.assertEqual("ANC-ARQ-004", self.model["integrated_addendum"]["id"])
+        self.assertIn("territorial_commons_architecture", self.model)
+        self.assertEqual("0.4", self.model["territorial_commons_architecture"]["version"])
+        self.assertEqual("W", next(rule["id"] for rule in self.model["rules"] if rule["id"] == "W"))
         manifest = json.loads((ROOT / "harness" / "SPEC-003" / "manifest.json").read_text(encoding="utf-8"))
         self.assertEqual("0.7.0", manifest["version"])
-        self.assertEqual("0.3", manifest["anc"]["proposal_version"])
+        self.assertEqual("0.4", manifest["anc"]["proposal_version"])
         self.assertEqual("embedded_json", manifest["anc"]["model_source"])
         self.assertTrue(manifest["anc"]["single_input"])
         self.assertFalse(manifest["anc"]["formal_spec004_executed"])
