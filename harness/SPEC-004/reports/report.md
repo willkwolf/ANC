@@ -2,7 +2,7 @@
 
 - Estado: `PARTIAL`.
 - Versión del harness: `0.2.0`.
-- Fecha de ejecución: `2026-12-23T23:26:37.536945+00:00`.
+- Fecha de ejecución: `2026-12-23T23:28:28.819626+00:00`.
 
 > La ejecución sintética no certifica una arquitectura constitucional ni sustituye evidencia empírica, histórica o jurídica.
 
