@@ -2034,7 +2034,19 @@ El bloque siguiente es parte del único documento de entrada. Sus valores cuanti
       "financiacion_y_competencias_identificables"
     ],
     "legal_review_status": "pending_specialized_review",
-    "empirical_validation_status": "pending"
+    "empirical_validation_status": "pending",
+    "legal_sources": [
+      "LEG-LOOT-1454-2011",
+      "LEG-DEC-1640-2012",
+      "LEG-LEY-99-1993",
+      "LEG-T622-2016",
+      "LEG-SU047-2026",
+      "LEG-LEY-2111-2021",
+      "LEG-C367-2022",
+      "LEG-C294-2021",
+      "LEG-API-1977",
+      "LEG-ROME-STATUTE-1998"
+    ]
   }
 }
 ```
