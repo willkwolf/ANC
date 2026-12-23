@@ -60,5 +60,15 @@
   "limitations": [
     "Red sintética; centralidad y concentración no declaran corrupción ni captura.",
     "No hay verificación jurídica de identidades, contratos o beneficiarios finales."
-  ]
+  ],
+  "evidence_class": "EMP",
+  "evidence_type": "empirical_institutional_network",
+  "validation_state": "SYNTHETIC_EXECUTED",
+  "formal_status": "PENDING",
+  "synthetic_executed": true,
+  "dataset_reproduced": false,
+  "formal_verified": false,
+  "operational_test_passed": false,
+  "empirical_completed": false,
+  "legal_review_signed": false
 }

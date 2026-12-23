@@ -321,5 +321,15 @@
   "limitations": [
     "Series macro sintéticas; no constituyen pronóstico ni evaluación de política fiscal real.",
     "La recuperación se define con una regla simplificada de deuda y margen fiscal."
-  ]
+  ],
+  "evidence_class": "EMP",
+  "evidence_type": "empirical_macro_fiscal",
+  "validation_state": "SYNTHETIC_EXECUTED",
+  "formal_status": "PENDING",
+  "synthetic_executed": true,
+  "dataset_reproduced": false,
+  "formal_verified": false,
+  "operational_test_passed": false,
+  "empirical_completed": false,
+  "legal_review_signed": false
 }

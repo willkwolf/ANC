@@ -44,7 +44,16 @@
         "status": "executed",
         "data": "data/inputs/synthetic/exp-01/",
         "report": "reports/experiments/EXP-01.json"
-      }
+      },
+      "evidence_class": "EMP",
+      "evidence_type": "empirical_electoral",
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_status": "PENDING",
+      "dataset_reproduced": false,
+      "formal_verified": false,
+      "operational_test_passed": false,
+      "empirical_completed": false,
+      "legal_review_signed": false
     },
     {
       "id": "EXP-02",
@@ -61,7 +70,16 @@
         "status": "executed",
         "data": "data/inputs/synthetic/exp-02/",
         "report": "reports/experiments/EXP-02.json"
-      }
+      },
+      "evidence_class": "EMP",
+      "evidence_type": "empirical_institutional_network",
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_status": "PENDING",
+      "dataset_reproduced": false,
+      "formal_verified": false,
+      "operational_test_passed": false,
+      "empirical_completed": false,
+      "legal_review_signed": false
     },
     {
       "id": "EXP-03",
@@ -78,7 +96,16 @@
         "status": "executed",
         "data": "data/inputs/synthetic/exp-03/",
         "report": "reports/experiments/EXP-03.json"
-      }
+      },
+      "evidence_class": "EMP",
+      "evidence_type": "empirical_macro_fiscal",
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_status": "PENDING",
+      "dataset_reproduced": false,
+      "formal_verified": false,
+      "operational_test_passed": false,
+      "empirical_completed": false,
+      "legal_review_signed": false
     },
     {
       "id": "EXP-04",
@@ -94,7 +121,16 @@
         "status": "executed",
         "data": "data/inputs/synthetic/exp-04/",
         "report": "reports/experiments/EXP-04.json"
-      }
+      },
+      "evidence_class": "MOD",
+      "evidence_type": "formal_verification",
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_status": "PENDING",
+      "dataset_reproduced": false,
+      "formal_verified": false,
+      "operational_test_passed": false,
+      "empirical_completed": false,
+      "legal_review_signed": false
     },
     {
       "id": "EXP-05",
@@ -111,7 +147,16 @@
         "status": "executed",
         "data": "data/inputs/synthetic/exp-05/",
         "report": "reports/experiments/EXP-05.json"
-      }
+      },
+      "evidence_class": "SYN",
+      "evidence_type": "operational_test",
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_status": "PENDING",
+      "dataset_reproduced": false,
+      "formal_verified": false,
+      "operational_test_passed": false,
+      "empirical_completed": false,
+      "legal_review_signed": false
     }
   ],
   "case_directories": {
@@ -275,5 +320,12 @@
       "G6",
       "G7"
     ]
-  }
+  },
+  "evidence_validation_states": [
+    "SYNTHETIC_EXECUTED",
+    "DATASET_REPRODUCED",
+    "FORMAL_VERIFIED",
+    "OPERATIONAL_TEST_PASSED",
+    "LEGAL_REVIEW_SIGNED"
+  ]
 }

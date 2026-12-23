@@ -6,11 +6,12 @@ Harness versión `0.7.0`, en fase de diseño.
 
 - 17 casos indexados: 5 históricos, 8 adversariales y 4 compuestos.
 - Ningún caso tiene evidencia empírica de ejecución.
-- `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
+- `EXP-01` a `EXP-03` están pendientes como experimentos empíricos; `EXP-04` como verificación formal (`MOD`) y `EXP-05` como prueba operativa vinculada a REC-01/G6. Sus versiones sintéticas están ejecutadas.
 - Hay datasets sintéticos y 12 modelos de juego sintéticos disponibles.
-- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee la propuesta canónica v0.2 y su modelo, integra ANC-ARQ-004 y genera `reports/anc/security-report.*` y `reports/anc/fiscal-report.*` con cinco criterios y ocho escenarios FIS sintéticos.
+- La evaluación ANC secuencial está disponible en `scripts/run_anc.py`; lee la propuesta canónica v0.3 y su modelo JSON embebido, integra ANC-ARQ-004 y genera `reports/anc/security-report.*` y `reports/anc/fiscal-report.*` con cinco criterios y ocho escenarios FIS sintéticos.
 - `run_case.py` solo valida y prepara el caso; no contiene un motor empírico de simulación constitucional.
-- `run_research.py` orquesta SPEC-003, SPEC-004 y la regeneración de informes consolidados.
+- `run_research.py` orquesta SPEC-003, SPEC-004 y la regeneración de informes consolidados, incluido `reports/debate-brief.md`.
+- `build_debate_brief.py` genera un documento de debate `PARTIAL` con evidencia sintética etiquetada, lentes de decisión, valores en juego y preguntas para mesas especializadas; no cierra gaps jurídicos, empíricos u operativos.
 
 ## Estructura
 

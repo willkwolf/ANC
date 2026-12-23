@@ -188,7 +188,7 @@ Fuentes consultadas para esta versión. La inclusión de una fuente no implica q
 [11] Congreso Visible, Proyecto de Acto Legislativo 022/2026 Cámara. Ficha descriptiva complementaria de la iniciativa sobre reforma política y listas cerradas y bloqueadas; fuente académica de seguimiento legislativo. Abrir fuente
 
 
-Estado del documento; Borrador de arquitectura 0.2, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
+Estado del documento; Borrador de arquitectura 0.3, no articulado definitivo, no proyecto de ley radicado y no concepto jurídico. Las disposiciones se presentan como hipótesis normativas para análisis, simulación y revisión. Las decisiones marcadas “pendiente de mesa” no deben convertirse en texto vinculante sin evidencia y concepto jurídico.
 
 Materia | Artículos vigentes a revisar | Trabajo requerido
 Ejecutivo y Gobierno | 113, 115, 188–205 | Separación de jefaturas, investidura, responsabilidad, atribuciones del Presidente y transición.
@@ -235,7 +235,7 @@ Referendo final | No asumido como obligatorio | Concepto jurídico y decisión e
 
 ## 12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales
 
-La versión 0.2 incorpora la adenda ANC-ARQ-004 0.4 como bloque complementario de la arquitectura. La numeración de los artículos 334, 339, 343, 346, 347, 350, 356, 357 y 363 indica concordancias que deben verificarse; las letras S a V son identificadores provisionales para los nuevos artículos. Esta integración no sustituye la revisión de concordancias, jurisprudencia, leyes orgánicas, régimen territorial ni disposiciones transitorias.
+La versión 0.3 incorpora la adenda ANC-ARQ-004 0.4 como bloque complementario de la arquitectura. La numeración de los artículos 334, 339, 343, 346, 347, 350, 356, 357 y 363 indica concordancias que deben verificarse; las letras S a V son identificadores provisionales para los nuevos artículos. Esta integración no sustituye la revisión de concordancias, jurisprudencia, leyes orgánicas, régimen territorial ni disposiciones transitorias.
 
 ### 12.1. Principios y separación funcional
 

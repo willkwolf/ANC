@@ -21,6 +21,9 @@ class SyntheticPipelineTests(unittest.TestCase):
         self.assertIn("Errores de ejecución", report)
         for experiment_id in ["EXP-01", "EXP-02", "EXP-03", "EXP-04", "EXP-05"]:
             self.assertIn(experiment_id, report)
+        self.assertIn("Experimentos empíricos completados: 0", report)
+        self.assertIn("EXP-04 | MOD | formal_verification | SYNTHETIC_EXECUTED", report)
+        self.assertIn("EXP-05 | SYN | operational_test | SYNTHETIC_EXECUTED", report)
 
 
 if __name__ == "__main__":

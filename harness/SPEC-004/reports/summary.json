@@ -3,8 +3,8 @@
   "status": "PARTIAL",
   "findings": 13,
   "rejected_findings": 6,
-  "meta_tests_passed": 18,
-  "meta_tests_total": 18,
+  "meta_tests_passed": 21,
+  "meta_tests_total": 21,
   "gates": [
     {
       "gate": "G0",
@@ -65,7 +65,7 @@
       "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.",
       "scope": "SYN",
       "limitations": [
-        "Falta evidencia de recuperación de la arquitectura real."
+        "Falta evidencia operativa de recuperación de la arquitectura real."
       ]
     },
     {
@@ -73,7 +73,7 @@
       "stage": "Validación de hallazgos",
       "status": "BLOCKED",
       "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica.",
-      "scope": "MOD/DOC",
+      "scope": "LEG",
       "limitations": [
         "No se afirma verificación jurídica especializada."
       ]
@@ -94,8 +94,12 @@
     "cases_blocked": 0,
     "cases_skipped": 0,
     "cases_invalidated_missing_evidence": 0,
-    "experiments_executed": 5,
+    "synthetic_experiments_executed": 5,
+    "datasets_reproduced": 0,
+    "formal_models_verified": 0,
     "empirical_experiments_completed": 0,
+    "operational_tests_passed": 0,
+    "legal_reviews_signed": 0,
     "scenario_runs_executed": 30,
     "historical_replays_executed": 0,
     "empirical_datasets_descriptivos": 2
@@ -109,8 +113,54 @@
     "gates_passed": 7,
     "gates_blocked": 2,
     "empirical_datasets_descriptivos": 2,
-    "empirical_formal_experiments_completed": 0,
+    "datasets_reproduced": 0,
+    "synthetic_experiments_executed": 5,
+    "formal_models_verified": 0,
+    "empirical_experiments_completed": 0,
+    "operational_tests_passed": 0,
+    "legal_reviews_signed": 0,
     "universal_score": null
+  },
+  "source_integrity": {
+    "canonical_input": "anc/inputs/propuesta-anc.md",
+    "model_source": "embedded_json",
+    "manifest_references_valid": true,
+    "documentation_references_valid": true,
+    "finding_references_valid": true,
+    "protocol_errors": []
+  },
+  "execution_layers": {
+    "structural": {
+      "status": "PREPARED",
+      "cases_indexed": 13
+    },
+    "synthetic": {
+      "status": "SYNTHETIC_EXECUTED",
+      "scenario_runs": 30,
+      "experiments": 5
+    },
+    "empirical_descriptive": {
+      "status": "DATASET_REPRODUCED",
+      "datasets": 2,
+      "datasets_reproduced": 0,
+      "formal_experiments": 0
+    },
+    "formal": {
+      "status": "PENDING",
+      "models_verified": 0
+    },
+    "operational": {
+      "status": "PENDING",
+      "tests_passed": 0
+    },
+    "historical": {
+      "status": "SYNTHETIC_REPLAY_ONLY",
+      "replays_executed": 0
+    },
+    "legal": {
+      "status": "PENDING",
+      "reviews_signed": 0
+    }
   },
   "acceptance_matrix": [
     {
@@ -283,6 +333,7 @@
   "warnings": [
     "G6 remains BLOCKED because independent recovery of the real architecture is not demonstrated.",
     "G7 remains BLOCKED pending specialized legal review.",
+    "C5 and EXP formal, empirical or operational evidence remains pending.",
     "EMP datasets are descriptive only; no causal or calibrated inference is claimed."
   ],
   "limitations_by_layer": {

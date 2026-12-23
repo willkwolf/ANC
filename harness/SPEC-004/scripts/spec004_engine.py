@@ -17,6 +17,8 @@ if str(SPEC003_SCRIPTS) not in sys.path:
 from fiscal_engine import evaluate_fiscal_architecture
 
 EVIDENCE_CLASSES = {"SYN", "DOC", "HIS", "EMP", "MOD", "LEG", "INF"}
+ANC_CANONICAL_REF = "anc/inputs/propuesta-anc.md"
+ANC_EMBEDDED_MODEL_REF = "anc/inputs/propuesta-anc.md#embedded_json"
 FORBIDDEN_SECOP_FIELDS = {
     "proveedor_adjudicado", "documento_proveedor", "tipodocproveedor", "n_mero_de_cuenta",
     "nombre_representante_legal", "identificaci_n_representante_legal", "id_contrato",
@@ -94,8 +96,8 @@ def validate_execution_summary(counters, claimed_all_executed=False):
     blocked = counters.get("cases_blocked", 0)
     skipped = counters.get("cases_skipped", 0)
     invalidated = counters.get("cases_invalidated_missing_evidence", 0)
-    experiments = counters.get("experiments_executed", 0)
-    empirical = counters.get("empirical_experiments_completed", 0)
+    if "experiments_executed" in counters:
+        errors.append("experiments_executed es ambiguo; usar contadores por clase de evidencia")
     if prepared > indexed:
         errors.append("cases_prepared no puede exceder cases_indexed")
     if executed > prepared:
@@ -104,11 +106,16 @@ def validate_execution_summary(counters, claimed_all_executed=False):
         errors.append("cases_passed + cases_failed excede cases_executed")
     if blocked + skipped + invalidated > indexed:
         errors.append("Los estados no ejecutados exceden cases_indexed")
-    if empirical > experiments:
-        errors.append("empirical_experiments_completed no puede exceder experiments_executed")
-    for key in ["cases_indexed", "cases_prepared", "cases_executed", "cases_passed", "cases_failed", "cases_blocked", "cases_skipped", "cases_invalidated_missing_evidence", "experiments_executed", "empirical_experiments_completed"]:
-        if counters.get(key, 0) < 0:
-            errors.append(f"{key} no puede ser negativo")
+    count_keys = [
+        "cases_indexed", "cases_prepared", "cases_executed", "cases_passed", "cases_failed",
+        "cases_blocked", "cases_skipped", "cases_invalidated_missing_evidence",
+        "synthetic_experiments_executed", "datasets_reproduced", "formal_models_verified", "empirical_experiments_completed", "operational_tests_passed",
+        "legal_reviews_signed",
+    ]
+    for key in count_keys:
+        value = counters.get(key, 0)
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            errors.append(f"{key} debe ser un entero no negativo")
     if claimed_all_executed and executed != indexed:
         errors.append("No se pueden reclamar todos los casos ejecutados")
     return errors
@@ -223,6 +230,11 @@ def scenario_log(case_id, family, variant, status, assumptions, events, outcome,
         "assumptions": assumptions,
         "events": [{"step": index + 1, "event": event} for index, event in enumerate(events)],
         "outcome": outcome,
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "dataset_reproduced": False,
+        "formal_verified": False,
+        "operational_test_passed": False,
+        "legal_review_signed": False,
         "formal_validation": False,
     }
 
@@ -280,12 +292,13 @@ def build_scenarios(fiscal_report):
     return logs
 
 
-def summarize_scenarios(logs, empirical_datasets=0):
+def summarize_scenarios(logs, empirical_datasets=0, experiment_summary=None):
     by_case = {}
     for log in logs:
         by_case.setdefault(log["case_id"], []).append(log)
     passed = sum(all(log["status"] == "PASS_SYNTHETIC" for log in items) for items in by_case.values())
     failed = len(by_case) - passed
+    experiment_summary = experiment_summary or {}
     counters = {
         "cases_indexed": len(by_case),
         "cases_prepared": len(by_case),
@@ -295,8 +308,12 @@ def summarize_scenarios(logs, empirical_datasets=0):
         "cases_blocked": 0,
         "cases_skipped": 0,
         "cases_invalidated_missing_evidence": 0,
-        "experiments_executed": 5,
-        "empirical_experiments_completed": 0,
+        "synthetic_experiments_executed": experiment_summary.get("synthetic_experiments_executed", 0),
+        "datasets_reproduced": experiment_summary.get("datasets_reproduced", 0),
+        "formal_models_verified": experiment_summary.get("formal_models_verified", 0),
+        "empirical_experiments_completed": experiment_summary.get("empirical_experiments_completed", 0),
+        "operational_tests_passed": experiment_summary.get("operational_tests_passed", 0),
+        "legal_reviews_signed": experiment_summary.get("legal_reviews_signed", 0),
         "scenario_runs_executed": len(logs),
         "historical_replays_executed": 0,
         "empirical_datasets_descriptivos": empirical_datasets,
@@ -349,8 +366,8 @@ def build_findings(anc_report, fiscal_report, source_blocks):
         recommendation = recommendations.get(finding_id, {})
         source_text = recommendation.get("source_text") or finding_id
         source_refs = [
-            "anc/inputs/propuesta-anc.md",
-            "anc/inputs/propuesta-anc.model.json",
+            ANC_CANONICAL_REF,
+            ANC_EMBEDDED_MODEL_REF,
             f"harness/SPEC-003/reports/anc/security-report.json#failures/{finding_id}",
         ]
         if recommendation.get("source_location"):
@@ -406,7 +423,7 @@ def build_findings(anc_report, fiscal_report, source_blocks):
             "severity": "MODERATE",
             "confidence": "PLAUSIBLE",
             "evidence_class": "MOD",
-            "source_refs": ["anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria", "anc/inputs/propuesta-anc.md"],
+            "source_refs": ["anc/inputs/propuesta-anc.md#/fiscal_architecture/criteria", ANC_CANONICAL_REF],
             "observation": criterion["finding"],
             "causal_mechanism": f"Controles parciales: {criterion['partial_controls']}; faltantes: {criterion['missing_controls']}.",
             "existing_controls": "Controles fiscales declarados; operación no verificada.",
@@ -435,7 +452,7 @@ def build_findings(anc_report, fiscal_report, source_blocks):
             "severity": "MODERATE",
             "confidence": "SPECULATIVE",
             "evidence_class": "SYN",
-            "source_refs": ["anc/inputs/propuesta-anc.model.json#fiscal_architecture/scenarios"],
+            "source_refs": ["anc/inputs/propuesta-anc.md#/fiscal_architecture/scenarios", ANC_CANONICAL_REF],
             "observation": scenario["vulnerability"],
             "causal_mechanism": scenario["consequence"],
             "existing_controls": "Controles parciales declarados en el modelo.",
@@ -480,8 +497,8 @@ def build_gates(context):
         {"gate": "G3", "stage": "Modelado de amenazas", "status": "PASS" if scenarios_ok else "BLOCKED", "output": "Inventario de escenarios MX, FIS y REC."},
         {"gate": "G4", "stage": "Validación histórica y empírica", "status": "PASS" if empirical_ok else "BLOCKED", "output": "Registro EMP reproducible y descriptivo; validación causal y con microdatos pendiente.", "scope": "DESCRIPTIVE_ONLY", "limitations": context["empirical_limitations"]},
         {"gate": "G5", "stage": "Simulaciones y pruebas de estrés", "status": "PASS" if scenarios_ok else "BLOCKED", "output": f"{context['scenario_runs_executed']} ejecuciones sintéticas de escenarios con supuestos y registros.", "scope": "SYN", "limitations": ["Sin calibración de payoffs ni validación formal FIS."]},
-        {"gate": "G6", "stage": "Análisis de recuperación", "status": "BLOCKED", "output": "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.", "scope": "SYN", "limitations": ["Falta evidencia de recuperación de la arquitectura real."]},
-        {"gate": "G7", "stage": "Validación de hallazgos", "status": "BLOCKED" if context["legal_review_pending"] else "PASS", "output": "Revisión jurídica especializada pendiente; no se afirma validación jurídica." if context["legal_review_pending"] else "Revisión jurídica especializada completada.", "scope": "MOD/DOC", "limitations": ["No se afirma verificación jurídica especializada."] if context["legal_review_pending"] else []},
+        {"gate": "G6", "stage": "Análisis de recuperación", "status": "PASS" if context.get("recovery_operational_valid") else "BLOCKED", "output": "Prueba operativa de recuperación observada con tres dominios, RTO/RPO, hashes y testigo independiente." if context.get("recovery_operational_valid") else "REC-01 de recuperación sintética ejecutado; la recuperación independiente de la arquitectura real no está demostrada.", "scope": "INF" if context.get("recovery_operational_valid") else "SYN", "limitations": [] if context.get("recovery_operational_valid") else ["Falta evidencia operativa de recuperación de la arquitectura real."]},
+        {"gate": "G7", "stage": "Validación de hallazgos", "status": "PASS" if context.get("legal_review_valid") else "BLOCKED", "output": "Concepto jurídico escrito y firmado por especialistas; no equivale a certificación definitiva." if context.get("legal_review_valid") else "Revisión jurídica especializada pendiente; no se afirma validación jurídica.", "scope": "LEG", "limitations": [] if context.get("legal_review_valid") else ["No se afirma verificación jurídica especializada."]},
         {"gate": "G8", "stage": "Generación de reportes", "status": "PASS" if context["report_consistent"] else "BLOCKED", "output": "Reportes humano y máquina generados con hallazgos consistentes."},
     ]
     return gates
@@ -507,5 +524,8 @@ def run_meta_tests(context):
         ("META-16", context["open_choices_rejected"], "Opciones legítimas no son defectos activos."),
         ("META-17", context["fiscal_coverage_complete"], "Cinco criterios y ocho FIS cubiertos."),
         ("META-18", context.get("acceptance_matrix_valid", False), "Matriz C1–C5 distingue estado sintético y formal pendiente."),
+        ("META-19", context.get("source_references_valid", False), "Manifiesto, hallazgos y documentación usan el input ANC canónico y referencias existentes."),
+        ("META-20", context.get("protocols_valid", False), "Contratos FIS, REC, jurídico y de evidencia son completos y no anticipan aprobaciones."),
+        ("META-21", not context.get("experiment_errors", []), "Los contadores separan ejecución sintética, datasets, formal, operativa, empíricos y jurídica."),
     ]
     return [{"id": identifier, "status": "PASS" if passed else "FAIL", "evidence_class": "SYN", "observation": observation} for identifier, passed, observation in checks]

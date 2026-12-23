@@ -29,10 +29,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ├── anc/
 │   ├── README.md
 │   └── inputs/
-│       ├── propuesta-anc.md
-│       ├── propuesta-anc.model.json
-│       ├── propuesta-anc-v0.1.md
-│       └── propuesta-anc-v0.1.model.json
+│       └── propuesta-anc.md
 ├── harness/
 │   ├── SPEC-003/
 │   │   ├── README.md
@@ -61,13 +58,16 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │   │   │   ├── fiscal_engine.py
 │   │   │   ├── run_synthetic.py
 │   │   │   ├── run_research.py
-│   │   │   └── build_synthetic_report.py
+│   │   │   ├── build_synthetic_report.py
+│   │   │   └── build_debate_brief.py
 │   │   └── reports/
 │   │       └── anc/
 │   └── SPEC-004/
 │       ├── manifest.json
 │       ├── data/inputs/
+│       │   └── protocols/
 │       ├── scripts/
+│       │   ├── evidence_contracts.py
 │       │   ├── fetch_datasets.py
 │       │   ├── spec004_engine.py
 │       │   └── run_spec004.py
@@ -99,8 +99,9 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 4. Los scripts validan estructura y preparan casos.
 5. La evidencia real se guarda en `data/evidence/` y se refleja en `observed_evidence`.
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`; SPEC-004 añade snapshots EMP descriptivos y escenarios SYN/FIS/REC sin afirmaciones causales.
-7. `run_anc.py` lee el único input `anc/inputs/propuesta-anc.md`, extrae el modelo JSON embebido y aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5 y los bloqueos G6/G7 sin marcar validación formal.
+7. `run_anc.py` lee el único input `anc/inputs/propuesta-anc.md`, extrae el modelo JSON embebido y aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5, los contratos de evidencia y los bloqueos C5/G6/G7 sin marcar validación formal, operativa o jurídica.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
+9. `build_debate_brief.py` consolida una síntesis `PARTIAL` para debate político y técnico: separa evidencia sintética de preguntas para mesas jurídicas, técnicas, operativas y ciudadanas, sin elevar simulaciones a certezas.
 
 ## Contrato de un caso
 
@@ -146,7 +147,7 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - Sin motor empírico de simulación constitucional; el motor sintético está disponible.
 - EXP-01 a EXP-05 como experimentos empíricos pendientes; sus versiones sintéticas están ejecutadas.
 - Sin evidencia empírica de ejecución de casos HT, ST o MX.
-- La integración ANC-ARQ-004 está en v0.2; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
+- La integración ANC-ARQ-004 está en v0.3; SPEC-004 está ejecutado como capa sintética `PARTIAL`, con validación adversarial independiente, recuperación operativa, verificación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
 

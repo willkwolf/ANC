@@ -92,5 +92,15 @@
   "limitations": [
     "Modelo formal sintético; la transición opaque_emergency es un caso negativo deliberado.",
     "No demuestra completitud de la arquitectura constitucional real."
-  ]
+  ],
+  "evidence_class": "MOD",
+  "evidence_type": "formal_verification",
+  "validation_state": "SYNTHETIC_EXECUTED",
+  "formal_status": "PENDING",
+  "synthetic_executed": true,
+  "dataset_reproduced": false,
+  "formal_verified": false,
+  "operational_test_passed": false,
+  "empirical_completed": false,
+  "legal_review_signed": false
 }

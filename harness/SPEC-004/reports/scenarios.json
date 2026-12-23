@@ -27,6 +27,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -57,6 +62,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -87,6 +97,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -117,6 +132,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -147,6 +167,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -177,6 +202,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -207,6 +237,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -237,6 +272,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -267,6 +307,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -297,6 +342,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -327,6 +377,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -357,6 +412,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -387,6 +447,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -417,6 +482,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -447,6 +517,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -477,6 +552,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -507,6 +587,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -537,6 +622,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -567,6 +657,11 @@
       "captured": false,
       "mechanism": "pressure <= detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -597,6 +692,11 @@
       "captured": true,
       "mechanism": "pressure > detection"
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -631,6 +731,11 @@
       "consequence": "Deterioro de inversión y servicios durante la recesión.",
       "safeguard": "Excepción temporal, motivada, evaluada y con trayectoria de retorno."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -665,6 +770,11 @@
       "consequence": "Rigidez del gasto y obligaciones no financiadas.",
       "safeguard": "Evaluación fiscal pública y trazabilidad de la obligación."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -699,6 +809,11 @@
       "consequence": "La regla de oro puede eludirse mediante contabilidad creativa.",
       "safeguard": "Catálogo homogéneo, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y determinación de responsabilidades."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -733,6 +848,11 @@
       "consequence": "Presión simultánea sobre inflación, recaudo y deuda.",
       "safeguard": "Registro de exposición, pruebas de estrés y plan coordinado de Hacienda y Planeación con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -767,6 +887,11 @@
       "consequence": "Un veto informal puede sustituir la responsabilidad democrática.",
       "safeguard": "Arbitraje del Jefe de Gobierno y responsabilidad política explícita."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -801,6 +926,11 @@
       "consequence": "Una mayoría o grupo económico puede influir en la evaluación.",
       "safeguard": "Selección pública plural, períodos no renovables y escalonados, financiación identificable y protegida contra represalias, incompatibilidades, publicidad y auditoría de recursos."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -835,6 +965,11 @@
       "consequence": "Obligaciones territoriales sin capacidad de ejecución.",
       "safeguard": "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -869,6 +1004,11 @@
       "consequence": "La inversión visible desplaza la conservación de activos.",
       "safeguard": "Costo de ciclo de vida, registro del estado de activos, mantenimiento preventivo programado, evaluación del mantenimiento diferido y justificación pública de cualquier postergación."
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -908,6 +1048,11 @@
       "recovered": true,
       "real_architecture_validated": false
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   },
   {
@@ -943,6 +1088,11 @@
       "recovered": false,
       "real_architecture_validated": false
     },
+    "validation_state": "SYNTHETIC_EXECUTED",
+    "dataset_reproduced": false,
+    "formal_verified": false,
+    "operational_test_passed": false,
+    "legal_review_signed": false,
     "formal_validation": false
   }
 ]

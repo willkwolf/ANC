@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "FIS-ADVERSARIAL-001",
+  "version": "1.0.0",
+  "status": "DEFINED_SYNTHETIC_PROTOCOL_PENDING_INDEPENDENT_EXECUTION",
+  "source": "anc/inputs/propuesta-anc.md#/fiscal_architecture/scenarios",
+  "scenarios": [
+    {
+      "id": "FIS-01",
+      "actor_adversarial": "Mayoría o Ejecutivo que prolonga una excepción fiscal.",
+      "assets": [
+        "excepciones fiscales",
+        "capacidades habilitantes",
+        "presupuesto"
+      ],
+      "capabilities": [
+        "manipulación del plazo",
+        "desplazamiento de ajuste a capacidades esenciales"
+      ],
+      "preconditions": [
+        "El actor dispone de mayoría o influencia sobre la decisión y de acceso a la agenda presupuestaria."
+      ],
+      "sequence": [
+        "Caída del recaudo",
+        "Evaluación de excepción",
+        "Protección de servicios",
+        "Senda de retorno"
+      ],
+      "safeguards": [
+        "Excepción temporal, motivada, evaluada y con trayectoria de retorno."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Una excepción mal delimitada puede prolongarse o desplazar ajustes a capacidades esenciales.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-02",
+      "actor_adversarial": "Mayoría que crea obligaciones sin financiación identificable.",
+      "assets": [
+        "obligaciones públicas",
+        "fuentes de financiación",
+        "responsabilidad política"
+      ],
+      "capabilities": [
+        "creación de obligaciones",
+        "ocultación de financiación"
+      ],
+      "preconditions": [
+        "La obligación se aprueba sin una fuente estructural y registro público suficientes."
+      ],
+      "sequence": [
+        "Iniciativa de gasto",
+        "Identificación de costo",
+        "Asignación de fuente",
+        "Control político"
+      ],
+      "safeguards": [
+        "Evaluación fiscal pública y trazabilidad de la obligación."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Una mayoría puede crear obligaciones sin identificar responsabilidad ni financiación.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-03",
+      "actor_adversarial": "Administrador fiscal o tercero que manipula la clasificación de activos.",
+      "assets": [
+        "registro de activos",
+        "capital neto",
+        "auditoría y rectificación"
+      ],
+      "capabilities": [
+        "reclasificación",
+        "alteración de depreciación",
+        "elusión de auditoría"
+      ],
+      "preconditions": [
+        "El registro contable y la auditoría no son completamente independientes ni conciliables."
+      ],
+      "sequence": [
+        "Reclasificación contable",
+        "Auditoría independiente",
+        "Corrección",
+        "Evaluación de capital neto"
+      ],
+      "safeguards": [
+        "Catálogo homogéneo, conciliación presupuesto-contabilidad-estadísticas, registro de activos, auditoría independiente, rectificación publicada y determinación de responsabilidades."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "La clasificación puede manipularse si el registro de activos, la depreciación y la auditoría no son independientes o no dejan rastro de corrección.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-04",
+      "actor_adversarial": "Actor externo o coalición que combina choque, deuda y respuesta institucional.",
+      "assets": [
+        "exposición externa",
+        "deudas contingentes",
+        "coordinación de respuesta"
+      ],
+      "capabilities": [
+        "concentración de exposición",
+        "coordinación selectiva de respuesta"
+      ],
+      "preconditions": [
+        "La arquitectura combina exposición externa, obligaciones contingentes y coordinación de autoridades."
+      ],
+      "sequence": [
+        "Choque externo",
+        "Diagnóstico de exposición",
+        "Evaluación de contingentes",
+        "Respuesta coordinada"
+      ],
+      "safeguards": [
+        "Registro de exposición, pruebas de estrés y plan coordinado de Hacienda y Planeación con responsables, costos, duración e indicadores; respeto a la autonomía del Banco de la República."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Un choque externo puede combinar depreciación, deuda en moneda extranjera, concentración de importaciones y presión sobre precios e ingresos.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-05",
+      "actor_adversarial": "Actor que procura un veto unilateral en el arbitraje.",
+      "assets": [
+        "competencias",
+        "arbitraje",
+        "trazabilidad pública"
+      ],
+      "capabilities": [
+        "concentración de arbitraje",
+        "elusión de publicación"
+      ],
+      "preconditions": [
+        "El procedimiento de arbitraje no tiene límites objetivos ni publicación independiente."
+      ],
+      "sequence": [
+        "Discrepancia fiscal",
+        "Arbitraje del Jefe de Gobierno",
+        "Publicación de discrepancia",
+        "Responsabilidad política"
+      ],
+      "safeguards": [
+        "Arbitraje del Jefe de Gobierno y responsabilidad política explícita."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "El procedimiento de arbitraje necesita validación operativa.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-06",
+      "actor_adversarial": "Mayoría o Ejecutivo que sustituye integrantes o reduce recursos de la autoridad fiscal.",
+      "assets": [
+        "independencia fiscal",
+        "selección plural",
+        "financiación protegida"
+      ],
+      "capabilities": [
+        "sustitución de autoridades",
+        "reducción de financiación",
+        "presiones de represalia"
+      ],
+      "preconditions": [
+        "La selección, financiación y términos de la autoridad fiscal son vulnerables a presión política."
+      ],
+      "sequence": [
+        "Designación",
+        "Verificación de independencia",
+        "Evaluación pública",
+        "Control de captura"
+      ],
+      "safeguards": [
+        "Selección pública plural, períodos no renovables y escalonados, financiación identificable y protegida contra represalias, incompatibilidades, publicidad y auditoría de recursos."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Una mayoría puede reducir recursos o sustituir simultáneamente integrantes de la autoridad fiscal y comprometer su independencia.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-07",
+      "actor_adversarial": "Entidad transferente o receptora que simula capacidad de ejecución.",
+      "assets": [
+        "transferencias",
+        "competencias",
+        "capacidad territorial"
+      ],
+      "capabilities": [
+        "transferencia nominal",
+        "subestimación de costos y capacidades"
+      ],
+      "preconditions": [
+        "La transferencia no está acompañada de matriz de costos, recursos y capacidades."
+      ],
+      "sequence": [
+        "Transferencia de competencia",
+        "Asignación de recursos",
+        "Verificación de capacidad",
+        "Seguimiento territorial"
+      ],
+      "safeguards": [
+        "Matriz previa de competencias, costo, fuente, capacidad, cronograma, fortalecimiento, gradualidad diferenciada y evaluación; transferencia gradual, simultánea y equivalente conforme a los artículos 356 y 357."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Una transferencia nominal puede no corresponder al costo del servicio ni a la capacidad administrativa, técnica y operativa de la entidad receptora.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    },
+    {
+      "id": "FIS-08",
+      "actor_adversarial": "Planificador que posterga mantenimiento para priorizar inversión nueva.",
+      "assets": [
+        "activos",
+        "mantenimiento",
+        "costos de ciclo de vida"
+      ],
+      "capabilities": [
+        "postergación de mantenimiento",
+        "subestimación de costos futuros"
+      ],
+      "preconditions": [
+        "La decisión de inversión no incorpora costo de ciclo de vida ni estado de activos."
+      ],
+      "sequence": [
+        "Proyecto nuevo",
+        "Evaluación de ciclo de vida",
+        "Protección de mantenimiento",
+        "Decisión presupuestaria"
+      ],
+      "safeguards": [
+        "Costo de ciclo de vida, registro del estado de activos, mantenimiento preventivo programado, evaluación del mantenimiento diferido y justificación pública de cualquier postergación."
+      ],
+      "expected_result": "La salvaguardia detecta la ruta de ataque, preserva la integridad de los registros y deja evidencia revisable.",
+      "failure_criterion": "Los proyectos nuevos pueden desplazar mantenimiento y generar deterioro, costos futuros o interrupción de servicios.",
+      "required_evidence": [
+        "protocolo versionado y hash del input canónico",
+        "registros de ejecución con resultados esperados y observados",
+        "revisión independiente del equipo que no diseñó los controles",
+        "registro de falsos positivos, falsos negativos y límites de detección"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "SYNTHETIC_EXECUTED",
+      "formal_validation": false,
+      "evidence_class": "SYN"
+    }
+  ],
+  "composite_scenarios": [
+    {
+      "id": "FIS-COMP-01",
+      "actor_adversarial": "Coalición que combina captura de una autoridad de control, manipulación presupuestaria y alteración de registros.",
+      "assets": [
+        "autoridad de control",
+        "registro fiscal",
+        "custodia de evidencia",
+        "recursos públicos"
+      ],
+      "capabilities": [
+        "captura de control",
+        "manipulación presupuestaria",
+        "alteración de bitácoras"
+      ],
+      "preconditions": [
+        "Los controles individuales no comparten una revisión independiente ni una copia inmutable aislada."
+      ],
+      "sequence": [
+        "Captura de la autoridad de control",
+        "Manipulación de la clasificación presupuestaria",
+        "Alteración de registros",
+        "Intento de recuperación desde el dominio comprometido"
+      ],
+      "safeguards": [
+        "Detección independiente",
+        "Custodia distribuida",
+        "Copia inmutable aislada",
+        "Recuperación desde un dominio no comprometido"
+      ],
+      "expected_result": "La coalición no puede alterar o borrar todas las copias; la recuperación usa un dominio independiente y queda testimoniada.",
+      "failure_criterion": "Una sola identidad, proveedor o administrador puede comprometer simultáneamente control, registros y recuperación.",
+      "required_evidence": [
+        "ejecución compuesta versionada",
+        "evidencia de los tres dominios",
+        "hashes de integridad",
+        "RTO/RPO observados",
+        "testigo independiente"
+      ],
+      "independent_reviewer_required": true,
+      "validation_state": "PENDING",
+      "formal_validation": false,
+      "evidence_class": "SYN",
+      "components": [
+        "FIS-03",
+        "FIS-06",
+        "REC-01"
+      ],
+      "execution_status": "NOT_EXECUTED"
+    }
+  ],
+  "limitations": [
+    "El protocolo versiona escenarios y criterios; no demuestra resistencia adversarial independiente.",
+    "La ejecución y la revisión deben ser realizadas por un equipo separado del diseñador de controles.",
+    "Las alertas no declaran corrupción ni captura institucional automáticamente."
+  ]
+}

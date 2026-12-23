@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0",
+  "architecture_id": "ANC-RECOVERY-REFERENCE-001",
+  "version": "1.0.0",
+  "status": "REFERENCE_ONLY_PENDING_OBSERVED_TEST",
+  "validation_state": "PENDING",
+  "operational_test_passed": false,
+  "common_root_identity": null,
+  "domains": [
+    {
+      "id": "domain-a",
+      "administration": "admin-a",
+      "identity": "identity-a",
+      "key_custody": "keys-a",
+      "role": "primary"
+    },
+    {
+      "id": "domain-b",
+      "administration": "admin-b",
+      "identity": "identity-b",
+      "key_custody": "keys-b",
+      "role": "secondary"
+    },
+    {
+      "id": "domain-c",
+      "administration": "admin-c",
+      "identity": "identity-c",
+      "key_custody": "keys-c",
+      "role": "independent_recovery"
+    }
+  ],
+  "immutable_copy": {
+    "domain": "domain-c",
+    "isolated_from_admin_plane": true,
+    "retention": "versioned_snapshots",
+    "integrity": "sha256_manifest"
+  },
+  "recovery_test": {
+    "test_id": "REC-01/EXP-05",
+    "source_domain": "domain-c",
+    "compromised_domain": "domain-a",
+    "rto_target_seconds": 900,
+    "rpo_target_seconds": 300,
+    "witness": "independent_external_witness_required",
+    "evidence_required": [
+      "bitácora de administración por dominio",
+      "prueba de que ninguna identidad raíz controla los tres dominios",
+      "hashes antes y después de la restauración",
+      "RTO y RPO observados",
+      "inventario de servicios recuperados",
+      "testimonio del testigo independiente"
+    ],
+    "observed_result": null
+  },
+  "reference": "NIST SP 800-61 Rev. 2, CP-10: system recovery and reconstitution",
+  "limitations": [
+    "Este archivo define una arquitectura de referencia; no demuestra infraestructura real ni separa identidades en producción.",
+    "La ejecución debe usar datos sintéticos o públicos y recursos de prueba provisionados, sin datos estatales sensibles.",
+    "G6 permanece BLOCKED hasta evidencia operativa observada y testigo independiente."
+  ]
+}

@@ -31,15 +31,15 @@
 | MX-03 | composite_stress | Determinar si la seguridad nacional puede utilizarse para eliminar controles. | not_executed | SPEC-SEC-RES-001, SPEC-ANTI-TROJAN-001, EXC-RESILIENCE |
 | MX-04 | composite_stress | Evaluar la recuperación del Estado cuando los controles formales han sido comprometidos. | not_executed | SPEC-RES-001, SPEC-CAP-OBS-001, SPEC-ADM-RES-001 |
 
-## Experimentos empíricos
+## Experimentos, verificación y pruebas operativas
 
-| Experimento | Estado | Datos | Resultado |
-|---|---|---|---|
-| EXP-01 | pending | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
-| EXP-02 | pending | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
-| EXP-03 | pending | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
-| EXP-04 | pending | Competencias representadas como máquina de estados. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
-| EXP-05 | pending | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | No ejecutado como experimento formal con microdatos; la capa sintética se reporta por separado. |
+| Experimento | Clase | Tipo | Estado | Validación | Datos | Resultado |
+|---|---|---|---|---|---|---|
+| EXP-01 | EMP | empirical_electoral | pending | SYNTHETIC_EXECUTED | Resultados legislativos colombianos de 2002, 2006, 2010, 2014, 2018 y 2022. | No ejecutado como experimento empírico con datos reales; la capa sintética se reporta por separado. |
+| EXP-02 | EMP | empirical_institutional_network | pending | SYNTHETIC_EXECUTED | Nombramientos, contratación, financiación política, beneficiarios finales accesibles legalmente y conflictos de interés. | No ejecutado como experimento empírico con datos reales; la capa sintética se reporta por separado. |
+| EXP-03 | EMP | empirical_macro_fiscal | pending | SYNTHETIC_EXECUTED | Series de deuda, ingresos tributarios, tasas de interés, crecimiento, inflación, tipo de cambio, inversión pública y composición del gasto. | No ejecutado como experimento empírico con datos reales; la capa sintética se reporta por separado. |
+| EXP-04 | MOD | formal_verification | pending | SYNTHETIC_EXECUTED | Competencias representadas como máquina de estados. | Ejecución sintética; verificación formal de invariantes y transiciones pendiente. |
+| EXP-05 | SYN | operational_test | pending | SYNTHETIC_EXECUTED | Pérdida de proveedores, registros inaccesibles, credenciales comprometidas, interrupción de servicios y cambios masivos de funcionarios. | Ejecución sintética; prueba operativa pendiente y vinculada a REC-01/G6. |
 
 ## Evaluación ANC y fiscal sintética
 
@@ -59,7 +59,7 @@
 
 ## Validación SPEC-004
 
-- Estado: `PARTIAL`; meta-tests: 18/18.
+- Estado: `PARTIAL`; meta-tests: 21/21.
 - Evidencia EMP descriptiva y escenarios SYN vinculados sin afirmaciones causales.
 - [Informe SPEC-004](../../SPEC-004/reports/report.md).
 

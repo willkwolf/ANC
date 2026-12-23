@@ -18,7 +18,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 252",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_343"
       ],
       "finding": "ambigua_343",
@@ -48,7 +48,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_346"
       ],
       "finding": "ambigua_346",
@@ -78,7 +78,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 256",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_347"
       ],
       "finding": "ambigua_347",
@@ -108,7 +108,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 260",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_356"
       ],
       "finding": "ambigua_356",
@@ -138,7 +138,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_357"
       ],
       "finding": "ambigua_357",
@@ -168,7 +168,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 266",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_S"
       ],
       "finding": "ambigua_S",
@@ -198,7 +198,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 268",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_T"
       ],
       "finding": "ambigua_T",
@@ -232,7 +232,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_C"
       ],
       "finding": "incentivo_mayoria_C",
@@ -265,7 +265,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_N"
       ],
       "finding": "incentivo_ejecutivo_N",
@@ -295,7 +295,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 254",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_mayoria_346"
       ],
       "finding": "incentivo_mayoria_346",
@@ -325,7 +325,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 270",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_ejecutivo_U"
       ],
       "finding": "incentivo_ejecutivo_U",
@@ -355,7 +355,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#12. Integración ANC-ARQ-004 — arquitectura fiscal y capacidades nacionales, línea 262",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/incentivo_coalicion_357"
       ],
       "finding": "incentivo_coalicion_357",
@@ -392,7 +392,7 @@
       ],
       "execution": "harness/SPEC-003/reports/anc/fiscal-report.json",
       "evidence": [
-        "anc/inputs/propuesta-anc.model.json#fiscal_architecture/criteria",
+        "anc/inputs/propuesta-anc.md#/fiscal_architecture/criteria",
         "anc/inputs/propuesta-anc.md"
       ],
       "finding": "fiscal_C5",
@@ -428,7 +428,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 93",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_A"
       ],
       "finding": "ambigua_A",
@@ -458,7 +458,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 97",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_C"
       ],
       "finding": "ambigua_C",
@@ -488,7 +488,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 103",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_F"
       ],
       "finding": "ambigua_F",
@@ -518,7 +518,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 105",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_G"
       ],
       "finding": "ambigua_G",
@@ -548,7 +548,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 119",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_N"
       ],
       "finding": "ambigua_N",
@@ -578,7 +578,7 @@
       "evidence": [
         "anc/inputs/propuesta-anc.md#4. Bases normativas preliminares, línea 125",
         "anc/inputs/propuesta-anc.md",
-        "anc/inputs/propuesta-anc.model.json",
+        "anc/inputs/propuesta-anc.md#embedded_json",
         "harness/SPEC-003/reports/anc/security-report.json#failures/ambigua_Q"
       ],
       "finding": "ambigua_Q",

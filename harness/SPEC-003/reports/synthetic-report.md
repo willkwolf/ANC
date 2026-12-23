@@ -40,15 +40,22 @@
 | MX-03 | 6 | 1 | sí |
 | MX-04 | 6 | 1 | sí |
 
-## Experimentos sintéticos
+## Experimentos y verificación — capa sintética
 
-| Experimento | Estado | Resumen de métricas |
-|---|---|---|
-| EXP-01 | synthetic_executed | ENP promedio=4.0052; duración promedio de coalición=3.6667 años. |
-| EXP-02 | synthetic_executed | Cobertura documental=0.8889; participación del actor principal=0.4462. |
-| EXP-03 | synthetic_executed | Deuda máxima=75.431% del PIB; años de choque=[2008, 2009, 2010, 2020, 2021, 2022, 2023]. |
-| EXP-04 | synthetic_executed | Transiciones inválidas=1; estados sin salida=['opaque_emergency']. |
-| EXP-05 | synthetic_executed | Detección promedio=2.0; recuperación promedio=8.6667; integridad de evidencia=0.91. |
+- Ejecuciones sintéticas: 5.
+- Datasets de experimentos reproducidos: 0.
+- Modelos formalmente verificados: 0.
+- Experimentos empíricos completados: 0.
+- Pruebas operativas superadas: 0.
+- Revisiones jurídicas firmadas: 0.
+
+| Experimento | Clase | Tipo | Estado de validación | Estado de ejecución | Resumen de métricas |
+|---|---|---|---|---|---|
+| EXP-01 | EMP | empirical_electoral | SYNTHETIC_EXECUTED | synthetic_executed | ENP promedio=4.0052; duración promedio de coalición=3.6667 años. |
+| EXP-02 | EMP | empirical_institutional_network | SYNTHETIC_EXECUTED | synthetic_executed | Cobertura documental=0.8889; participación del actor principal=0.4462. |
+| EXP-03 | EMP | empirical_macro_fiscal | SYNTHETIC_EXECUTED | synthetic_executed | Deuda máxima=75.431% del PIB; años de choque=[2008, 2009, 2010, 2020, 2021, 2022, 2023]. |
+| EXP-04 | MOD | formal_verification | SYNTHETIC_EXECUTED | synthetic_executed | Transiciones inválidas=1; estados sin salida=['opaque_emergency']. |
+| EXP-05 | SYN | operational_test | SYNTHETIC_EXECUTED | synthetic_executed | Detección promedio=2.0; recuperación promedio=8.6667; integridad de evidencia=0.91. |
 
 ## Evaluación de seguridad ANC
 
@@ -150,7 +157,7 @@
 
 ## Validación SPEC-004 — evidencia y escenarios
 
-- Estado: `PARTIAL`; meta-tests: 18/18.
+- Estado: `PARTIAL`; meta-tests: 21/21.
 - Los snapshots EMP son descriptivos; los escenarios SYN no calibran payoffs ni demuestran causalidad.
 - [Informe SPEC-004](../../SPEC-004/reports/report.md) y [salida máquina](../../SPEC-004/reports/machine-output.json).
 

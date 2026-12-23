@@ -9,6 +9,29 @@ HARNESS_ROOT = SCRIPT_DIR.parent
 INPUT_ROOT = HARNESS_ROOT / "data" / "inputs" / "synthetic"
 REPORTS_DIR = HARNESS_ROOT / "reports" / "experiments"
 
+EXPERIMENT_METADATA = {
+    "EXP-01": {"evidence_class": "EMP", "evidence_type": "empirical_electoral"},
+    "EXP-02": {"evidence_class": "EMP", "evidence_type": "empirical_institutional_network"},
+    "EXP-03": {"evidence_class": "EMP", "evidence_type": "empirical_macro_fiscal"},
+    "EXP-04": {"evidence_class": "MOD", "evidence_type": "formal_verification"},
+    "EXP-05": {"evidence_class": "SYN", "evidence_type": "operational_test"},
+}
+
+
+def classify_experiment(report):
+    report.update(EXPERIMENT_METADATA[report["id"]])
+    report.update({
+        "validation_state": "SYNTHETIC_EXECUTED",
+        "formal_status": "PENDING",
+        "synthetic_executed": True,
+        "dataset_reproduced": False,
+        "formal_verified": False,
+        "operational_test_passed": False,
+        "empirical_completed": False,
+        "legal_review_signed": False,
+    })
+    return report
+
 
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -306,17 +329,31 @@ def main():
         except Exception as error:
             errors.append(f"{function.__name__}: {type(error).__name__}: {error}")
             continue
+        report = classify_experiment(report)
         write_json(REPORTS_DIR / f"{report['id']}.json", report)
         reports.append(report)
+
+    summary_entries = []
+    for report in reports:
+        entry = {"id": report["id"], "status": report["status"], "metrics": report["metrics"]}
+        for key in [
+            "evidence_class", "evidence_type", "validation_state", "formal_status",
+            "dataset_reproduced", "formal_verified", "operational_test_passed",
+            "empirical_completed", "legal_review_signed",
+        ]:
+            entry[key] = report[key]
+        summary_entries.append(entry)
 
     summary = {
         "synthetic": True,
         "not_empirical": True,
-        "experiments_executed": len(reports),
-        "experiments": [
-            {"id": report["id"], "status": report["status"], "metrics": report["metrics"]}
-            for report in reports
-        ],
+        "synthetic_experiments_executed": len(reports),
+        "datasets_reproduced": sum(report["dataset_reproduced"] for report in reports),
+        "formal_models_verified": sum(report["formal_verified"] for report in reports),
+        "empirical_experiments_completed": sum(report["empirical_completed"] for report in reports),
+        "operational_tests_passed": sum(report["operational_test_passed"] for report in reports),
+        "legal_reviews_signed": sum(report["legal_review_signed"] for report in reports),
+        "experiments": summary_entries,
         "limitations": [limitation for report in reports for limitation in report["limitations"]],
         "errors": errors,
     }

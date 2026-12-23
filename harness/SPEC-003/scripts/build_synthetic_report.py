@@ -149,13 +149,24 @@ def main():
 
     lines.extend([
         "",
-        "## Experimentos sintéticos",
+        "## Experimentos y verificación — capa sintética",
         "",
-        "| Experimento | Estado | Resumen de métricas |",
-        "|---|---|---|",
+        f"- Ejecuciones sintéticas: {experiments.get('synthetic_experiments_executed', 0)}.",
+        f"- Datasets de experimentos reproducidos: {experiments.get('datasets_reproduced', 0)}.",
+        f"- Modelos formalmente verificados: {experiments.get('formal_models_verified', 0)}.",
+        f"- Experimentos empíricos completados: {experiments.get('empirical_experiments_completed', 0)}.",
+        f"- Pruebas operativas superadas: {experiments.get('operational_tests_passed', 0)}.",
+        f"- Revisiones jurídicas firmadas: {experiments.get('legal_reviews_signed', 0)}.",
+        "",
+        "| Experimento | Clase | Tipo | Estado de validación | Estado de ejecución | Resumen de métricas |",
+        "|---|---|---|---|---|---|",
     ])
     for experiment in experiments.get("experiments", []):
-        lines.append(f"| {experiment['id']} | {experiment['status']} | {experiment_summary(experiment['id'], experiment['metrics'])} |")
+        lines.append(
+            f"| {experiment['id']} | {experiment.get('evidence_class', 'UNKNOWN')} | "
+            f"{experiment.get('evidence_type', 'unknown')} | {experiment.get('validation_state', 'UNKNOWN')} | "
+            f"{experiment['status']} | {experiment_summary(experiment['id'], experiment['metrics'])} |"
+        )
 
     lines.extend([
         "",

@@ -14,6 +14,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(SPEC004_SCRIPTS))
 
 import spec004_engine
+import evidence_contracts
 
 
 class Spec004PipelineTests(unittest.TestCase):
@@ -67,12 +68,19 @@ class Spec004PipelineTests(unittest.TestCase):
             "cases_blocked": 0,
             "cases_skipped": 0,
             "cases_invalidated_missing_evidence": 0,
-            "experiments_executed": 5,
+            "synthetic_experiments_executed": 5,
+            "datasets_reproduced": 0,
+            "formal_models_verified": 0,
             "empirical_experiments_completed": 0,
+            "operational_tests_passed": 0,
+            "legal_reviews_signed": 0,
         }
         errors = spec004_engine.validate_execution_summary(counters, claimed_all_executed=True)
         self.assertTrue(any("excede cases_executed" in error for error in errors))
         self.assertTrue(any("todos los casos ejecutados" in error for error in errors))
+        counters["experiments_executed"] = 5
+        errors = spec004_engine.validate_execution_summary(counters)
+        self.assertTrue(any("ambiguo" in error for error in errors))
 
     def test_runner_generates_c1_c5_matrix_and_keeps_formal_pending(self):
         result = subprocess.run(
@@ -94,6 +102,74 @@ class Spec004PipelineTests(unittest.TestCase):
         self.assertEqual("BLOCKED", gates["G7"])
         self.assertIsNone(machine["universal_score"])
         self.assertEqual({f"FIS-{index:02d}" for index in range(1, 9)}, {log["case_id"] for log in machine["scenarios"] if log["family"] == "FIS"})
+        self.assertEqual(21, summary["meta_tests_total"])
+        self.assertNotIn("experiments_executed", summary["counters"])
+        self.assertEqual(5, summary["counters"]["synthetic_experiments_executed"])
+        self.assertEqual(0, summary["counters"]["datasets_reproduced"])
+        self.assertEqual(2, summary["counters"]["empirical_datasets_descriptivos"])
+        self.assertEqual(0, summary["counters"]["formal_models_verified"])
+        self.assertEqual(0, summary["counters"]["empirical_experiments_completed"])
+        self.assertEqual(0, summary["counters"]["operational_tests_passed"])
+        self.assertEqual(0, summary["counters"]["legal_reviews_signed"])
+        self.assertTrue(summary["source_integrity"]["manifest_references_valid"])
+        self.assertTrue(summary["source_integrity"]["documentation_references_valid"])
+        self.assertTrue(all(log["validation_state"] == "SYNTHETIC_EXECUTED" for log in machine["scenarios"]))
+        self.assertTrue(all(not log["formal_verified"] and not log["operational_test_passed"] and not log["legal_review_signed"] for log in machine["scenarios"]))
+
+    def test_canonical_source_references_are_enforced(self):
+        manifest = json.loads((ROOT / "harness" / "SPEC-004" / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual([], evidence_contracts.validate_manifest_inputs(manifest, ROOT))
+        self.assertEqual([], evidence_contracts.validate_documentation_references(ROOT))
+        errors = evidence_contracts.validate_source_references(
+            ["anc/inputs/propuesta-anc.model.json", "docs/missing.md"], ROOT
+        )
+        self.assertTrue(any("modelo lateral retirado" in error for error in errors))
+        self.assertTrue(any("Referencia inexistente" in error for error in errors))
+
+    def test_evidence_protocols_are_complete_but_not_approved(self):
+        protocol_dir = ROOT / "harness" / "SPEC-004" / "data" / "inputs" / "protocols"
+        model = evidence_contracts.load_embedded_model(ROOT / "anc" / "inputs" / "propuesta-anc.md")
+        fiscal = json.loads((ROOT / "harness" / "SPEC-003" / "reports" / "anc" / "fiscal-report.json").read_text(encoding="utf-8"))
+        contract = evidence_contracts.load_json(protocol_dir / "evidence-contract.json")
+        fis = evidence_contracts.load_json(protocol_dir / "fis-adversarial-protocol.json")
+        capture = evidence_contracts.load_json(protocol_dir / "capture-detection-protocol.json")
+        recovery = evidence_contracts.load_json(protocol_dir / "recovery-reference-architecture.json")
+        legal = evidence_contracts.load_json(protocol_dir / "legal-review-matrix.json")
+        self.assertEqual([], evidence_contracts.validate_evidence_contract(contract))
+        self.assertEqual([], evidence_contracts.validate_fis_protocol(fis, fiscal))
+        self.assertEqual([], evidence_contracts.validate_capture_detection_protocol(capture))
+        self.assertEqual([], evidence_contracts.validate_recovery_architecture(recovery))
+        self.assertEqual([], evidence_contracts.validate_legal_matrix(legal, model["rules"]))
+        self.assertFalse(recovery["operational_test_passed"])
+        self.assertIsNone(recovery["recovery_test"]["observed_result"])
+        self.assertEqual("PENDING", capture["pilot"]["status"])
+        self.assertIsNone(capture["pilot"]["result"])
+        self.assertIsNone(legal["signed_concept"])
+        self.assertTrue(all(row["review_status"] == "PENDING" and not row["signed"] for row in legal["dispositions"]))
+        self.assertEqual("PENDING", fis["composite_scenarios"][0]["validation_state"])
+
+    def test_experiment_classes_and_counters_are_separate(self):
+        result = subprocess.run(
+            [sys.executable, "-B", str(ROOT / "harness" / "SPEC-003" / "scripts" / "run_experiments.py")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+        summary = json.loads((ROOT / "harness" / "SPEC-003" / "reports" / "experiments" / "summary.json").read_text(encoding="utf-8"))
+        self.assertEqual([], evidence_contracts.validate_experiment_summary(summary))
+        self.assertEqual(5, summary["synthetic_experiments_executed"])
+        self.assertEqual(0, summary["datasets_reproduced"])
+        self.assertEqual(0, summary["formal_models_verified"])
+        self.assertEqual(0, summary["empirical_experiments_completed"])
+        self.assertEqual(0, summary["operational_tests_passed"])
+        self.assertEqual(0, summary["legal_reviews_signed"])
+        experiments = {item["id"]: item for item in summary["experiments"]}
+        self.assertEqual("MOD", experiments["EXP-04"]["evidence_class"])
+        self.assertEqual("formal_verification", experiments["EXP-04"]["evidence_type"])
+        self.assertEqual("SYN", experiments["EXP-05"]["evidence_class"])
+        self.assertEqual("operational_test", experiments["EXP-05"]["evidence_type"])
+        self.assertTrue(all(item["validation_state"] == "SYNTHETIC_EXECUTED" for item in experiments.values()))
 
     def test_integral_pipeline_links_layers_without_overwriting_mx_models(self):
         mx_paths = [ROOT / "harness" / "SPEC-003" / "game" / "models" / f"MX-{index:02d}.json" for index in range(1, 5)]

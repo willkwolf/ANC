@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "protocol_id": "CAPTURE-DETECTION-PILOT-001",
+  "version": "1.0.0",
+  "status": "DESIGN_PENDING_INDEPENDENT_PUBLIC_DATA_PILOT",
+  "objective": "Construir alertas explicables que reconstruyan relaciones documentadas y someten a revisión, contradicción y corrección; no declara captura ni corrupción automáticamente.",
+  "sources": [
+    {
+      "id": "CNE-RESULTADOS",
+      "name": "Consejo Nacional Electoral — resultados electorales",
+      "url": "https://www.cne.gov.co/",
+      "evidence_class": "EMP",
+      "verification_status": "source_to_verify_in_pilot"
+    },
+    {
+      "id": "CUENTAS-CLARAS",
+      "name": "Cuentas Claras — financiación política",
+      "url": "https://www.cuentasclaras.gov.co/",
+      "evidence_class": "EMP",
+      "verification_status": "source_to_verify_in_pilot"
+    },
+    {
+      "id": "SECOP-II",
+      "name": "SECOP II — contratos electrónicos",
+      "url": "https://www.datos.gov.co/Estad-sticas-Nacionales/SECOP-II-Contratos-Electr-nicos/jbjy-vk9h",
+      "evidence_class": "EMP",
+      "verification_status": "metadata_reviewed_aggregate_only"
+    },
+    {
+      "id": "INTEGRIDAD-PUBLICA",
+      "name": "Aplicativo por la Integridad Pública",
+      "url": "https://www.integridadpublica.gov.co/",
+      "evidence_class": "EMP",
+      "verification_status": "source_to_verify_in_pilot"
+    }
+  ],
+  "alert_contract": {
+    "required_fields": [
+      "alert_id",
+      "relationship_type",
+      "source_refs",
+      "temporal_evidence",
+      "explanation",
+      "contradictions",
+      "human_reviewer",
+      "review_status",
+      "correction_history"
+    ],
+    "relationship_types": [
+      "political_financing",
+      "public_contracting",
+      "public_office"
+    ],
+    "explanation_required": true,
+    "contradictions_required": true,
+    "human_review_required": true
+  },
+  "prohibitions": [
+    "No convertir una correlación en acusación automática.",
+    "No se declaran corrupción, culpabilidad o captura institucional sin revisión humana y debido proceso.",
+    "No usar un índice opaco como sustituto de la reconstrucción documental.",
+    "No depender de la autoridad potencialmente capturada para validar sus propias alertas."
+  ],
+  "pilot": {
+    "status": "PENDING",
+    "independent_team_required": true,
+    "public_data_reproduced": false,
+    "false_positive_review": null,
+    "false_negative_review": null,
+    "independent_reviewer": null,
+    "result": null
+  },
+  "limitations": [
+    "Este archivo define el contrato del piloto; no contiene un dataset empírico reproducido ni resultados de detección.",
+    "Las fuentes y sus términos de uso deben verificarse antes de la ejecución.",
+    "C5 permanece pendiente hasta ejecución independiente, revisión de falsos positivos/negativos y aceptación humana."
+  ]
+}
