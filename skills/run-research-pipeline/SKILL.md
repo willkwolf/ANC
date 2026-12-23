@@ -16,12 +16,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
 
    ```bash
    python3 -B harness/SPEC-003/scripts/validate_harness.py --report harness/SPEC-003/reports/validation-latest.json
-   python3 -B harness/SPEC-003/scripts/run_all.py
-   python3 -B harness/SPEC-003/scripts/build_report.py
-   python3 -B harness/SPEC-003/scripts/run_anc.py
-   python3 -B harness/SPEC-003/scripts/run_synthetic.py
    python3 -B harness/SPEC-003/scripts/run_research.py
-   python3 -B harness/SPEC-004/scripts/run_spec004.py
    python3 -B -m unittest discover -s tests -v
    ```
 
@@ -42,6 +37,7 @@ Para validar el harness, preparar todos los casos, ejecutar la evaluación ANC s
 
 ## Reglas
 
+El runner detiene la secuencia al primer fallo y registra el nombre de la etapa y su código de salida. No ejecutar generadores posteriores sobre artefactos potencialmente obsoletos.
 No presentar experimentos pendientes como ejecutados ni inventar resultados empíricos.
 No presentar resultados sintéticos como evidencia empírica.
 No presentar las cadenas causales ANC como pruebas de captura real; son salidas del modelo sintético.
