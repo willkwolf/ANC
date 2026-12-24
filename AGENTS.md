@@ -31,6 +31,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
 - SPEC-004 normativo: `specs/SPEC-004/specification.md`; certificado y matriz C1–C5 en `harness/SPEC-004/reports/`.
+- SPEC-005 normativo: `specs/SPEC-005/specification.md`; gobierna la selección de familias de juegos, el uso de Open Game Engine, los adaptadores y los gates de validación. Estado propuesto; no equivale a implementación.
 - Snapshots EMP y registro DOC/LEG: `harness/SPEC-004/data/inputs/`.
 - Propuesta ANC canónica: único input `anc/inputs/propuesta-anc.md` (versión 0.4, integra ANC-ARQ-004 0.4, correcciones SPEC-004 y revisión de pluralismo territorial y comunes hidrográficos); contiene articulado y modelo JSON embebido. Las versiones anteriores se conservan en el historial Git, no como archivos paralelos. Formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
