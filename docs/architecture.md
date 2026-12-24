@@ -20,9 +20,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │   │   └── specification.md
 │   ├── SPEC-003/
 │   │   └── specification.md
-│   ├── SPEC-004/
-│   │   └── specification.md
-│   └── SPEC-005/
+│   └── SPEC-004/
 │       └── specification.md
 ├── requirements/
 │   ├── README.md
@@ -63,19 +61,13 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 │   │   │   └── build_synthetic_report.py
 │   │   └── reports/
 │   │       └── anc/
-│   ├── SPEC-004/
+│   └── SPEC-004/
 │       ├── manifest.json
 │       ├── data/inputs/
 │       ├── scripts/
 │       │   ├── fetch_datasets.py
 │       │   ├── spec004_engine.py
 │       │   └── run_spec004.py
-│       └── reports/
-│   └── SPEC-005/
-│       ├── manifest.json
-│       ├── contracts/
-│       ├── docs/
-│       ├── scripts/
 │       └── reports/
 ├── skills/
 │   ├── README.md
@@ -91,7 +83,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
-- `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003, SPEC-004 y el gobierno SPEC-005.
+- `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003 y SPEC-004.
 - `.github/workflows/`: ejecuta el pipeline en CI, publica reportes desde Actions en ramas `vibe/**` y en `main` mediante `publish-main.yml`, registrando `publish-info.json`.
 - Los runners integrales detienen la secuencia en el primer fallo, registran la etapa fallida y no generan reportes posteriores a partir de artefactos potencialmente obsoletos.
 - `skills/`: describe acciones repetibles que un agente puede seguir como tarea.
@@ -107,7 +99,6 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 6. Los datasets y modelos sintéticos se ejecutan por separado y sus resultados, limitaciones y errores se consolidan en `reports/synthetic-report.md`; SPEC-004 añade snapshots EMP descriptivos y escenarios SYN/FIS/REC sin afirmaciones causales.
 7. `run_anc.py` lee el único input `anc/inputs/propuesta-anc.md`, extrae el modelo JSON embebido y aplica modificaciones y genera fallas, cadenas causales, recomendaciones con texto exacto y una secuencia de estrés. `fiscal_engine.py` evalúa los cinco criterios y ocho escenarios FIS como capa sintética en `reports/anc/fiscal-report.*`; `run_spec004.py` genera el certificado, la matriz C1–C5 y los bloqueos G6/G7 sin marcar validación formal.
 8. Las correcciones de requisitos se registran en `requirements/` y se vinculan a casos o experimentos.
-9. `run_spec005.py` valida el contrato mínimo, la matriz de 17 escenarios y los 12 fixtures legados; genera un reporte `proposed` con G0 bloqueado y no declara implementación OGE/Haskell.
 
 ## Contrato de un caso
 
@@ -156,7 +147,6 @@ Cada skill tiene un `SKILL.md` con nombre, descripción, cuándo usarla, pasos, 
 - La propuesta canónica está en v0.4 e integra ANC-ARQ-004 0.4 y el bloque de pluralismo territorial y comunes hidrográficos. SPEC-004 está ejecutado como capa sintética `PARTIAL`, con recuperación real, validación formal y revisión jurídica de concordancias pendientes.
 - La evaluación ANC es un modelo secuencial sintético; no modela operaciones de Estados reales ni demuestra captura real.
 - Limitaciones y errores sintéticos documentados en `reports/synthetic-report.md`.
-- SPEC-005 está `proposed`: G0 requiere resolución MIT/AGPL y no hay integración Haskell/OGE; los 12 JSON actuales son fixtures legados sintéticos.
 
 
 ## Invariante del input ANC

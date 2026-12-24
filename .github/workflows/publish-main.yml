@@ -7,7 +7,6 @@ on:
     paths-ignore:
       - "harness/SPEC-003/reports/**"
       - "harness/SPEC-004/reports/**"
-      - "harness/SPEC-005/reports/**"
   workflow_dispatch:
 
 permissions:
@@ -40,7 +39,6 @@ jobs:
           path: |
             harness/SPEC-003/reports/
             harness/SPEC-004/reports/
-            harness/SPEC-005/reports/
           if-no-files-found: error
       - name: Registrar ejecución
         env:
@@ -68,7 +66,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add harness/SPEC-003/reports harness/SPEC-004/reports harness/SPEC-005/reports
+          git add harness/SPEC-003/reports harness/SPEC-004/reports
           if git diff --cached --quiet; then
             echo "No hay cambios en los reportes."
             exit 0

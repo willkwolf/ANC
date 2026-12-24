@@ -5,12 +5,10 @@ on:
     paths-ignore:
       - "harness/SPEC-003/reports/**"
       - "harness/SPEC-004/reports/**"
-      - "harness/SPEC-005/reports/**"
   pull_request:
     paths-ignore:
       - "harness/SPEC-003/reports/**"
       - "harness/SPEC-004/reports/**"
-      - "harness/SPEC-005/reports/**"
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -43,5 +41,4 @@ jobs:
           path: |
             harness/SPEC-003/reports/
             harness/SPEC-004/reports/
-            harness/SPEC-005/reports/
           if-no-files-found: error
