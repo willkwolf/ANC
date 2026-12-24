@@ -51,6 +51,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
+- El motor actual `harness/SPEC-003/scripts/run_games.py` es un evaluador sintético Python de perfiles en juegos normales de dos jugadores. No es la implementación Haskell requerida por SPEC-005. Open Game Engine es una dependencia de referencia aún no integrada; no afirmar cobertura o validación sin evidencias.
 - El orquestador integral `run_research.py` ejecuta SPEC-003, SPEC-004 y regenera los reportes consolidados. Se detiene ante la primera etapa fallida para no continuar con artefactos incompletos o antiguos.
 
 ## Comandos
