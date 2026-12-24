@@ -8,6 +8,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 HARNESS_ROOT = SCRIPT_DIR.parent
 REPO_ROOT = HARNESS_ROOT.parent.parent
 SPEC004_SCRIPT = REPO_ROOT / "harness" / "SPEC-004" / "scripts" / "run_spec004.py"
+SPEC005_SCRIPT = REPO_ROOT / "harness" / "SPEC-005" / "scripts" / "run_spec005.py"
 ERRORS_PATH = HARNESS_ROOT / "reports" / "research-pipeline-errors.json"
 
 
@@ -32,6 +33,7 @@ def main():
         SPEC004_SCRIPT,
         SCRIPT_DIR / "build_synthetic_report.py",
         SCRIPT_DIR / "build_report.py",
+        SPEC005_SCRIPT,
     ]
 
     for script in steps:
@@ -47,7 +49,7 @@ def main():
             print(error, file=sys.stderr)
         return 1
 
-    print("Pipeline integral completado: SPEC-003 y SPEC-004, con reports consolidados.")
+    print("Pipeline integral completado: SPEC-003, SPEC-004 y gobierno SPEC-005, con reports consolidados.")
     return 0
 
 

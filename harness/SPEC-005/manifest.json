@@ -1,0 +1,33 @@
+{
+  "spec_id": "SPEC-005",
+  "version": "0.1.0",
+  "status": "proposed",
+  "implementation_ready": false,
+  "specification": "specs/SPEC-005/specification.md",
+  "upstream": {
+    "repository": "CyberCat-Institute/open-game-engine",
+    "revision": "d3e933e0f1a39432e78f1eaea89799741268e85d",
+    "integrated": false,
+    "license_clarification": "pending"
+  },
+  "haskell": {
+    "package": null,
+    "integrated": false,
+    "toolchain": {
+      "ghc": "not_provisioned",
+      "cabal": "not_provisioned",
+      "stack": "not_provisioned"
+    }
+  },
+  "legacy": {
+    "registry": "harness/SPEC-003/game/registry.json",
+    "expected_fixture_count": 12,
+    "canonical": false,
+    "status": "prototype_synthetic_legacy"
+  },
+  "contracts": {
+    "model_schema": "harness/SPEC-005/contracts/model-contract.schema.json",
+    "scenario_matrix": "harness/SPEC-005/contracts/scenario-matrix.json"
+  },
+  "license_decision": "harness/SPEC-005/docs/ADR-OGE-LICENSE.md"
+}

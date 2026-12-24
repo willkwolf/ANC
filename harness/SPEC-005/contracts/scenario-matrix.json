@@ -1,0 +1,21 @@
+{
+  "scenarios": [
+    {"scenario_id": "ST-01", "family": "Extensivo/secuencial", "complements": ["veto", "compromiso", "repetición"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-02", "family": "Principal–agente / votación", "complements": ["señalización", "coaliciones"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-03", "family": "Coaliciones / redes", "complements": ["bayesiano", "detección"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-04", "family": "Negociación dinámica", "complements": ["contratos incompletos", "red"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-05", "family": "Negociación presupuestaria", "complements": ["principal–agente", "bienes comunes"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-06", "family": "Bayesiano / señalización", "complements": ["supervisión", "riesgo moral"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-07", "family": "Negociación asimétrica", "complements": ["red", "repetición"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "ST-08", "family": "Negociación / veto", "complements": ["agenda", "extensivo"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "MX-01", "family": "Extensivo compuesto", "complements": ["coalición", "disciplina", "agenda"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "MX-02", "family": "Coaliciones / redes", "complements": ["bayesiano", "principal–agente"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "MX-03", "family": "Extensivo estocástico / stateful", "complements": ["señalización", "control de emergencia"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "MX-04", "family": "Dinámico de recuperación", "complements": ["coaliciones", "confianza", "aprendizaje"], "status": "por_modelar", "solver": "pendiente", "legacy_fixture": true},
+    {"scenario_id": "EXP-01", "family": "Votación / formación de coaliciones", "complements": ["datos electorales"], "status": "por_disiguar", "solver": "pendiente", "legacy_fixture": false},
+    {"scenario_id": "EXP-02", "family": "Redes / coaliciones", "complements": ["datos de contratación y nombramientos"], "status": "por_disiguar", "solver": "pendiente", "legacy_fixture": false},
+    {"scenario_id": "EXP-03", "family": "Juegos fiscales y negociación", "complements": ["modelo macrofiscal independiente"], "status": "por_disiguar", "solver": "pendiente", "legacy_fixture": false},
+    {"scenario_id": "EXP-04", "family": "Máquina de estados / competencias", "complements": ["verificación formal"], "status": "por_disiguar", "solver": "pendiente", "legacy_fixture": false},
+    {"scenario_id": "EXP-05", "family": "Juegos de resiliencia operativa", "complements": ["Markov", "contratos", "redes"], "status": "por_disiguar", "solver": "pendiente", "legacy_fixture": false}
+  ]
+}
