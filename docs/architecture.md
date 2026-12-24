@@ -81,6 +81,7 @@ La estructura separa la especificación normativa, los requisitos, la implementa
 ## Responsabilidades
 
 - `specs/`: describe qué debe cumplir la arquitectura y qué está pendiente.
+- `specs/SPEC-005/`: gobierna el framework Haskell de juegos institucionales basado en Open Game Engine; establece familias admitidas, adaptadores, trazabilidad y gates de validación. Su estado propuesto no implica implementación.
 - `requirements/`: registra requisitos y correcciones versionadas.
 - `anc/`: documenta el macro proceso Input → Process → Outcome y contiene la propuesta de arquitectura que se evalúa.
 - `harness/`: indexa y contiene los casos, datos, scripts y reportes de SPEC-003 y SPEC-004.
