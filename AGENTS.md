@@ -16,6 +16,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 | Ruta | Responsable |
 |---|---|
 | `specs/` | Especificaciones normativas y estado de líneas base |
+| `specs/SPEC-005/` | Gobierno del framework Haskell de juegos institucionales basado en Open Game Engine |
 | `requirements/` | Registro versionado de requisitos y correcciones |
 | `anc/` | Propuestas de arquitectura ANC, formato Input y guía del macro proceso |
 | `harness/SPEC-003/` | Manifiesto, casos, datos, scripts y reportes del harness SPEC-003 |
