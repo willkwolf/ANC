@@ -10,6 +10,7 @@ Lee primero `AGENTS.md` y `docs/architecture.md`. La estructura está pensada pa
 
 - [SPEC-003](specs/SPEC-003/specification.md): especificación normativa y harness de casos.
 - [SPEC-004](specs/SPEC-004/specification.md): validación fiscal, escenarios FIS/REC, snapshots EMP y matriz C1–C5.
+- [SPEC-005](specs/SPEC-005/specification.md): gobierno del framework Haskell de modelado de juegos institucionales basado en Open Game Engine; estado propuesto, aún no implementado.
 - [ANC — Input, Process y Outcome](anc/README.md): input único v0.4 con articulado y modelo JSON embebido; integración ANC-ARQ-004 y evaluación de seguridad soberana y fiscal sintética.
 - [Harness SPEC-003](harness/SPEC-003/README.md): manifiesto, casos, scripts y reportes.
 - [Harness SPEC-004](harness/SPEC-004/README.md): datasets EMP, fuentes DOC/LEG, motor FIS/REC y certificado.
