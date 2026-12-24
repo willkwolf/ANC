@@ -16,6 +16,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 | Ruta | Responsable |
 |---|---|
 | `specs/` | Especificaciones normativas y estado de líneas base |
+| `specs/SPEC-005/` | Gobierno del framework Haskell de juegos institucionales basado en Open Game Engine |
 | `requirements/` | Registro versionado de requisitos y correcciones |
 | `anc/` | Propuestas de arquitectura ANC, formato Input y guía del macro proceso |
 | `harness/SPEC-003/` | Manifiesto, casos, datos, scripts y reportes del harness SPEC-003 |
@@ -30,6 +31,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 
 - SPEC-003 normativo: `specs/SPEC-003/specification.md`.
 - SPEC-004 normativo: `specs/SPEC-004/specification.md`; certificado y matriz C1–C5 en `harness/SPEC-004/reports/`.
+- SPEC-005 normativo: `specs/SPEC-005/specification.md`; gobierna la selección de familias de juegos, el uso de Open Game Engine, los adaptadores y los gates de validación. Estado propuesto; no equivale a implementación.
 - Snapshots EMP y registro DOC/LEG: `harness/SPEC-004/data/inputs/`.
 - Propuesta ANC canónica: único input `anc/inputs/propuesta-anc.md` (versión 0.4, integra ANC-ARQ-004 0.4, correcciones SPEC-004 y revisión de pluralismo territorial y comunes hidrográficos); contiene articulado y modelo JSON embebido. Las versiones anteriores se conservan en el historial Git, no como archivos paralelos. Formato y macro proceso en `anc/README.md`.
 - Índice de casos: `harness/SPEC-003/manifest.json`.
@@ -49,6 +51,7 @@ Este repositorio reúne la arquitectura constitucional de Colombia, sus requisit
 - `EXP-01` a `EXP-05` están pendientes como experimentos empíricos; sus versiones sintéticas están ejecutadas.
 - La línea base del SPEC-002 no está disponible; solo existe la corrección `SPEC-002-CORR-001` / `PAR-PARTY-001`.
 - No hay motor empírico de simulación constitucional; el motor sintético de juegos y experimentos está disponible.
+- El motor actual `harness/SPEC-003/scripts/run_games.py` es un evaluador sintético Python de perfiles en juegos normales de dos jugadores. No es la implementación Haskell requerida por SPEC-005. Open Game Engine es una dependencia de referencia aún no integrada; no afirmar cobertura o validación sin evidencias.
 - El orquestador integral `run_research.py` ejecuta SPEC-003, SPEC-004 y regenera los reportes consolidados. Se detiene ante la primera etapa fallida para no continuar con artefactos incompletos o antiguos.
 
 ## Comandos
